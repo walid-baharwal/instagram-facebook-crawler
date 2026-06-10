@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Profile Scraper</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .search-box {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .tab {
+            padding: 10px 22px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #888;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .tab:hover {
+            color: #444;
+        }
+
+        .tab.active {
+            color: #333;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .input-group input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .input-group button {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .input-group button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .input-group button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .info-text {
+            color: #666;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+        
+        .loading.active {
+            display: block;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .results {
+            display: none;
+        }
+        
+        .results.active {
+            display: block;
+        }
+        
+        .profile-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .profile-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .profile-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .profile-info h2 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-item .label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .stat-item .value {
+            color: #333;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .post-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .post-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+        
+        .post-content {
+            padding: 20px;
+        }
+        
+        .post-number {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .post-caption {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .post-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 12px 0 16px;
+            padding: 10px 12px;
+            background: #f7f8fc;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+        .post-stat {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .post-stat .stat-icon {
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        .post-stat .stat-value {
+            color: #1e1e2e;
+        }
+
+        .post-stat.muted .stat-value {
+            color: #9aa0b3;
+            font-weight: 500;
+        }
+
+        .post-link {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .post-link:hover {
+            color: #764ba2;
+        }
+        
+        .error {
+            background: #fee;
+            color: #c33;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .error.active {
+            display: block;
+        }
+        
+        .limitation-notice {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .limitation-notice strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌐 Social Profile Scraper</h1>
+            <p>Instagram &amp; Facebook · scrape profile metadata and recent posts</p>
+        </div>
+
+        <div class="search-box">
+            <div class="tabs">
+                <button class="tab active" data-tab="instagram" onclick="switchTab('instagram')">📸 Instagram</button>
+                <button class="tab" data-tab="facebook" onclick="switchTab('facebook')">📘 Facebook</button>
+            </div>
+
+            <div class="tab-panel active" id="panel-instagram">
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="usernameInput"
+                        placeholder="Enter Instagram username (e.g., nasa)"
+                        value="nasa"
+                    />
+                    <button id="scrapeBtn" onclick="startScrape()">
+                        🚀 Scrape Profile
+                    </button>
+                </div>
+                <p class="info-text">
+                    💡 Uses your saved Instagram login (session-data/) to scrape posts via the modal walk.
+                </p>
+            </div>
+
+            <div class="tab-panel" id="panel-facebook">
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="fbUrlInput"
+                        placeholder="Paste any Facebook URL (page, share, or profile.php)"
+                    />
+                    <button id="scrapeFbBtn" onclick="startFacebookScrape()">
+                        🚀 Scrape Page
+                    </button>
+                </div>
+                <p class="info-text">
+                    💡 Accepts <code>facebook.com/PageName</code>, <code>facebook.com/share/&lt;id&gt;</code>, <code>facebook.com/profile.php?id=&lt;n&gt;</code>, or just the bare name / share id.
+                </p>
+            </div>
+        </div>
+        
+        <div id="error" class="error"></div>
+        
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <h3>Scraping Instagram profile...</h3>
+            <p>This may take 30-60 seconds</p>
+        </div>
+        
+        <div id="results" class="results">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-icon" id="profileIcon"></div>
+                    <div class="profile-info">
+                        <h2 id="profileName"></h2>
+                        <p id="profileUrl"></p>
+                    </div>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="label">👥 Followers</div>
+                        <div class="value" id="followers">-</div>
+                    </div>
+                    <div class="stat-item" id="followingStat" style="display:none;">
+                        <div class="label">🤝 Following</div>
+                        <div class="value" id="following">-</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="label">📊 Total Posts on Profile</div>
+                        <div class="value" id="totalPosts">-</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="label">✅ Posts Scraped</div>
+                        <div class="value" id="scrapedPosts">-</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="label">📅 Scraped At</div>
+                        <div class="value" id="scrapedAt">-</div>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 style="color: white; margin-bottom: 20px; text-align: center;">📸 Scraped Posts</h2>
+            <div id="postsGrid" class="posts-grid"></div>
+        </div>
+    </div>
+    
+    <script>
+        // ---- Tab switching ----
+        function switchTab(name) {
+            document.querySelectorAll('.tab').forEach(t => {
+                t.classList.toggle('active', t.dataset.tab === name);
+            });
+            document.querySelectorAll('.tab-panel').forEach(p => {
+                p.classList.toggle('active', p.id === `panel-${name}`);
+            });
+        }
+
+        // ---- Instagram scrape ----
+        async function startScrape() {
+            const username = document.getElementById('usernameInput').value.trim();
+
+            if (!username) {
+                showError('Please enter an Instagram username');
+                return;
+            }
+
+            beginScrape('scrapeBtn');
+
+            try {
+                const response = await fetch('http://localhost:3000/api/scrape', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username })
+                });
+
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || 'Scraping failed');
+                displayResults(result.data, 'instagram');
+            } catch (error) {
+                showError(`Failed to scrape profile: ${error.message}`);
+            } finally {
+                endScrape('scrapeBtn');
+            }
+        }
+
+        // ---- Facebook scrape ----
+        async function startFacebookScrape() {
+            const url = document.getElementById('fbUrlInput').value.trim();
+
+            if (!url) {
+                showError('Please paste a Facebook URL (or just a page name / share id)');
+                return;
+            }
+
+            beginScrape('scrapeFbBtn');
+
+            try {
+                const response = await fetch('http://localhost:3000/api/scrape-facebook', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url })
+                });
+
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || 'Scraping failed');
+                displayResults(result.data, 'facebook');
+            } catch (error) {
+                showError(`Failed to scrape page: ${error.message}`);
+            } finally {
+                endScrape('scrapeFbBtn');
+            }
+        }
+
+        function beginScrape(btnId) {
+            document.getElementById('error').classList.remove('active');
+            document.getElementById('results').classList.remove('active');
+            document.getElementById('loading').classList.add('active');
+            document.getElementById(btnId).disabled = true;
+        }
+
+        function endScrape(btnId) {
+            document.getElementById('loading').classList.remove('active');
+            document.getElementById(btnId).disabled = false;
+        }
+        
+        function displayResults(data, platform) {
+            // Auto-detect platform from the payload if not provided.
+            platform = platform || data.platform ||
+                (data.url && data.url.includes('facebook.com') ? 'facebook' : 'instagram');
+            const isFacebook = platform === 'facebook';
+            const viewLabel = isFacebook ? 'View on Facebook →' : 'View on Instagram →';
+            const namePrefix = isFacebook ? '' : '@';
+
+            // Profile info
+            const profileIcon = document.getElementById('profileIcon');
+            if (data.profilePicture) {
+                const proxiedPic = `http://localhost:3000/api/image-proxy?url=${encodeURIComponent(data.profilePicture)}`;
+                const fallbackLetter = data.profileName ? data.profileName[0].toUpperCase() : '?';
+                profileIcon.innerHTML = `<img src="${proxiedPic}" alt="${data.profileName || ''} profile picture" onerror="this.outerHTML='${fallbackLetter}'">`;
+            } else {
+                profileIcon.textContent = data.profileName ? data.profileName[0].toUpperCase() : '?';
+            }
+            document.getElementById('profileName').textContent = `${namePrefix}${data.profileName || 'Unknown'}`;
+            document.getElementById('profileUrl').textContent = data.url;
+            document.getElementById('followers').textContent = data.followers || 'N/A';
+
+            // Following is Facebook-only on this UI.
+            const followingStat = document.getElementById('followingStat');
+            if (isFacebook && data.following) {
+                followingStat.style.display = '';
+                document.getElementById('following').textContent = data.following;
+            } else {
+                followingStat.style.display = 'none';
+            }
+
+            document.getElementById('totalPosts').textContent = data.totalPostsOnProfile || 'N/A';
+            document.getElementById('scrapedPosts').textContent = data.postsScraped || 0;
+
+            const date = new Date(data.scrapedAt);
+            document.getElementById('scrapedAt').textContent = date.toLocaleString();
+
+            const postsGrid = document.getElementById('postsGrid');
+            postsGrid.innerHTML = '';
+
+            if (data.posts && data.posts.length > 0) {
+                data.posts.forEach(post => {
+                    const postCard = document.createElement('div');
+                    postCard.className = 'post-card';
+
+                    const proxyImageUrl = post.image
+                        ? `http://localhost:3000/api/image-proxy?url=${encodeURIComponent(post.image)}`
+                        : '';
+
+                    const statsHtml = renderPostStats(post, platform);
+
+                    const captionText = post.caption || (post.actionLabel ? post.actionLabel : 'No caption');
+                    postCard.innerHTML = `
+                        <img src="${proxyImageUrl}" alt="Post image" class="post-image" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3EImage not available%3C/text%3E%3C/svg%3E'">
+                        <div class="post-content">
+                            <div class="post-number">Post #${post.postNumber}</div>
+                            ${statsHtml}
+                            <div class="post-caption">${captionText}</div>
+                            ${post.postUrl ? `<a href="${post.postUrl}" target="_blank" class="post-link">${viewLabel}</a>` : ''}
+                        </div>
+                    `;
+
+                    postsGrid.appendChild(postCard);
+                });
+            } else {
+                postsGrid.innerHTML = '<p style="color: white; text-align: center;">No posts found</p>';
+            }
+
+            document.getElementById('results').classList.add('active');
+        }
+        
+        function renderPostStats(post, platform) {
+            // Per-platform note on which stats are publicly available:
+            //   Instagram  - exposes likes / comments / views (reels), NOT shares.
+            //   Facebook   - exposes likes / comments / shares, NOT views (for non-video posts).
+            // We render the missing one as "n/a" to keep the row aligned.
+            const isFacebook = platform === 'facebook';
+            const items = [
+                { icon: '❤️',  label: 'likes',    value: post.likes },
+                { icon: '💬', label: 'comments', value: post.comments },
+                {
+                    icon: '👁️', label: 'views', value: post.views,
+                    mutedIfMissing: isFacebook,
+                },
+                {
+                    icon: '↗️', label: 'shares', value: post.shares,
+                    mutedIfMissing: !isFacebook,
+                },
+            ];
+
+            const parts = items.map(it => {
+                const has = it.value != null && it.value !== '';
+                if (!has && !it.mutedIfMissing) return '';
+                const display = has ? it.value : 'n/a';
+                const cls = has ? 'post-stat' : 'post-stat muted';
+                return `
+                    <span class="${cls}" title="${it.label}">
+                        <span class="stat-icon">${it.icon}</span>
+                        <span class="stat-value">${display}</span>
+                    </span>`;
+            }).filter(Boolean);
+
+            if (parts.length === 0) return '';
+            return `<div class="post-stats">${parts.join('')}</div>`;
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('active');
+        }
+        
+        // Allow Enter key to trigger the matching scrape per panel.
+        document.getElementById('usernameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') startScrape();
+        });
+        document.getElementById('fbUrlInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') startFacebookScrape();
+        });
+    </script>
+</body>
+</html>
