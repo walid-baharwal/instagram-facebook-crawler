@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Social Profile Scraper</title>
-    <style>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Social & Website Scraper</title>
+        <style>
         * {
             margin: 0;
             padding: 0;
@@ -339,187 +339,227 @@
         .error.active {
             display: block;
         }
-        
-        .limitation-notice {
-            background: #fff3cd;
-            border: 2px solid #ffc107;
-            color: #856404;
-            padding: 15px;
-            border-radius: 10px;
-            margin-top: 15px;
-            font-size: 0.9rem;
+
+        /* --- Website Report Specific Styles --- */
+        .website-report {
+            display: none;
         }
-        
-        .limitation-notice strong {
+        .website-report.active {
             display: block;
-            margin-bottom: 5px;
+        }
+        .grade-badge {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 800;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .grade-A { background-color: #27ae60; }
+        .grade-B { background-color: #2ecc71; }
+        .grade-C { background-color: #f1c40f; }
+        .grade-D { background-color: #e67e22; }
+        .grade-F { background-color: #e74c3c; }
+
+        .dimension-card {
+            background: #fcfcfc;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .dim-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .dim-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #333;
+        }
+        .progress-bg {
+            width: 100%;
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #667eea;
+            transition: width 1s ease-in-out;
+        }
+        .check-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 10px 0;
+            border-top: 1px solid #f5f5f5;
+        }
+        .check-text { font-size: 0.95rem; color: #444; flex: 1; }
+        .check-status { font-weight: bold; margin-left: 10px; }
+        .status-pass { color: #27ae60; }
+        .status-fail { color: #e74c3c; }
+        .opportunity {
+            font-size: 0.85rem;
+            color: #856404;
+            background: #fff3cd;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-top: 5px;
+            border-left: 3px solid #ffc107;
         }
     </style>
-</head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>🌐 Social Profile Scraper</h1>
-            <p>Instagram &amp; Facebook · scrape profile metadata and recent posts</p>
-        </div>
-
-        <div class="search-box">
-            <div class="tabs">
-                <button class="tab active" data-tab="instagram" onclick="switchTab('instagram')">📸 Instagram</button>
-                <button class="tab" data-tab="facebook" onclick="switchTab('facebook')">📘 Facebook</button>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>🌐 Multi-Scraper Pro</h1>
+                <p>Instagram, Facebook & Website SEO Audit</p>
             </div>
 
-            <div class="tab-panel active" id="panel-instagram">
-                <div class="input-group">
-                    <input
-                        type="text"
-                        id="usernameInput"
-                        placeholder="Enter Instagram username (e.g., nasa)"
-                        value="nasa"
-                    />
-                    <button id="scrapeBtn" onclick="startScrape()">
-                        🚀 Scrape Profile
-                    </button>
+            <div class="search-box">
+                <div class="tabs">
+                    <button class="tab active" data-tab="instagram"
+                        onclick="switchTab('instagram')">📸 Instagram</button>
+                    <button class="tab" data-tab="facebook"
+                        onclick="switchTab('facebook')">📘 Facebook</button>
+                    <button class="tab" data-tab="website"
+                        onclick="switchTab('website')">🌍 Website</button>
                 </div>
-                <p class="info-text">
-                    💡 Uses your saved Instagram login (session-data/) to scrape posts via the modal walk.
-                </p>
-            </div>
 
-            <div class="tab-panel" id="panel-facebook">
-                <div class="input-group">
-                    <input
-                        type="text"
-                        id="fbUrlInput"
-                        placeholder="Paste any Facebook URL (page, share, or profile.php)"
-                    />
-                    <button id="scrapeFbBtn" onclick="startFacebookScrape()">
-                        🚀 Scrape Page
-                    </button>
+                <!-- Instagram Panel -->
+                <div class="tab-panel active" id="panel-instagram">
+                    <div class="input-group">
+                        <input type="text" id="usernameInput"
+                            placeholder="Enter Instagram username (e.g., nasa)"
+                            value="nasa" />
+                        <button id="scrapeBtn" onclick="startScrape()">🚀 Scrape
+                            Profile</button>
+                    </div>
+                    <p class="info-text">💡 Scrapes metadata and recent posts
+                        from Instagram.</p>
                 </div>
-                <p class="info-text">
-                    💡 Accepts <code>facebook.com/PageName</code>, <code>facebook.com/share/&lt;id&gt;</code>, <code>facebook.com/profile.php?id=&lt;n&gt;</code>, or just the bare name / share id.
-                </p>
+
+                <!-- Facebook Panel -->
+                <div class="tab-panel" id="panel-facebook">
+                    <div class="input-group">
+                        <input type="text" id="fbUrlInput"
+                            placeholder="Paste Facebook URL or Page Name" />
+                        <button id="scrapeFbBtn"
+                            onclick="startFacebookScrape()">🚀 Scrape
+                            Page</button>
+                    </div>
+                    <p class="info-text">💡 Accepts Page URLs, Share IDs, or
+                        Profile Names.</p>
+                </div>
+
+                <!-- Website Panel -->
+                <div class="tab-panel" id="panel-website">
+                    <div class="input-group">
+                        <input type="text" id="websiteUrlInput"
+                            placeholder="Enter website URL (e.g., example.com)" />
+                        <button id="scrapeWebsiteBtn"
+                            onclick="startWebsiteScrape()">🚀 Analyze
+                            SEO</button>
+                    </div>
+                    <p class="info-text">💡 Performs a full SEO, Technical, and
+                        Content audit of the site.</p>
+                </div>
+
+                <div id="error" class="error"></div>
+
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <h3 id="loadingTitle">Processing...</h3>
+                    <p>This may take 30-60 seconds</p>
+                </div>
+
+                <!-- Results Display Area -->
+                <div id="results" class="results">
+
+                    <!-- Social Result (IG/FB) -->
+                    <div id="socialResultUI">
+                        <div class="profile-card">
+                            <div class="profile-header">
+                                <div class="profile-icon"
+                                    id="profileIcon"></div>
+                                <div class="profile-info">
+                                    <h2 id="profileName"></h2>
+                                    <p id="profileUrl"></p>
+                                </div>
+                            </div>
+                            <div class="profile-stats">
+                                <div class="stat-item">
+                                    <div class="label">👥 Followers</div>
+                                    <div class="value" id="followers">-</div>
+                                </div>
+                                <div class="stat-item" id="followingStat"
+                                    style="display:none;">
+                                    <div class="label">🤝 Following</div>
+                                    <div class="value" id="following">-</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="label">📊 Total Posts</div>
+                                    <div class="value" id="totalPosts">-</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="label">✅ Scraped</div>
+                                    <div class="value" id="scrapedPosts">-</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="postsGrid" class="posts-grid"></div>
+                    </div>
+
+                    <!-- Website Result (Audit) -->
+                    <div id="websiteResultUI" class="website-report">
+                        <div class="profile-card" style="text-align: center;">
+                            <div id="webGrade"
+                                class="grade-badge grade-A">A</div>
+                            <h2 id="webGradeLabel">Excellent</h2>
+                            <p id="webUrlDisplay"
+                                style="margin-bottom: 20px; color: #666;"></p>
+
+                            <div class="profile-stats">
+                                <div class="stat-item">
+                                    <div class="label">Overall Score</div>
+                                    <div class="value" id="webScore">-</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="label">Page Speed</div>
+                                    <div class="value" id="webSpeed">-</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="label">Primary Focus</div>
+                                    <div class="value" id="webRec"
+                                        style="font-size: 1rem;">-</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="dimensionContainer"></div>
+                    </div>
+
+                </div>
             </div>
         </div>
-        
-        <div id="error" class="error"></div>
-        
-        <div id="loading" class="loading">
-            <div class="spinner"></div>
-            <h3>Scraping Instagram profile...</h3>
-            <p>This may take 30-60 seconds</p>
-        </div>
-        
-        <div id="results" class="results">
-            <div class="profile-card">
-                <div class="profile-header">
-                    <div class="profile-icon" id="profileIcon"></div>
-                    <div class="profile-info">
-                        <h2 id="profileName"></h2>
-                        <p id="profileUrl"></p>
-                    </div>
-                </div>
-                
-                <div class="profile-stats">
-                    <div class="stat-item">
-                        <div class="label">👥 Followers</div>
-                        <div class="value" id="followers">-</div>
-                    </div>
-                    <div class="stat-item" id="followingStat" style="display:none;">
-                        <div class="label">🤝 Following</div>
-                        <div class="value" id="following">-</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="label">📊 Total Posts on Profile</div>
-                        <div class="value" id="totalPosts">-</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="label">✅ Posts Scraped</div>
-                        <div class="value" id="scrapedPosts">-</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="label">📅 Scraped At</div>
-                        <div class="value" id="scrapedAt">-</div>
-                    </div>
-                </div>
-            </div>
-            
-            <h2 style="color: white; margin-bottom: 20px; text-align: center;">📸 Scraped Posts</h2>
-            <div id="postsGrid" class="posts-grid"></div>
-        </div>
-    </div>
-    
-    <script>
-        // ---- Tab switching ----
+
+        <script>
         function switchTab(name) {
-            document.querySelectorAll('.tab').forEach(t => {
-                t.classList.toggle('active', t.dataset.tab === name);
-            });
-            document.querySelectorAll('.tab-panel').forEach(p => {
-                p.classList.toggle('active', p.id === `panel-${name}`);
-            });
+            document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${name}`));
+            document.getElementById('results').classList.remove('active');
         }
 
-        // ---- Instagram scrape ----
-        async function startScrape() {
-            const username = document.getElementById('usernameInput').value.trim();
-
-            if (!username) {
-                showError('Please enter an Instagram username');
-                return;
-            }
-
-            beginScrape('scrapeBtn');
-
-            try {
-                const response = await fetch('http://localhost:3000/api/scrape', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username })
-                });
-
-                const result = await response.json();
-                if (!response.ok) throw new Error(result.error || 'Scraping failed');
-                displayResults(result.data, 'instagram');
-            } catch (error) {
-                showError(`Failed to scrape profile: ${error.message}`);
-            } finally {
-                endScrape('scrapeBtn');
-            }
-        }
-
-        // ---- Facebook scrape ----
-        async function startFacebookScrape() {
-            const url = document.getElementById('fbUrlInput').value.trim();
-
-            if (!url) {
-                showError('Please paste a Facebook URL (or just a page name / share id)');
-                return;
-            }
-
-            beginScrape('scrapeFbBtn');
-
-            try {
-                const response = await fetch('http://localhost:3000/api/scrape-facebook', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ url })
-                });
-
-                const result = await response.json();
-                if (!response.ok) throw new Error(result.error || 'Scraping failed');
-                displayResults(result.data, 'facebook');
-            } catch (error) {
-                showError(`Failed to scrape page: ${error.message}`);
-            } finally {
-                endScrape('scrapeFbBtn');
-            }
-        }
-
-        function beginScrape(btnId) {
+        // --- Core Helpers ---
+        function beginScrape(btnId, loadingTitle) {
             document.getElementById('error').classList.remove('active');
             document.getElementById('results').classList.remove('active');
+            document.getElementById('loadingTitle').textContent = loadingTitle;
             document.getElementById('loading').classList.add('active');
             document.getElementById(btnId).disabled = true;
         }
@@ -528,125 +568,182 @@
             document.getElementById('loading').classList.remove('active');
             document.getElementById(btnId).disabled = false;
         }
-        
-        function displayResults(data, platform) {
-            // Auto-detect platform from the payload if not provided.
-            platform = platform || data.platform ||
-                (data.url && data.url.includes('facebook.com') ? 'facebook' : 'instagram');
-            const isFacebook = platform === 'facebook';
-            const viewLabel = isFacebook ? 'View on Facebook →' : 'View on Instagram →';
-            const namePrefix = isFacebook ? '' : '@';
-
-            // Profile info
-            const profileIcon = document.getElementById('profileIcon');
-            if (data.profilePicture) {
-                const proxiedPic = `http://localhost:3000/api/image-proxy?url=${encodeURIComponent(data.profilePicture)}`;
-                const fallbackLetter = data.profileName ? data.profileName[0].toUpperCase() : '?';
-                profileIcon.innerHTML = `<img src="${proxiedPic}" alt="${data.profileName || ''} profile picture" onerror="this.outerHTML='${fallbackLetter}'">`;
-            } else {
-                profileIcon.textContent = data.profileName ? data.profileName[0].toUpperCase() : '?';
-            }
-            document.getElementById('profileName').textContent = `${namePrefix}${data.profileName || 'Unknown'}`;
-            document.getElementById('profileUrl').textContent = data.url;
-            document.getElementById('followers').textContent = data.followers || 'N/A';
-
-            // Following is Facebook-only on this UI.
-            const followingStat = document.getElementById('followingStat');
-            if (isFacebook && data.following) {
-                followingStat.style.display = '';
-                document.getElementById('following').textContent = data.following;
-            } else {
-                followingStat.style.display = 'none';
-            }
-
-            document.getElementById('totalPosts').textContent = data.totalPostsOnProfile || 'N/A';
-            document.getElementById('scrapedPosts').textContent = data.postsScraped || 0;
-
-            const date = new Date(data.scrapedAt);
-            document.getElementById('scrapedAt').textContent = date.toLocaleString();
-
-            const postsGrid = document.getElementById('postsGrid');
-            postsGrid.innerHTML = '';
-
-            if (data.posts && data.posts.length > 0) {
-                data.posts.forEach(post => {
-                    const postCard = document.createElement('div');
-                    postCard.className = 'post-card';
-
-                    const proxyImageUrl = post.image
-                        ? `http://localhost:3000/api/image-proxy?url=${encodeURIComponent(post.image)}`
-                        : '';
-
-                    const statsHtml = renderPostStats(post, platform);
-
-                    const captionText = post.caption || (post.actionLabel ? post.actionLabel : 'No caption');
-                    postCard.innerHTML = `
-                        <img src="${proxyImageUrl}" alt="Post image" class="post-image" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23f0f0f0%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23999%22%3EImage not available%3C/text%3E%3C/svg%3E'">
-                        <div class="post-content">
-                            <div class="post-number">Post #${post.postNumber}</div>
-                            ${statsHtml}
-                            <div class="post-caption">${captionText}</div>
-                            ${post.postUrl ? `<a href="${post.postUrl}" target="_blank" class="post-link">${viewLabel}</a>` : ''}
-                        </div>
-                    `;
-
-                    postsGrid.appendChild(postCard);
-                });
-            } else {
-                postsGrid.innerHTML = '<p style="color: white; text-align: center;">No posts found</p>';
-            }
-
-            document.getElementById('results').classList.add('active');
-        }
-        
-        function renderPostStats(post, platform) {
-            // Per-platform note on which stats are publicly available:
-            //   Instagram  - exposes likes / comments / views (reels), NOT shares.
-            //   Facebook   - exposes likes / comments / shares, NOT views (for non-video posts).
-            // We render the missing one as "n/a" to keep the row aligned.
-            const isFacebook = platform === 'facebook';
-            const items = [
-                { icon: '❤️',  label: 'likes',    value: post.likes },
-                { icon: '💬', label: 'comments', value: post.comments },
-                {
-                    icon: '👁️', label: 'views', value: post.views,
-                    mutedIfMissing: isFacebook,
-                },
-                {
-                    icon: '↗️', label: 'shares', value: post.shares,
-                    mutedIfMissing: !isFacebook,
-                },
-            ];
-
-            const parts = items.map(it => {
-                const has = it.value != null && it.value !== '';
-                if (!has && !it.mutedIfMissing) return '';
-                const display = has ? it.value : 'n/a';
-                const cls = has ? 'post-stat' : 'post-stat muted';
-                return `
-                    <span class="${cls}" title="${it.label}">
-                        <span class="stat-icon">${it.icon}</span>
-                        <span class="stat-value">${display}</span>
-                    </span>`;
-            }).filter(Boolean);
-
-            if (parts.length === 0) return '';
-            return `<div class="post-stats">${parts.join('')}</div>`;
-        }
 
         function showError(message) {
             const errorDiv = document.getElementById('error');
             errorDiv.textContent = message;
             errorDiv.classList.add('active');
         }
-        
-        // Allow Enter key to trigger the matching scrape per panel.
-        document.getElementById('usernameInput').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') startScrape();
-        });
-        document.getElementById('fbUrlInput').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') startFacebookScrape();
-        });
+
+        // --- Instagram Logic ---
+        async function startScrape() {
+            const username = document.getElementById('usernameInput').value.trim();
+            if (!username) return showError('Please enter an Instagram username');
+            
+            beginScrape('scrapeBtn', 'Scraping Instagram profile...');
+            try {
+                const res = await fetch('http://localhost:3000/api/scrape', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username })
+                });
+                const result = await res.json();
+                if (!res.ok) throw new Error(result.error || 'Scraping failed');
+                displaySocialResults(result.data, 'instagram');
+            } catch (e) { showError(e.message); } finally { endScrape('scrapeBtn'); }
+        }
+
+        // --- Facebook Logic ---
+        async function startFacebookScrape() {
+            const url = document.getElementById('fbUrlInput').value.trim();
+            if (!url) return showError('Please enter a Facebook URL');
+            
+            beginScrape('scrapeFbBtn', 'Scraping Facebook page...');
+            try {
+                const res = await fetch('http://localhost:3000/api/scrape-facebook', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url })
+                });
+                const result = await res.json();
+                if (!res.ok) throw new Error(result.error || 'Scraping failed');
+                displaySocialResults(result.data, 'facebook');
+            } catch (e) { showError(e.message); } finally { endScrape('scrapeFbBtn'); }
+        }
+
+        // --- Website Logic ---
+        async function startWebsiteScrape() {
+            const url = document.getElementById('websiteUrlInput').value.trim();
+            if (!url) return showError('Please enter a website URL');
+
+            beginScrape('scrapeWebsiteBtn', 'Analyzing website SEO...');
+            try {
+                const res = await fetch('http://localhost:3000/api/website', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url })
+                });
+                const result = await res.json();
+                if (!res.ok) throw new Error(result.error || 'Analysis failed');
+                displayWebsiteResults(result);
+            } catch (e) { showError(e.message); } finally { endScrape('scrapeWebsiteBtn'); }
+        }
+
+        // --- Display Logic Social ---
+        function displaySocialResults(data, platform) {
+            document.getElementById('websiteResultUI').classList.remove('active');
+            document.getElementById('socialResultUI').style.display = 'block';
+
+            const isFacebook = platform === 'facebook';
+            const profileIcon = document.getElementById('profileIcon');
+            
+            if (data.profilePicture) {
+                const proxiedPic = `http://localhost:3000/api/image-proxy?url=${encodeURIComponent(data.profilePicture)}`;
+                profileIcon.innerHTML = `<img src="${proxiedPic}" onerror="this.outerHTML='${data.profileName[0]}'">`;
+            } else {
+                profileIcon.textContent = data.profileName ? data.profileName[0].toUpperCase() : '?';
+            }
+
+            document.getElementById('profileName').textContent = (isFacebook ? '' : '@') + (data.profileName || 'Unknown');
+            document.getElementById('profileUrl').textContent = data.url;
+            document.getElementById('followers').textContent = data.followers || 'N/A';
+            
+            const followingStat = document.getElementById('followingStat');
+            if (isFacebook && data.following) {
+                followingStat.style.display = '';
+                document.getElementById('following').textContent = data.following;
+            } else { followingStat.style.display = 'none'; }
+
+            document.getElementById('totalPosts').textContent = data.totalPostsOnProfile || 'N/A';
+            document.getElementById('scrapedPosts').textContent = data.postsScraped || 0;
+
+            const grid = document.getElementById('postsGrid');
+            grid.innerHTML = '';
+            (data.posts || []).forEach(post => {
+                const card = document.createElement('div');
+                card.className = 'post-card';
+                const proxyImg = post.image ? `http://localhost:3000/api/image-proxy?url=${encodeURIComponent(post.image)}` : '';
+                card.innerHTML = `
+                    <img src="${proxyImg}" class="post-image" onerror="this.src='https://via.placeholder.com/300?text=No+Image'">
+                    <div class="post-content">
+                        <div class="post-number">Post #${post.postNumber}</div>
+                        <div class="post-stats">${renderPostStats(post, platform)}</div>
+                        <div class="post-caption">${post.caption || 'No caption'}</div>
+                        <a href="${post.postUrl}" target="_blank" class="post-link">View on ${platform} →</a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            document.getElementById('results').classList.add('active');
+        }
+
+        // --- Display Logic Website ---
+        function displayWebsiteResults(data) {
+            document.getElementById('socialResultUI').style.display = 'none';
+            const webUI = document.getElementById('websiteResultUI');
+            webUI.classList.add('active');
+
+            // Grade & Overview
+            const gradeBadge = document.getElementById('webGrade');
+            gradeBadge.textContent = data.grade;
+            gradeBadge.className = `grade-badge grade-${data.grade}`;
+            document.getElementById('webGradeLabel').textContent = data.gradeLabel;
+            document.getElementById('webUrlDisplay').textContent = data.url;
+            document.getElementById('webScore').textContent = `${data.totalScore} / ${data.maxScore}`;
+            document.getElementById('webSpeed').textContent = data.pageSpeedScore ? data.pageSpeedScore + '/100' : 'N/A';
+            document.getElementById('webRec').textContent = data.recommendedService;
+
+            // Dimensions
+            const container = document.getElementById('dimensionContainer');
+            container.innerHTML = '<h2 style="text-align:center; margin: 30px 0 20px;">Audit Details</h2>';
+            
+            data.dimensions.forEach(dim => {
+                const perc = Math.round((dim.score / dim.maxScore) * 100);
+                const card = document.createElement('div');
+                card.className = 'dimension-card';
+                
+                let checksHtml = dim.checks.map(c => `
+                    <div class="check-item">
+                        <div class="check-text">
+                            <div>${c.name}</div>
+                            ${!c.passed && c.opportunity ? `<div class="opportunity">💡 ${c.opportunity}</div>` : ''}
+                        </div>
+                        <div class="check-status ${c.passed ? 'status-pass' : 'status-fail'}">
+                            ${c.passed ? '✓ PASSED' : '✕ FAIL'}
+                        </div>
+                    </div>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="dim-header">
+                        <span class="dim-name">${dim.name}</span>
+                        <span>${dim.score}/${dim.maxScore}</span>
+                    </div>
+                    <div class="progress-bg"><div class="progress-fill" style="width: ${perc}%"></div></div>
+                    <div>${checksHtml}</div>
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('results').classList.add('active');
+        }
+
+        function renderPostStats(post, platform) {
+            const isFb = platform === 'facebook';
+            const stats = [
+                { icon: '❤️', val: post.likes },
+                { icon: '💬', val: post.comments },
+                { icon: '👁️', val: post.views, hide: isFb && !post.views },
+                { icon: '↗️', val: post.shares, hide: !isFb }
+            ];
+            return stats.map(s => s.hide ? '' : `<span class="post-stat"><span class="stat-icon">${s.icon}</span>${s.val || 0}</span>`).join('');
+        }
+
+        // Enter Keys
+        document.getElementById('usernameInput').addEventListener('keypress', e => e.key === 'Enter' && startScrape());
+        document.getElementById('fbUrlInput').addEventListener('keypress', e => e.key === 'Enter' && startFacebookScrape());
+        document.getElementById('websiteUrlInput').addEventListener('keypress', e => e.key === 'Enter' && startWebsiteScrape());
     </script>
-</body>
+    </body>
 </html>

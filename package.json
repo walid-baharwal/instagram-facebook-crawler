@@ -1,21 +1,22 @@
 {
-    "name": "social-profile-scraper",
-    "version": "0.1.0",
-    "private": true,
-    "type": "module",
-    "description": "Web UI for scraping public Instagram and Facebook profiles via Puppeteer + Crawlee.",
-    "dependencies": {
-        "@crawlee/impit-client": "^3.0.0",
-        "cors": "^2.8.6",
-        "crawlee": "^3.0.0",
-        "dotenv": "^17.4.2",
-        "express": "^5.2.1",
-        "puppeteer": "*",
-        "puppeteer-extra": "^3.3.6",
-        "puppeteer-extra-plugin-stealth": "^2.11.2"
-    },
-    "scripts": {
-        "start": "node server.js"
-    },
-    "license": "ISC"
+  "name": "social-profile-scraper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Web UI for scraping public Instagram and Facebook profiles via Puppeteer + Crawlee.",
+  "dependencies": {
+    "@crawlee/impit-client": "^3.0.0",
+    "cheerio": "^1.2.0",
+    "cors": "^2.8.6",
+    "crawlee": "^3.0.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "puppeteer": "*",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "ISC"
 }

@@ -3,7 +3,7 @@ node_modules/
 
 # Local environment
 .env
-
+.env.local
 # Auto-generated runtime state
 storage/
 session-data/
