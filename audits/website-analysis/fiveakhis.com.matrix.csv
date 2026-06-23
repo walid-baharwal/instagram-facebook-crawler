@@ -1,0 +1,31 @@
+url,dimension,checkId,checkName,crawlerPassFail,points,maxPoints,expectedPassFail,evidence,correctIncorrect,requiredFix
+https://www.fiveakhis.com,Copywriting & Content,homepage_headline,Homepage Headline,pass,15,15,,BRINGING EXTRAVAGANT FRESH GOURMET BURGERS TO YOU,,
+https://www.fiveakhis.com,Copywriting & Content,value_proposition,Value Proposition,pass,15,15,,"Keeping track has never been so simple. Our brand new app enables you to easily book online, update and manage your account . On top of that you can manage your",,
+https://www.fiveakhis.com,Copywriting & Content,customer_focused_copy,Customer-Focused Copy,pass,10,20,,Deterministic fallback rating from 3 crawled page(s),,
+https://www.fiveakhis.com,Copywriting & Content,cta_language,CTA Language,pass,15,15,,"my order, view basketorder now £, order online, book, contact",,
+https://www.fiveakhis.com,Copywriting & Content,blog_presence,Blog Presence,fail,0,15,,No blog or content section found,,Add a blog or insights section to build authority and improve organic search visibility.
+https://www.fiveakhis.com,Copywriting & Content,content_freshness,Content Freshness,fail,0,10,,No recent content updates detected,,Publish fresh content regularly — update key pages or add new blog posts every quarter.
+https://www.fiveakhis.com,Copywriting & Content,grammar_spelling,Grammar & Spelling,fail,0,0,,ELAVATED,,Proofread all visible copy — errors undermine trust and professionalism.
+https://www.fiveakhis.com,Landing Page & Conversion,above_fold_cta,Above-Fold CTA,pass,25,25,,ORDER ONLINE,,
+https://www.fiveakhis.com,Landing Page & Conversion,enquiry_form,Enquiry Form,pass,20,20,,contact: https://www.fiveakhis.com/contact,,
+https://www.fiveakhis.com,Landing Page & Conversion,contact_details_visibility,Contact Details Visibility,pass,20,20,,12345678910,,
+https://www.fiveakhis.com,Landing Page & Conversion,social_proof,Social Proof,fail,0,20,,No social proof elements detected,,"Add testimonials, client logos, or case studies to build immediate credibility."
+https://www.fiveakhis.com,Landing Page & Conversion,page_clarity,Page Clarity,fail,0,15,,clutter score 346; nav links 10; popups 112; content sections 0,,"Simplify the homepage — one primary message, one primary CTA, fewer competing elements."
+https://www.fiveakhis.com,Technical Health,ssl_certificate,SSL Certificate,pass,20,20,,https://www.fiveakhis.com,,
+https://www.fiveakhis.com,Technical Health,mobile_responsiveness,Mobile Responsiveness,pass,25,25,,"viewport=width=device-width, initial-scale=1.0; responsive signals=true; horizontal overflow=false",,
+https://www.fiveakhis.com,Technical Health,page_speed,Page Speed,fail,0,25,,Google PageSpeed mobile performance score 62/100,,"Optimise images, enable caching, and reduce JavaScript to improve load times."
+https://www.fiveakhis.com,Technical Health,broken_links,Broken Links,pass,20,20,,Checked 13/13 discovered internal links,,
+https://www.fiveakhis.com,Technical Health,google_indexability,Google Indexability,pass,20,20,,No noindex meta or root robots block detected,,
+https://www.fiveakhis.com,Technical Health,broken_images,Broken Images,pass,10,10,,Checked 25/25 image URLs from 3 page(s),,
+https://www.fiveakhis.com,SEO Foundations,meta_titles,Meta Titles,pass,20,20,,homepage: https://www.fiveakhis.com; about: https://www.fiveakhis.com/about; contact: https://www.fiveakhis.com/contact,,
+https://www.fiveakhis.com,SEO Foundations,meta_descriptions,Meta Descriptions,pass,20,20,,homepage: https://www.fiveakhis.com; about: https://www.fiveakhis.com/about; contact: https://www.fiveakhis.com/contact,,
+https://www.fiveakhis.com,SEO Foundations,h1_heading,H1 Heading,fail,0,20,,homepage: https://www.fiveakhis.com; about: https://www.fiveakhis.com/about,,Ensure each key page has exactly one H1 that describes the page topic.
+https://www.fiveakhis.com,SEO Foundations,heading_structure,Heading Structure,fail,0,20,,Skipped from H4 to H6 on homepage: https://www.fiveakhis.com,,Use headings in order — don't jump from H1 to H3 without an H2.
+https://www.fiveakhis.com,SEO Foundations,image_alt_text,Image Alt Text,fail,0,15,,31/87 images have alt text,,Add descriptive alt text to all images for accessibility and SEO.
+https://www.fiveakhis.com,SEO Foundations,url_structure,URL Structure,pass,15,15,,https://www.fiveakhis.com; https://www.fiveakhis.com/about; https://www.fiveakhis.com/contact,,
+https://www.fiveakhis.com,Trust & Credibility,about_team_page,About / Team Page,pass,15,15,,about: https://www.fiveakhis.com/about,,
+https://www.fiveakhis.com,Trust & Credibility,privacy_policy,Privacy Policy,pass,15,15,,Privacy Policy -> https://www.fiveakhis.com/privacypolicy,,
+https://www.fiveakhis.com,Trust & Credibility,cookie_notice,Cookie Notice,pass,15,15,,Cookies Disabled Did you know you have cookies disabled? In order to register on this site and use all of our other great features you will need to have cookies enabled.,,
+https://www.fiveakhis.com,Trust & Credibility,trust_badges,Trust Badges,fail,0,15,,No trust badges or certifications found,,"Display certifications, awards, or accreditations to reinforce credibility."
+https://www.fiveakhis.com,Trust & Credibility,business_details,Business Details,pass,10,10,,"Please feel free to contact us! Five Akhis 186 Waterside, Peartree Bridge, Milton Keynes, MK6 3BX Phone: 01908 235553 Email: info@fiveakhis.com Monday - Sunday 11:00-21:45 Delivery Hours",,
+https://www.fiveakhis.com,Trust & Credibility,social_media_links,Social Media Links,pass,10,10,,"facebook.com, instagram.com",,

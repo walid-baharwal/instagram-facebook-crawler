@@ -1,0 +1,31 @@
+url,dimension,checkId,checkName,crawlerPassFail,points,maxPoints,expectedPassFail,evidence,correctIncorrect,requiredFix
+https://saharldn.com,Copywriting & Content,homepage_headline,Homepage Headline,fail,0,15,,No clear headline found on homepage,,"Add a clear, benefit-led headline above the fold that tells visitors what you do."
+https://saharldn.com,Copywriting & Content,value_proposition,Value Proposition,pass,15,15,,"Premium Textiles, Considered Cuts",,
+https://saharldn.com,Copywriting & Content,customer_focused_copy,Customer-Focused Copy,pass,20,20,,Deterministic fallback rating from 1 crawled page(s),,
+https://saharldn.com,Copywriting & Content,cta_language,CTA Language,pass,15,15,,"the pantry, search, shop our products, view cart, register",,
+https://saharldn.com,Copywriting & Content,blog_presence,Blog Presence,fail,0,15,,No blog or content section found,,Add a blog or insights section to build authority and improve organic search visibility.
+https://saharldn.com,Copywriting & Content,content_freshness,Content Freshness,fail,0,10,,No recent content updates detected,,Publish fresh content regularly — update key pages or add new blog posts every quarter.
+https://saharldn.com,Copywriting & Content,grammar_spelling,Grammar & Spelling,pass,0,0,,No configured spelling patterns matched,,
+https://saharldn.com,Landing Page & Conversion,above_fold_cta,Above-Fold CTA,pass,25,25,,The Pantry,,
+https://saharldn.com,Landing Page & Conversion,enquiry_form,Enquiry Form,pass,20,20,,"homepage: https://saharldn.com via ""Contact""",,
+https://saharldn.com,Landing Page & Conversion,contact_details_visibility,Contact Details Visibility,pass,20,20,,info@saharldn.com,,
+https://saharldn.com,Landing Page & Conversion,social_proof,Social Proof,fail,0,20,,No social proof elements detected,,"Add testimonials, client logos, or case studies to build immediate credibility."
+https://saharldn.com,Landing Page & Conversion,page_clarity,Page Clarity,fail,0,15,,clutter score 129; nav links 25; popups 33; content sections 9,,"Simplify the homepage — one primary message, one primary CTA, fewer competing elements."
+https://saharldn.com,Technical Health,ssl_certificate,SSL Certificate,pass,20,20,,https://saharldn.com,,
+https://saharldn.com,Technical Health,mobile_responsiveness,Mobile Responsiveness,pass,25,25,,"viewport=width=device-width,initial-scale=1, maximum-scale=1; responsive signals=true; horizontal overflow=false",,
+https://saharldn.com,Technical Health,page_speed,Page Speed,fail,0,25,,Google PageSpeed mobile performance score 60/100,,"Optimise images, enable caching, and reduce JavaScript to improve load times."
+https://saharldn.com,Technical Health,broken_links,Broken Links,fail,0,20,,"https://saharldn.com/collections/lighting, https://saharldn.com/pages/privacy-policy",,Fix broken internal links — they harm SEO and frustrate visitors.
+https://saharldn.com,Technical Health,google_indexability,Google Indexability,pass,20,20,,No noindex meta or root robots block detected,,
+https://saharldn.com,Technical Health,broken_images,Broken Images,pass,10,10,,Checked 186/186 image URLs from 1 page(s),,
+https://saharldn.com,SEO Foundations,meta_titles,Meta Titles,pass,20,20,,homepage: https://saharldn.com,,
+https://saharldn.com,SEO Foundations,meta_descriptions,Meta Descriptions,pass,20,20,,homepage: https://saharldn.com,,
+https://saharldn.com,SEO Foundations,h1_heading,H1 Heading,fail,0,20,,homepage: https://saharldn.com,,Ensure each key page has exactly one H1 that describes the page topic.
+https://saharldn.com,SEO Foundations,heading_structure,Heading Structure,pass,20,20,,No skipped heading levels found,,
+https://saharldn.com,SEO Foundations,image_alt_text,Image Alt Text,pass,15,15,,324/328 images have alt text,,
+https://saharldn.com,SEO Foundations,url_structure,URL Structure,pass,15,15,,https://saharldn.com,,
+https://saharldn.com,Trust & Credibility,about_team_page,About / Team Page,fail,0,15,,No about or team page linked from navigation,,Add an About or Team page — people buy from people they trust.
+https://saharldn.com,Trust & Credibility,privacy_policy,Privacy Policy,fail,0,15,,Read Privacy -> https://saharldn.com/pages/privacy-policy,,Publish a privacy policy and link it in the footer — required for GDPR compliance.
+https://saharldn.com,Trust & Credibility,cookie_notice,Cookie Notice,pass,15,15,,Cookie Policy This website uses cookies to ensure you get the best experience on our website. Read Privacy accept allDecline,,
+https://saharldn.com,Trust & Credibility,trust_badges,Trust Badges,fail,0,15,,No trust badges or certifications found,,"Display certifications, awards, or accreditations to reinforce credibility."
+https://saharldn.com,Trust & Credibility,business_details,Business Details,pass,10,10,,"elp MenuReturn PolicySize GuideContact Find us at77A Greenfield Road Whitechapel, London, E1 1EJ (Behind East London Mosque) GBP £ AFN ؋ EUR € ALL L DZD د.ج EUR € GBP £ XCD $ XCD $ GBP £",,
+https://saharldn.com,Trust & Credibility,social_media_links,Social Media Links,pass,10,10,,"instagram.com, tiktok.com",,

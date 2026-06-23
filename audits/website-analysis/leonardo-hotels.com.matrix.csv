@@ -1,0 +1,31 @@
+url,dimension,checkId,checkName,crawlerPassFail,points,maxPoints,expectedPassFail,evidence,correctIncorrect,requiredFix
+https://www.leonardo-hotels.com,Copywriting & Content,homepage_headline,Homepage Headline,pass,15,15,,Come join us,,
+https://www.leonardo-hotels.com,Copywriting & Content,value_proposition,Value Proposition,pass,15,15,,More than 315 hotels in over 137 destinations,,
+https://www.leonardo-hotels.com,Copywriting & Content,customer_focused_copy,Customer-Focused Copy,fail,0,20,,Deterministic fallback rating from 3 crawled page(s),,"Rewrite copy to focus on customer outcomes — use ""you"" and ""your"" more than ""we"" and ""our""."
+https://www.leonardo-hotels.com,Copywriting & Content,cta_language,CTA Language,pass,15,15,,"my bookings, search, explore, explore, explore",,
+https://www.leonardo-hotels.com,Copywriting & Content,blog_presence,Blog Presence,pass,15,15,,Blog by Leonardo Hotels -> https://www.leonardo-hotels.com/blog,,
+https://www.leonardo-hotels.com,Copywriting & Content,content_freshness,Content Freshness,fail,0,10,,No recent content updates detected,,Publish fresh content regularly — update key pages or add new blog posts every quarter.
+https://www.leonardo-hotels.com,Copywriting & Content,grammar_spelling,Grammar & Spelling,pass,0,0,,No configured spelling patterns matched,,
+https://www.leonardo-hotels.com,Landing Page & Conversion,above_fold_cta,Above-Fold CTA,pass,25,25,,My Bookings,,
+https://www.leonardo-hotels.com,Landing Page & Conversion,enquiry_form,Enquiry Form,fail,0,20,,No enquiry form detected,,Add a simple contact form — reduce friction for visitors ready to enquire.
+https://www.leonardo-hotels.com,Landing Page & Conversion,contact_details_visibility,Contact Details Visibility,pass,20,20,,mailto:advantageclub@leonardo-hotels.com\,,
+https://www.leonardo-hotels.com,Landing Page & Conversion,social_proof,Social Proof,fail,0,20,,No social proof elements detected,,"Add testimonials, client logos, or case studies to build immediate credibility."
+https://www.leonardo-hotels.com,Landing Page & Conversion,page_clarity,Page Clarity,fail,0,15,,clutter score 56; nav links 56; popups 0; content sections 0,,"Simplify the homepage — one primary message, one primary CTA, fewer competing elements."
+https://www.leonardo-hotels.com,Technical Health,ssl_certificate,SSL Certificate,pass,20,20,,https://www.leonardo-hotels.com,,
+https://www.leonardo-hotels.com,Technical Health,mobile_responsiveness,Mobile Responsiveness,pass,25,25,,"viewport=width=device-width, initial-scale=1, minimum-scale=1; responsive signals=true; horizontal overflow=false",,
+https://www.leonardo-hotels.com,Technical Health,page_speed,Page Speed,fail,0,25,,Set GOOGLE_PAGESPEED_API_KEY to run the PDF-required PageSpeed check,,"Optimise images, enable caching, and reduce JavaScript to improve load times."
+https://www.leonardo-hotels.com,Technical Health,broken_links,Broken Links,pass,20,20,,Checked 15 internal links,,
+https://www.leonardo-hotels.com,Technical Health,google_indexability,Google Indexability,pass,20,20,,No noindex meta or root robots block detected,,
+https://www.leonardo-hotels.com,Technical Health,broken_images,Broken Images,pass,10,10,,Checked 12 image URLs from 3 page(s),,
+https://www.leonardo-hotels.com,SEO Foundations,meta_titles,Meta Titles,pass,20,20,,homepage: https://www.leonardo-hotels.com; about: https://www.leonardo-hotels.com/about; contact: https://www.leonardo-hotels.com/contact,,
+https://www.leonardo-hotels.com,SEO Foundations,meta_descriptions,Meta Descriptions,pass,20,20,,homepage: https://www.leonardo-hotels.com; about: https://www.leonardo-hotels.com/about; contact: https://www.leonardo-hotels.com/contact,,
+https://www.leonardo-hotels.com,SEO Foundations,h1_heading,H1 Heading,pass,20,20,,homepage: https://www.leonardo-hotels.com; about: https://www.leonardo-hotels.com/about; contact: https://www.leonardo-hotels.com/contact,,
+https://www.leonardo-hotels.com,SEO Foundations,heading_structure,Heading Structure,fail,0,20,,Skipped from H1 to H3 on about: https://www.leonardo-hotels.com/about,,Use headings in order — don't jump from H1 to H3 without an H2.
+https://www.leonardo-hotels.com,SEO Foundations,image_alt_text,Image Alt Text,pass,15,15,,29/41 images have alt text,,
+https://www.leonardo-hotels.com,SEO Foundations,url_structure,URL Structure,pass,15,15,,https://www.leonardo-hotels.com; https://www.leonardo-hotels.com/about; https://www.leonardo-hotels.com/contact,,
+https://www.leonardo-hotels.com,Trust & Credibility,about_team_page,About / Team Page,pass,15,15,,about: https://www.leonardo-hotels.com/about,,
+https://www.leonardo-hotels.com,Trust & Credibility,privacy_policy,Privacy Policy,pass,15,15,,Privacy Notice -> https://www.leonardo-hotels.com/privacy-notice-and-cookie-policy,,
+https://www.leonardo-hotels.com,Trust & Credibility,cookie_notice,Cookie Notice,fail,0,15,,No cookie consent banner found,,Add a GDPR-compliant cookie consent banner for UK visitors.
+https://www.leonardo-hotels.com,Trust & Credibility,trust_badges,Trust Badges,fail,0,15,,No trust badges or certifications found,,"Display certifications, awards, or accreditations to reinforce credibility."
+https://www.leonardo-hotels.com,Trust & Credibility,business_details,Business Details,fail,0,10,,No business address or registration number found,,Display your registered business address and company number in the footer.
+https://www.leonardo-hotels.com,Trust & Credibility,social_media_links,Social Media Links,pass,10,10,,"linkedin.com, facebook.com, instagram.com, youtube.com, tiktok.com",,

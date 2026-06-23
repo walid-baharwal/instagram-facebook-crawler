@@ -1,0 +1,1099 @@
+{
+  "url": "https://crimson-digital.com",
+  "analyzedAt": "2026-06-17T10:36:35.270Z",
+  "totalScore": 430,
+  "maxScore": 500,
+  "grade": "performing",
+  "gradeLabel": "Performing Well",
+  "recommendedService": "Trust & Credibility Enhancement",
+  "dimensions": [
+    {
+      "id": "copywriting_content",
+      "name": "Copywriting & Content",
+      "maxScore": 90,
+      "score": 70,
+      "chartType": "vertical_bar",
+      "checks": [
+        {
+          "id": "homepage_headline",
+          "name": "Homepage Headline",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "Headline: \"The digital partner yourbusiness deserves.\"",
+          "evidence": "The digital partner yourbusiness deserves.",
+          "checkedUrls": [
+            "https://crimson-digital.com"
+          ]
+        },
+        {
+          "id": "value_proposition",
+          "name": "Value Proposition",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "Value proposition visible without scrolling",
+          "evidence": "Smart marketing brings people in. A great website turns them into customers. Crimson Digital handles both — and everything in between.",
+          "checkedUrls": [
+            "https://crimson-digital.com"
+          ]
+        },
+        {
+          "id": "customer_focused_copy",
+          "name": "Customer-Focused Copy",
+          "points": 10,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "AI rating: Average (you/your: 23, we/our: 23)",
+          "evidence": "Deterministic fallback rating from 3 crawled page(s)",
+          "checkedUrls": [
+            "https://crimson-digital.com",
+            "https://crimson-digital.com/services/software",
+            "https://crimson-digital.com/about"
+          ]
+        },
+        {
+          "id": "cta_language",
+          "name": "CTA Language",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "11 CTAs use action words",
+          "evidence": "book a free call, book a free call, book a free call, get a proposal, get started",
+          "checkedUrls": [
+            "https://crimson-digital.com"
+          ]
+        },
+        {
+          "id": "blog_presence",
+          "name": "Blog Presence",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "Blog or content section detected",
+          "evidence": "Blog -> /blog",
+          "checkedUrls": [
+            "https://crimson-digital.com"
+          ]
+        },
+        {
+          "id": "content_freshness",
+          "name": "Content Freshness",
+          "points": 0,
+          "maxPoints": 10,
+          "passed": false,
+          "detail": "No recent content updates detected",
+          "opportunity": "Publish fresh content regularly — update key pages or add new blog posts every quarter.",
+          "checkedUrls": [
+            "https://crimson-digital.com",
+            "https://crimson-digital.com/services/software",
+            "https://crimson-digital.com/about"
+          ]
+        },
+        {
+          "id": "grammar_spelling",
+          "name": "Grammar & Spelling",
+          "points": 0,
+          "maxPoints": 0,
+          "passed": true,
+          "detail": "No obvious grammar or spelling issues",
+          "evidence": "No configured spelling patterns matched",
+          "checkedUrls": [
+            "https://crimson-digital.com"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Publish fresh content regularly — update key pages or add new blog posts every quarter."
+      ]
+    },
+    {
+      "id": "landing_page_conversion",
+      "name": "Landing Page & Conversion",
+      "maxScore": 100,
+      "score": 100,
+      "chartType": "progress_ring",
+      "checks": [
+        {
+          "id": "above_fold_cta",
+          "name": "Above-Fold CTA",
+          "points": 25,
+          "maxPoints": 25,
+          "passed": true,
+          "detail": "Call-to-action visible before scrolling",
+          "evidence": "Book a free call",
+          "checkedUrls": [
+            "https://crimson-digital.com"
+          ],
+          "debugReason": "Rendered desktop viewport controls were inspected."
+        },
+        {
+          "id": "enquiry_form",
+          "name": "Enquiry Form",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Contact or enquiry form found",
+          "evidence": "homepage: https://crimson-digital.com via \"Get a proposal\"",
+          "checkedUrls": [
+            "https://crimson-digital.com",
+            "https://crimson-digital.com/services/software",
+            "https://crimson-digital.com/about"
+          ]
+        },
+        {
+          "id": "contact_details_visibility",
+          "name": "Contact Details Visibility",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Phone or email visible on homepage",
+          "evidence": "anytime.info@crimson-digital.com",
+          "checkedUrls": [
+            "https://crimson-digital.com"
+          ]
+        },
+        {
+          "id": "social_proof",
+          "name": "Social Proof",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Testimonials, reviews, or client logos found",
+          "checkedUrls": [
+            "https://crimson-digital.com",
+            "https://crimson-digital.com/services/software",
+            "https://crimson-digital.com/about"
+          ]
+        },
+        {
+          "id": "page_clarity",
+          "name": "Page Clarity",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "Page layout appears clear and focused",
+          "evidence": "clutter score 17; nav links 14; popups 0; content sections 7",
+          "checkedUrls": [
+            "https://crimson-digital.com"
+          ]
+        }
+      ],
+      "opportunities": []
+    },
+    {
+      "id": "technical_health",
+      "name": "Technical Health",
+      "maxScore": 120,
+      "score": 120,
+      "chartType": "progress_ring",
+      "checks": [
+        {
+          "id": "ssl_certificate",
+          "name": "SSL Certificate",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Site runs on HTTPS",
+          "evidence": "https://crimson-digital.com",
+          "checkedUrls": [
+            "https://crimson-digital.com"
+          ]
+        },
+        {
+          "id": "mobile_responsiveness",
+          "name": "Mobile Responsiveness",
+          "points": 25,
+          "maxPoints": 25,
+          "passed": true,
+          "detail": "Viewport meta tag and responsive CSS detected",
+          "evidence": "viewport=width=device-width, initial-scale=1; responsive signals=true; horizontal overflow=false",
+          "checkedUrls": [
+            "https://crimson-digital.com"
+          ]
+        },
+        {
+          "id": "page_speed",
+          "name": "Page Speed",
+          "points": 25,
+          "maxPoints": 25,
+          "passed": true,
+          "detail": "Google PageSpeed score: 97/100",
+          "evidence": "Google PageSpeed mobile performance score 97/100",
+          "checkedUrls": [
+            "https://crimson-digital.com"
+          ],
+          "pageSpeedScore": 97
+        },
+        {
+          "id": "broken_links",
+          "name": "Broken Links",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Checked 18 internal links — all working",
+          "evidence": "Checked 18/18 discovered internal links",
+          "checkedUrls": [
+            "https://crimson-digital.com",
+            "https://crimson-digital.com/services/software",
+            "https://crimson-digital.com/about"
+          ]
+        },
+        {
+          "id": "google_indexability",
+          "name": "Google Indexability",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Site appears crawlable by Google",
+          "evidence": "No noindex meta or root robots block detected",
+          "checkedUrls": [
+            "https://crimson-digital.com",
+            "https://crimson-digital.com/robots.txt"
+          ]
+        },
+        {
+          "id": "broken_images",
+          "name": "Broken Images",
+          "points": 10,
+          "maxPoints": 10,
+          "passed": true,
+          "detail": "Checked 6 images — all loading",
+          "evidence": "Checked 6/6 image URLs from 3 page(s)",
+          "checkedUrls": [
+            "https://crimson-digital.com",
+            "https://crimson-digital.com/services/software",
+            "https://crimson-digital.com/about"
+          ]
+        }
+      ],
+      "opportunities": []
+    },
+    {
+      "id": "seo_foundations",
+      "name": "SEO Foundations",
+      "maxScore": 110,
+      "score": 90,
+      "chartType": "donut",
+      "checks": [
+        {
+          "id": "meta_titles",
+          "name": "Meta Titles",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "All 3 key pages pass",
+          "evidence": "homepage: https://crimson-digital.com; services: https://crimson-digital.com/services/software; about: https://crimson-digital.com/about",
+          "checkedUrls": [
+            "https://crimson-digital.com",
+            "https://crimson-digital.com/services/software",
+            "https://crimson-digital.com/about"
+          ]
+        },
+        {
+          "id": "meta_descriptions",
+          "name": "Meta Descriptions",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "All 3 key pages pass",
+          "evidence": "homepage: https://crimson-digital.com; services: https://crimson-digital.com/services/software; about: https://crimson-digital.com/about",
+          "checkedUrls": [
+            "https://crimson-digital.com",
+            "https://crimson-digital.com/services/software",
+            "https://crimson-digital.com/about"
+          ]
+        },
+        {
+          "id": "h1_heading",
+          "name": "H1 Heading",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Each key page has exactly one H1",
+          "evidence": "homepage: https://crimson-digital.com; services: https://crimson-digital.com/services/software; about: https://crimson-digital.com/about",
+          "checkedUrls": [
+            "https://crimson-digital.com",
+            "https://crimson-digital.com/services/software",
+            "https://crimson-digital.com/about"
+          ]
+        },
+        {
+          "id": "heading_structure",
+          "name": "Heading Structure",
+          "points": 0,
+          "maxPoints": 20,
+          "passed": false,
+          "detail": "Heading levels are skipped on one or more pages",
+          "opportunity": "Use headings in order — don't jump from H1 to H3 without an H2.",
+          "evidence": "Skipped from H3 to H5 on homepage: https://crimson-digital.com",
+          "checkedUrls": [
+            "https://crimson-digital.com"
+          ]
+        },
+        {
+          "id": "image_alt_text",
+          "name": "Image Alt Text",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "100% of images have descriptive alt text",
+          "evidence": "7/7 images have alt text",
+          "checkedUrls": [
+            "https://crimson-digital.com",
+            "https://crimson-digital.com/services/software",
+            "https://crimson-digital.com/about"
+          ]
+        },
+        {
+          "id": "url_structure",
+          "name": "URL Structure",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "URLs are clean and readable",
+          "evidence": "https://crimson-digital.com; https://crimson-digital.com/services/software; https://crimson-digital.com/about",
+          "checkedUrls": [
+            "https://crimson-digital.com",
+            "https://crimson-digital.com/services/software",
+            "https://crimson-digital.com/about"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Use headings in order — don't jump from H1 to H3 without an H2."
+      ]
+    },
+    {
+      "id": "trust_credibility",
+      "name": "Trust & Credibility",
+      "maxScore": 80,
+      "score": 50,
+      "chartType": "donut",
+      "checks": [
+        {
+          "id": "about_team_page",
+          "name": "About / Team Page",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "About or team page found in navigation",
+          "evidence": "about: https://crimson-digital.com/about",
+          "checkedUrls": [
+            "https://crimson-digital.com",
+            "https://crimson-digital.com/services/software",
+            "https://crimson-digital.com/about"
+          ]
+        },
+        {
+          "id": "privacy_policy",
+          "name": "Privacy Policy",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "Privacy policy page linked and reachable",
+          "evidence": "Privacy policy -> https://crimson-digital.com/legal/privacy-policy",
+          "checkedUrls": [
+            "https://crimson-digital.com",
+            "https://crimson-digital.com/legal/privacy-policy"
+          ]
+        },
+        {
+          "id": "cookie_notice",
+          "name": "Cookie Notice",
+          "points": 0,
+          "maxPoints": 15,
+          "passed": false,
+          "detail": "No cookie consent banner found",
+          "opportunity": "Add a GDPR-compliant cookie consent banner for UK visitors.",
+          "checkedUrls": [
+            "https://crimson-digital.com"
+          ],
+          "debugReason": "Rendered first-visit homepage HTML was checked"
+        },
+        {
+          "id": "trust_badges",
+          "name": "Trust Badges",
+          "points": 0,
+          "maxPoints": 15,
+          "passed": false,
+          "detail": "No trust badges or certifications found",
+          "opportunity": "Display certifications, awards, or accreditations to reinforce credibility.",
+          "checkedUrls": [
+            "https://crimson-digital.com",
+            "https://crimson-digital.com/services/software",
+            "https://crimson-digital.com/about"
+          ]
+        },
+        {
+          "id": "business_details",
+          "name": "Business Details",
+          "points": 10,
+          "maxPoints": 10,
+          "passed": true,
+          "detail": "Business address or registration number visible",
+          "evidence": "spam. Unsubscribe anytime.info@crimson-digital.com+44 7845 83401166 Paul Street, London, EC2A 4NA© 2026 Crimson Digital Ltd. All rights reserved.UKMade in London · Registered in England &",
+          "checkedUrls": [
+            "https://crimson-digital.com",
+            "https://crimson-digital.com/services/software",
+            "https://crimson-digital.com/about"
+          ]
+        },
+        {
+          "id": "social_media_links",
+          "name": "Social Media Links",
+          "points": 10,
+          "maxPoints": 10,
+          "passed": true,
+          "detail": "Social profiles linked: linkedin.com, facebook.com, instagram.com",
+          "evidence": "linkedin.com, facebook.com, instagram.com",
+          "checkedUrls": [
+            "https://crimson-digital.com"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Add a GDPR-compliant cookie consent banner for UK visitors.",
+        "Display certifications, awards, or accreditations to reinforce credibility."
+      ]
+    }
+  ],
+  "pageSpeedScore": 97,
+  "productionReadiness": {
+    "ready": true,
+    "warnings": [],
+    "requiredServices": {
+      "googlePageSpeed": "ok",
+      "renderedBrowser": "ok"
+    }
+  },
+  "crawlMetadata": {
+    "pages": [
+      {
+        "url": "https://crimson-digital.com",
+        "pageType": "homepage",
+        "source": "rendered",
+        "renderAttempted": true,
+        "renderMetrics": {
+          "desktop": {
+            "width": 1366,
+            "height": 900,
+            "scrollWidth": 1366,
+            "bodyTextLength": 10743,
+            "h1Count": 1,
+            "visibleButtons": [
+              "Services",
+              "How it works",
+              "About",
+              "Blog",
+              "Book a free call",
+              "Book a free call",
+              "Get a proposal"
+            ]
+          },
+          "mobile": {
+            "width": 390,
+            "height": 844,
+            "scrollWidth": 390,
+            "hasHorizontalOverflow": false
+          },
+          "interactiveForms": [
+            {
+              "triggerText": "Get a proposal",
+              "text": "Email address or phone number Business website optional Services interested in select all that apply Select services… Monthly budget range Select a budget range… Under £500 per month £500 – £1,000 per month £1,000 – £2,500 per month £2,500 – £5,000 per month £5,000+ per month Not sure yet Anything else you'd like us to know optional Send my proposal request",
+              "html": "<form class=\"proposal-form\" novalidate=\"\"><div class=\"pf-field\"><label for=\"pf-contact\">Email address or phone number</label><input id=\"pf-contact\" placeholder=\"yourname@email.com or +44 7700 000000\" class=\"\" type=\"text\" value=\"\"></div><div class=\"pf-field\"><label for=\"pf-website\">Business website <span class=\"pf-optional\">optional</span></label><input id=\"pf-website\" placeholder=\"https://yourwebsite.com\" type=\"url\" value=\"\"></div><div class=\"pf-field\"><label>Services interested in <span class=\"pf-optional\">select all that apply</span></label><div class=\"pf-collapse \"><button type=\"button\" class=\"pf-collapse-trigger\"><span class=\"pf-trigger-label \">Select services…</span><svg class=\"pf-chevron \" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M6 9l6 6 6-6\"></path></svg></button></div></div><div class=\"pf-field\"><label for=\"pf-budget\">Monthly budget range</label><select id=\"pf-budget\" class=\"\"><option value=\"\" disabled=\"\">Select a budget range…</option><option value=\"Under £500 per month\">Under £500 per month</option><option value=\"£500 – £1,000 per month\">£500 – £1,000 per month</option><option value=\"£1,000 – £2,500 per month\">£1,000 – £2,500 per month</option><option value=\"£2,500 – £5,000 per month\">£2,500 – £5,000 per month</option><option value=\"£5,000+ per month\">£5,000+ per month</option><option value=\"Not sure yet\">Not sure yet</option></select></div><div class=\"pf-field\"><label for=\"pf-message\">Anything else you'd like us to know <span class=\"pf-optional\">optional</span></label><textarea id=\"pf-message\" placeholder=\"Tell us about your goals, current challenges, or anything specific you have in mind…\" rows=\"3\"></textarea></div><button type=\"submit\" class=\"proposal-submit-btn\">Send my proposal request</button></form>",
+              "fields": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "name": "",
+                  "id": "pf-contact",
+                  "placeholder": "yourname@email.com or +44 7700 000000",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": ""
+                },
+                {
+                  "tag": "input",
+                  "type": "url",
+                  "name": "",
+                  "id": "pf-website",
+                  "placeholder": "https://yourwebsite.com",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "button",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": "Select services…"
+                },
+                {
+                  "tag": "select",
+                  "type": "",
+                  "name": "",
+                  "id": "pf-budget",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": "Select a budget range…Under £500 per month£500 – £1,000 per month£1,000 – £2,500 per month£2,500 – £5,000 per month£5,000+ per monthNot sure yet"
+                },
+                {
+                  "tag": "textarea",
+                  "type": "",
+                  "name": "",
+                  "id": "pf-message",
+                  "placeholder": "Tell us about your goals, current challenges, or anything specific you have in mind…",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "submit",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": "Send my proposal request"
+                }
+              ]
+            },
+            {
+              "triggerText": "Get a proposal",
+              "text": "GET GROWTH TIPS IN YOUR INBOX Monthly. No spam. Unsubscribe anytime.",
+              "html": "<form class=\"footer-newsletter\"><label class=\"footer-newsletter-label\">Get growth tips in your inbox</label><div class=\"footer-newsletter-row\"><input type=\"email\" required=\"\" placeholder=\"you@yourbusiness.com\" class=\"footer-newsletter-input\" aria-label=\"Email address\" value=\"\"><button type=\"submit\" class=\"footer-newsletter-btn\" aria-label=\"Subscribe\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg></button></div><span class=\"footer-newsletter-note\">Monthly. No spam. Unsubscribe anytime.</span></form>",
+              "fields": [
+                {
+                  "tag": "input",
+                  "type": "email",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "you@yourbusiness.com",
+                  "value": "",
+                  "ariaLabel": "Email address",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "submit",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "Subscribe",
+                  "text": ""
+                }
+              ]
+            },
+            {
+              "triggerText": "Get started",
+              "text": "Email address or phone number Business website optional Services interested in select all that apply Select services… Monthly budget range Select a budget range… Under £500 per month £500 – £1,000 per month £1,000 – £2,500 per month £2,500 – £5,000 per month £5,000+ per month Not sure yet Anything else you'd like us to know optional Send my proposal request",
+              "html": "<form class=\"proposal-form\" novalidate=\"\"><div class=\"pf-field\"><label for=\"pf-contact\">Email address or phone number</label><input id=\"pf-contact\" placeholder=\"yourname@email.com or +44 7700 000000\" class=\"\" type=\"text\" value=\"\"></div><div class=\"pf-field\"><label for=\"pf-website\">Business website <span class=\"pf-optional\">optional</span></label><input id=\"pf-website\" placeholder=\"https://yourwebsite.com\" type=\"url\" value=\"\"></div><div class=\"pf-field\"><label>Services interested in <span class=\"pf-optional\">select all that apply</span></label><div class=\"pf-collapse \"><button type=\"button\" class=\"pf-collapse-trigger\"><span class=\"pf-trigger-label \">Select services…</span><svg class=\"pf-chevron \" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M6 9l6 6 6-6\"></path></svg></button></div></div><div class=\"pf-field\"><label for=\"pf-budget\">Monthly budget range</label><select id=\"pf-budget\" class=\"\"><option value=\"\" disabled=\"\">Select a budget range…</option><option value=\"Under £500 per month\">Under £500 per month</option><option value=\"£500 – £1,000 per month\">£500 – £1,000 per month</option><option value=\"£1,000 – £2,500 per month\">£1,000 – £2,500 per month</option><option value=\"£2,500 – £5,000 per month\">£2,500 – £5,000 per month</option><option value=\"£5,000+ per month\">£5,000+ per month</option><option value=\"Not sure yet\">Not sure yet</option></select></div><div class=\"pf-field\"><label for=\"pf-message\">Anything else you'd like us to know <span class=\"pf-optional\">optional</span></label><textarea id=\"pf-message\" placeholder=\"Tell us about your goals, current challenges, or anything specific you have in mind…\" rows=\"3\"></textarea></div><button type=\"submit\" class=\"proposal-submit-btn\">Send my proposal request</button></form>",
+              "fields": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "name": "",
+                  "id": "pf-contact",
+                  "placeholder": "yourname@email.com or +44 7700 000000",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": ""
+                },
+                {
+                  "tag": "input",
+                  "type": "url",
+                  "name": "",
+                  "id": "pf-website",
+                  "placeholder": "https://yourwebsite.com",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "button",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": "Select services…"
+                },
+                {
+                  "tag": "select",
+                  "type": "",
+                  "name": "",
+                  "id": "pf-budget",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": "Select a budget range…Under £500 per month£500 – £1,000 per month£1,000 – £2,500 per month£2,500 – £5,000 per month£5,000+ per monthNot sure yet"
+                },
+                {
+                  "tag": "textarea",
+                  "type": "",
+                  "name": "",
+                  "id": "pf-message",
+                  "placeholder": "Tell us about your goals, current challenges, or anything specific you have in mind…",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "submit",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": "Send my proposal request"
+                }
+              ]
+            },
+            {
+              "triggerText": "Get started",
+              "text": "GET GROWTH TIPS IN YOUR INBOX Monthly. No spam. Unsubscribe anytime.",
+              "html": "<form class=\"footer-newsletter\"><label class=\"footer-newsletter-label\">Get growth tips in your inbox</label><div class=\"footer-newsletter-row\"><input type=\"email\" required=\"\" placeholder=\"you@yourbusiness.com\" class=\"footer-newsletter-input\" aria-label=\"Email address\" value=\"\"><button type=\"submit\" class=\"footer-newsletter-btn\" aria-label=\"Subscribe\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg></button></div><span class=\"footer-newsletter-note\">Monthly. No spam. Unsubscribe anytime.</span></form>",
+              "fields": [
+                {
+                  "tag": "input",
+                  "type": "email",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "you@yourbusiness.com",
+                  "value": "",
+                  "ariaLabel": "Email address",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "submit",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "Subscribe",
+                  "text": ""
+                }
+              ]
+            },
+            {
+              "triggerText": "Enquiry",
+              "text": "GET GROWTH TIPS IN YOUR INBOX Monthly. No spam. Unsubscribe anytime.",
+              "html": "<form class=\"footer-newsletter\"><label class=\"footer-newsletter-label\">Get growth tips in your inbox</label><div class=\"footer-newsletter-row\"><input type=\"email\" required=\"\" placeholder=\"you@yourbusiness.com\" class=\"footer-newsletter-input\" aria-label=\"Email address\" value=\"\"><button type=\"submit\" class=\"footer-newsletter-btn\" aria-label=\"Subscribe\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg></button></div><span class=\"footer-newsletter-note\">Monthly. No spam. Unsubscribe anytime.</span></form>",
+              "fields": [
+                {
+                  "tag": "input",
+                  "type": "email",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "you@yourbusiness.com",
+                  "value": "",
+                  "ariaLabel": "Email address",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "submit",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "Subscribe",
+                  "text": ""
+                }
+              ]
+            },
+            {
+              "triggerText": "Book a free call",
+              "text": "GET GROWTH TIPS IN YOUR INBOX Monthly. No spam. Unsubscribe anytime.",
+              "html": "<form class=\"footer-newsletter\"><label class=\"footer-newsletter-label\">Get growth tips in your inbox</label><div class=\"footer-newsletter-row\"><input type=\"email\" required=\"\" placeholder=\"you@yourbusiness.com\" class=\"footer-newsletter-input\" aria-label=\"Email address\" value=\"\"><button type=\"submit\" class=\"footer-newsletter-btn\" aria-label=\"Subscribe\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg></button></div><span class=\"footer-newsletter-note\">Monthly. No spam. Unsubscribe anytime.</span></form>",
+              "fields": [
+                {
+                  "tag": "input",
+                  "type": "email",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "you@yourbusiness.com",
+                  "value": "",
+                  "ariaLabel": "Email address",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "submit",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "Subscribe",
+                  "text": ""
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "url": "https://crimson-digital.com/services/software",
+        "pageType": "services",
+        "source": "rendered",
+        "renderAttempted": true,
+        "renderMetrics": {
+          "desktop": {
+            "width": 1366,
+            "height": 900,
+            "scrollWidth": 1366,
+            "bodyTextLength": 1796,
+            "h1Count": 1,
+            "visibleButtons": [
+              "Services",
+              "How it works",
+              "About",
+              "Blog",
+              "Book a free call",
+              "Web Developmentfrom £349",
+              "App DevelopmentCustom quote",
+              "Custom SoftwareCustom quote",
+              "AI IntegrationCustom quote"
+            ]
+          },
+          "mobile": {
+            "width": 390,
+            "height": 844,
+            "scrollWidth": 390,
+            "hasHorizontalOverflow": false
+          },
+          "interactiveForms": [
+            {
+              "triggerText": "Book a free call",
+              "text": "GET GROWTH TIPS IN YOUR INBOX Monthly. No spam. Unsubscribe anytime.",
+              "html": "<form class=\"footer-newsletter\"><label class=\"footer-newsletter-label\">Get growth tips in your inbox</label><div class=\"footer-newsletter-row\"><input type=\"email\" required=\"\" placeholder=\"you@yourbusiness.com\" class=\"footer-newsletter-input\" aria-label=\"Email address\" value=\"\"><button type=\"submit\" class=\"footer-newsletter-btn\" aria-label=\"Subscribe\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg></button></div><span class=\"footer-newsletter-note\">Monthly. No spam. Unsubscribe anytime.</span></form>",
+              "fields": [
+                {
+                  "tag": "input",
+                  "type": "email",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "you@yourbusiness.com",
+                  "value": "",
+                  "ariaLabel": "Email address",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "submit",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "Subscribe",
+                  "text": ""
+                }
+              ]
+            },
+            {
+              "triggerText": "Quote",
+              "text": "GET GROWTH TIPS IN YOUR INBOX Monthly. No spam. Unsubscribe anytime.",
+              "html": "<form class=\"footer-newsletter\"><label class=\"footer-newsletter-label\">Get growth tips in your inbox</label><div class=\"footer-newsletter-row\"><input type=\"email\" required=\"\" placeholder=\"you@yourbusiness.com\" class=\"footer-newsletter-input\" aria-label=\"Email address\" value=\"\"><button type=\"submit\" class=\"footer-newsletter-btn\" aria-label=\"Subscribe\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg></button></div><span class=\"footer-newsletter-note\">Monthly. No spam. Unsubscribe anytime.</span></form>",
+              "fields": [
+                {
+                  "tag": "input",
+                  "type": "email",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "you@yourbusiness.com",
+                  "value": "",
+                  "ariaLabel": "Email address",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "submit",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "Subscribe",
+                  "text": ""
+                }
+              ]
+            },
+            {
+              "triggerText": "App DevelopmentCustom quote",
+              "text": "GET GROWTH TIPS IN YOUR INBOX Monthly. No spam. Unsubscribe anytime.",
+              "html": "<form class=\"footer-newsletter\"><label class=\"footer-newsletter-label\">Get growth tips in your inbox</label><div class=\"footer-newsletter-row\"><input type=\"email\" required=\"\" placeholder=\"you@yourbusiness.com\" class=\"footer-newsletter-input\" aria-label=\"Email address\" value=\"\"><button type=\"submit\" class=\"footer-newsletter-btn\" aria-label=\"Subscribe\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg></button></div><span class=\"footer-newsletter-note\">Monthly. No spam. Unsubscribe anytime.</span></form>",
+              "fields": [
+                {
+                  "tag": "input",
+                  "type": "email",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "you@yourbusiness.com",
+                  "value": "",
+                  "ariaLabel": "Email address",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "submit",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "Subscribe",
+                  "text": ""
+                }
+              ]
+            },
+            {
+              "triggerText": "Custom SoftwareCustom quote",
+              "text": "GET GROWTH TIPS IN YOUR INBOX Monthly. No spam. Unsubscribe anytime.",
+              "html": "<form class=\"footer-newsletter\"><label class=\"footer-newsletter-label\">Get growth tips in your inbox</label><div class=\"footer-newsletter-row\"><input type=\"email\" required=\"\" placeholder=\"you@yourbusiness.com\" class=\"footer-newsletter-input\" aria-label=\"Email address\" value=\"\"><button type=\"submit\" class=\"footer-newsletter-btn\" aria-label=\"Subscribe\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg></button></div><span class=\"footer-newsletter-note\">Monthly. No spam. Unsubscribe anytime.</span></form>",
+              "fields": [
+                {
+                  "tag": "input",
+                  "type": "email",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "you@yourbusiness.com",
+                  "value": "",
+                  "ariaLabel": "Email address",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "submit",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "Subscribe",
+                  "text": ""
+                }
+              ]
+            },
+            {
+              "triggerText": "AI IntegrationCustom quote",
+              "text": "GET GROWTH TIPS IN YOUR INBOX Monthly. No spam. Unsubscribe anytime.",
+              "html": "<form class=\"footer-newsletter\"><label class=\"footer-newsletter-label\">Get growth tips in your inbox</label><div class=\"footer-newsletter-row\"><input type=\"email\" required=\"\" placeholder=\"you@yourbusiness.com\" class=\"footer-newsletter-input\" aria-label=\"Email address\" value=\"\"><button type=\"submit\" class=\"footer-newsletter-btn\" aria-label=\"Subscribe\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg></button></div><span class=\"footer-newsletter-note\">Monthly. No spam. Unsubscribe anytime.</span></form>",
+              "fields": [
+                {
+                  "tag": "input",
+                  "type": "email",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "you@yourbusiness.com",
+                  "value": "",
+                  "ariaLabel": "Email address",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "submit",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "Subscribe",
+                  "text": ""
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "url": "https://crimson-digital.com/about",
+        "pageType": "about",
+        "source": "rendered",
+        "renderAttempted": true,
+        "renderMetrics": {
+          "desktop": {
+            "width": 1366,
+            "height": 900,
+            "scrollWidth": 1366,
+            "bodyTextLength": 4096,
+            "h1Count": 1,
+            "visibleButtons": [
+              "Services",
+              "How it works",
+              "About",
+              "Blog",
+              "Book a free call",
+              "Get a proposal",
+              "How it works"
+            ]
+          },
+          "mobile": {
+            "width": 390,
+            "height": 844,
+            "scrollWidth": 390,
+            "hasHorizontalOverflow": false
+          },
+          "interactiveForms": [
+            {
+              "triggerText": "Get a proposal",
+              "text": "Email address or phone number Business website optional Services interested in select all that apply Select services… Monthly budget range Select a budget range… Under £500 per month £500 – £1,000 per month £1,000 – £2,500 per month £2,500 – £5,000 per month £5,000+ per month Not sure yet Anything else you'd like us to know optional Send my proposal request",
+              "html": "<form class=\"proposal-form\" novalidate=\"\"><div class=\"pf-field\"><label for=\"pf-contact\">Email address or phone number</label><input id=\"pf-contact\" placeholder=\"yourname@email.com or +44 7700 000000\" class=\"\" type=\"text\" value=\"\"></div><div class=\"pf-field\"><label for=\"pf-website\">Business website <span class=\"pf-optional\">optional</span></label><input id=\"pf-website\" placeholder=\"https://yourwebsite.com\" type=\"url\" value=\"\"></div><div class=\"pf-field\"><label>Services interested in <span class=\"pf-optional\">select all that apply</span></label><div class=\"pf-collapse \"><button type=\"button\" class=\"pf-collapse-trigger\"><span class=\"pf-trigger-label \">Select services…</span><svg class=\"pf-chevron \" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M6 9l6 6 6-6\"></path></svg></button></div></div><div class=\"pf-field\"><label for=\"pf-budget\">Monthly budget range</label><select id=\"pf-budget\" class=\"\"><option value=\"\" disabled=\"\">Select a budget range…</option><option value=\"Under £500 per month\">Under £500 per month</option><option value=\"£500 – £1,000 per month\">£500 – £1,000 per month</option><option value=\"£1,000 – £2,500 per month\">£1,000 – £2,500 per month</option><option value=\"£2,500 – £5,000 per month\">£2,500 – £5,000 per month</option><option value=\"£5,000+ per month\">£5,000+ per month</option><option value=\"Not sure yet\">Not sure yet</option></select></div><div class=\"pf-field\"><label for=\"pf-message\">Anything else you'd like us to know <span class=\"pf-optional\">optional</span></label><textarea id=\"pf-message\" placeholder=\"Tell us about your goals, current challenges, or anything specific you have in mind…\" rows=\"3\"></textarea></div><button type=\"submit\" class=\"proposal-submit-btn\">Send my proposal request</button></form>",
+              "fields": [
+                {
+                  "tag": "input",
+                  "type": "text",
+                  "name": "",
+                  "id": "pf-contact",
+                  "placeholder": "yourname@email.com or +44 7700 000000",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": ""
+                },
+                {
+                  "tag": "input",
+                  "type": "url",
+                  "name": "",
+                  "id": "pf-website",
+                  "placeholder": "https://yourwebsite.com",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "button",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": "Select services…"
+                },
+                {
+                  "tag": "select",
+                  "type": "",
+                  "name": "",
+                  "id": "pf-budget",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": "Select a budget range…Under £500 per month£500 – £1,000 per month£1,000 – £2,500 per month£2,500 – £5,000 per month£5,000+ per monthNot sure yet"
+                },
+                {
+                  "tag": "textarea",
+                  "type": "",
+                  "name": "",
+                  "id": "pf-message",
+                  "placeholder": "Tell us about your goals, current challenges, or anything specific you have in mind…",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "submit",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "",
+                  "text": "Send my proposal request"
+                }
+              ]
+            },
+            {
+              "triggerText": "Get a proposal",
+              "text": "GET GROWTH TIPS IN YOUR INBOX Monthly. No spam. Unsubscribe anytime.",
+              "html": "<form class=\"footer-newsletter\"><label class=\"footer-newsletter-label\">Get growth tips in your inbox</label><div class=\"footer-newsletter-row\"><input type=\"email\" required=\"\" placeholder=\"you@yourbusiness.com\" class=\"footer-newsletter-input\" aria-label=\"Email address\" value=\"\"><button type=\"submit\" class=\"footer-newsletter-btn\" aria-label=\"Subscribe\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg></button></div><span class=\"footer-newsletter-note\">Monthly. No spam. Unsubscribe anytime.</span></form>",
+              "fields": [
+                {
+                  "tag": "input",
+                  "type": "email",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "you@yourbusiness.com",
+                  "value": "",
+                  "ariaLabel": "Email address",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "submit",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "Subscribe",
+                  "text": ""
+                }
+              ]
+            },
+            {
+              "triggerText": "Contact",
+              "text": "GET GROWTH TIPS IN YOUR INBOX Monthly. No spam. Unsubscribe anytime.",
+              "html": "<form class=\"footer-newsletter\"><label class=\"footer-newsletter-label\">Get growth tips in your inbox</label><div class=\"footer-newsletter-row\"><input type=\"email\" required=\"\" placeholder=\"you@yourbusiness.com\" class=\"footer-newsletter-input\" aria-label=\"Email address\" value=\"\"><button type=\"submit\" class=\"footer-newsletter-btn\" aria-label=\"Subscribe\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg></button></div><span class=\"footer-newsletter-note\">Monthly. No spam. Unsubscribe anytime.</span></form>",
+              "fields": [
+                {
+                  "tag": "input",
+                  "type": "email",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "you@yourbusiness.com",
+                  "value": "",
+                  "ariaLabel": "Email address",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "submit",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "Subscribe",
+                  "text": ""
+                }
+              ]
+            },
+            {
+              "triggerText": "Book a free call",
+              "text": "GET GROWTH TIPS IN YOUR INBOX Monthly. No spam. Unsubscribe anytime.",
+              "html": "<form class=\"footer-newsletter\"><label class=\"footer-newsletter-label\">Get growth tips in your inbox</label><div class=\"footer-newsletter-row\"><input type=\"email\" required=\"\" placeholder=\"you@yourbusiness.com\" class=\"footer-newsletter-input\" aria-label=\"Email address\" value=\"\"><button type=\"submit\" class=\"footer-newsletter-btn\" aria-label=\"Subscribe\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg></button></div><span class=\"footer-newsletter-note\">Monthly. No spam. Unsubscribe anytime.</span></form>",
+              "fields": [
+                {
+                  "tag": "input",
+                  "type": "email",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "you@yourbusiness.com",
+                  "value": "",
+                  "ariaLabel": "Email address",
+                  "text": ""
+                },
+                {
+                  "tag": "button",
+                  "type": "submit",
+                  "name": "",
+                  "id": "",
+                  "placeholder": "",
+                  "value": "",
+                  "ariaLabel": "Subscribe",
+                  "text": ""
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "robotsTxtChecked": false,
+    "pageSpeedSource": "google_pagespeed_api"
+  }
+}

@@ -133,6 +133,23 @@ async function extractFacebookPageMetadata(page) {
             }
         }
 
+        let coverImage = null;
+        {
+            const candidates = [];
+            for (const img of main.querySelectorAll('img[src]')) {
+                const src = img.getAttribute('src') || '';
+                if (!src.includes('fbcdn.net')) continue;
+                const alt = (img.getAttribute('alt') || '').toLowerCase();
+                if (alt.includes('profile picture')) continue;
+                const w = parseInt(img.getAttribute('width') || '0', 10) || img.naturalWidth || 0;
+                const h = parseInt(img.getAttribute('height') || '0', 10) || img.naturalHeight || 0;
+                if (Math.max(w, h) < 300) continue;
+                candidates.push({ src, area: w * h });
+            }
+            candidates.sort((a, b) => b.area - a.area);
+            coverImage = candidates[0]?.src || null;
+        }
+
         // ----- Profile picture -----
         // The page-header avatar can show up in a few shapes:
         //   - <svg aria-label="<name>"><image xlink:href="..."/></svg>  (pages)
@@ -230,8 +247,33 @@ async function extractFacebookPageMetadata(page) {
         }
 
         const pageTitle = (document.title || '').replace(/^\(\d+\)\s*/, '').trim() || null;
+        const mainText = (main.innerText || main.textContent || '').trim();
+        const emailMatch = mainText.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+        const compactText = mainText.replace(/[\u00a0\n]+/g, ' ');
+        const phoneMatch = compactText.match(/(?:\+?\d[\d ().-]{7,}\d)/);
+        const websiteLink = Array.from(main.querySelectorAll('a[href]'))
+            .map(a => a.href)
+            .find(href => /^https?:\/\//i.test(href) && !/facebook\.com|fb\.com|messenger\.com|l\.facebook\.com/i.test(href));
+        const ratingMatch = mainText.match(/([1-5](?:\.\d)?)\s*(?:out of 5|stars?)/i);
+        const reviewsMatch = mainText.match(/([\d.,]+\s*[KMB]?)\s+reviews?/i);
+        const ctaButton = Array.from(main.querySelectorAll('[role="button"], a'))
+            .some(el => /\b(call|contact|message|shop|book|learn more|send|sign up|email)\b/i.test(el.innerText || el.textContent || ''));
 
-        return { profileName, profilePicture, followers, following, pageTitle };
+        return {
+            profileName,
+            profilePicture,
+            coverImage,
+            followers,
+            following,
+            pageTitle,
+            about: mainText.slice(0, 2000),
+            email: emailMatch ? emailMatch[0] : null,
+            phone: phoneMatch ? phoneMatch[0].replace(/\s+/g, ' ').trim() : null,
+            website: websiteLink || null,
+            rating: ratingMatch ? ratingMatch[1] : null,
+            reviewsCount: reviewsMatch ? reviewsMatch[1] : null,
+            ctaButton,
+        };
     });
 }
 
@@ -401,6 +443,23 @@ async function extractOneFacebookPost(page, posIdx) {
             '[aria-label*="Share" i]',
         ]);
 
+        let timestamp = null;
+        const timeEl = post.querySelector('time[datetime]');
+        if (timeEl) timestamp = timeEl.getAttribute('datetime') || null;
+        if (!timestamp) {
+            for (const a of post.querySelectorAll('a[aria-label], a[href]')) {
+                const label = a.getAttribute('aria-label') || '';
+                const m = label.match(/(\d{1,2}\s+\w+\s+\d{4}|\w+\s+\d{1,2},\s+\d{4})/i);
+                if (m) {
+                    const parsed = Date.parse(m[1]);
+                    if (Number.isFinite(parsed)) {
+                        timestamp = new Date(parsed).toISOString();
+                        break;
+                    }
+                }
+            }
+        }
+
         // ----- Post URL (best-effort) -----
         let postUrl = null;
         for (const a of post.querySelectorAll('a[href]')) {
@@ -425,7 +484,7 @@ async function extractOneFacebookPost(page, posIdx) {
             comments,
             shares,
             views: null,     // FB only shows views for Reels/Videos
-            timestamp: null, // FB obfuscates timestamps; skipped
+            timestamp,
         };
     }, posIdx);
 }
@@ -555,12 +614,21 @@ export const createFacebookRouter = (_baseUrl, userConfig = {}) => {
             pageTitle: meta.pageTitle,
             profileName: meta.profileName,
             profilePicture: meta.profilePicture,
+            coverImage: meta.coverImage,
             followers: meta.followers,
             following: meta.following,
+            about: meta.about,
+            email: meta.email,
+            phone: meta.phone,
+            website: meta.website,
+            rating: meta.rating,
+            reviewsCount: meta.reviewsCount,
+            ctaButton: meta.ctaButton,
             // FB doesn't expose a "total posts" counter on a share URL,
             // so we just report what we actually scraped.
             totalPostsOnProfile: null,
             postsScraped: posts.length,
+            visualConsistency: posts.filter(post => post.image).length >= 3,
             posts,
         });
     });

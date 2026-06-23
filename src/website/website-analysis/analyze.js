@@ -1,3 +1,4 @@
+import "./runtime-polyfills.js";
 import * as cheerio from "cheerio";
 import {
   CRAWLER_CONFIG,
@@ -7,7 +8,11 @@ import {
   getTotalMaxScore,
   SCORING_CONFIG,
 } from "./config.js";
-import { checkLinkStatus, crawlWebsite } from "./crawler.js";
+import {
+  checkLinkStatus,
+  crawlWebsite,
+  isRootBlockedByRobots,
+} from "./crawler.js";
 
 const ACTION_WORDS = [
   "get",
@@ -30,7 +35,30 @@ const ACTION_WORDS = [
   "speak",
   "enquire",
   "inquire",
+  "search",
+  "explore",
+  "sign up",
+  "register",
+  "view",
+  "menu",
 ];
+
+const HERO_SCOPE_SELECTORS = [
+  "header",
+  '[class*="hero"]',
+  '[class*="banner"]',
+  '[class*="slider"]',
+  '[class*="slideshow"]',
+  "main > section",
+  "main > div",
+  "main",
+];
+
+const BLOG_HREF_PATTERN =
+  /\/(?:blogs?|news|insights|articles|resources)(?:\/|$|\?)/i;
+
+const SPELLING_ERRORS =
+  /\b(teh|recieve|occured|seperate|definately|accomodate|elavated)\b/i;
 
 function getHomepage(crawl) {
   return crawl.pages.find((p) => p.pageType === "homepage");
@@ -40,13 +68,39 @@ function getPage(crawl, type) {
   return crawl.pages.find((p) => p.pageType === type);
 }
 
-function getVisibleText($, limit = 3000) {
-  const clone = $.root().clone();
-  clone.find("script, style, noscript").remove();
-  return clone.text().replace(/\s+/g, " ").trim().slice(0, limit);
+function getHomepage$(crawl) {
+  return cheerio.load(getHomepage(crawl).html);
 }
 
-function makeCheckFromConfig(checkId, passed, detail) {
+function normalizeText(text) {
+  return text.replace(/\s+/g, " ").trim();
+}
+
+function getVisibleText($, limit = Infinity) {
+  const clone = $.root().clone();
+  clone.find("script, style, noscript, svg").remove();
+  const text = normalizeText(clone.text());
+  return Number.isFinite(limit) ? text.slice(0, limit) : text;
+}
+
+function getMeaningfulHeadingText($, selector) {
+  return $(selector)
+    .map((_, el) => normalizeText($(el).text()))
+    .get()
+    .filter((text) => text.length >= CRAWLER_CONFIG.minHeadlineLength);
+}
+
+function isLikelyBrandOnlyHeadline(text) {
+  const normalized = text.toLowerCase();
+  return (
+    normalized.split(/\s+/).length <= 2 &&
+    !/\b(for|your|premium|luxury|best|leading|welcome|discover|bringing)\b/.test(
+      normalized
+    )
+  );
+}
+
+function makeCheckFromConfig(checkId, passed, detail, meta = {}) {
   const def = getCheckDefinition(checkId);
   return {
     id: def.id,
@@ -56,23 +110,564 @@ function makeCheckFromConfig(checkId, passed, detail) {
     passed,
     detail,
     opportunity: passed ? undefined : def.opportunity,
+    ...meta,
   };
 }
 
-function makeCheck(checkId, _name, _maxPoints, passed, detail, _opportunity) {
-  return makeCheckFromConfig(checkId, passed, detail);
+function makeCheckWithPoints(checkId, points, passed, detail, meta = {}) {
+  const def = getCheckDefinition(checkId);
+  return {
+    id: def.id,
+    name: def.name,
+    points,
+    maxPoints: def.maxPoints,
+    passed,
+    detail,
+    opportunity: passed ? undefined : def.opportunity,
+    ...meta,
+  };
+}
+
+function makeCheck(checkId, _name, _maxPoints, passed, detail, _opportunity, meta = {}) {
+  return makeCheckFromConfig(checkId, passed, detail, meta);
+}
+
+function pageLabel(page) {
+  return `${page.pageType}: ${page.url}`;
+}
+
+function checkedUrls(crawl) {
+  return crawl.pages.map((page) => page.url);
+}
+
+function evidenceText(value, limit = 160) {
+  return normalizeText(String(value || "")).slice(0, limit);
+}
+
+function applyOptionalLimit(items, maxItems) {
+  return maxItems > 0 ? items.slice(0, maxItems) : items;
+}
+
+function hasFirstViewportEvidence(crawl) {
+  return getHomepage(crawl)?.source === "rendered";
+}
+
+function needsRenderedEvidence() {
+  return CRAWLER_CONFIG.requireRenderedEvidence;
+}
+
+function renderedEvidenceUnavailableCheck(checkId, detail, checkedUrl) {
+  const def = getCheckDefinition(checkId);
+  return {
+    id: def.id,
+    name: def.name,
+    points: 0,
+    maxPoints: def.maxPoints,
+    passed: false,
+    detail,
+    opportunity: def.opportunity,
+    evidence:
+      "Rendered browser evidence unavailable. Install Playwright Chromium and keep WEBSITE_ANALYSIS_USE_PLAYWRIGHT=true.",
+    checkedUrls: [checkedUrl],
+    debugReason: "This PDF check depends on first-visit rendered browser evidence.",
+  };
+}
+
+function getHeroScopes($) {
+  const scopes = [];
+  for (const selector of HERO_SCOPE_SELECTORS) {
+    const match = $(selector).first();
+    if (match.length) scopes.push(match);
+  }
+  scopes.push($.root());
+  return scopes;
+}
+
+function elementHasCta($, el) {
+  const node = $(el);
+  const tag = node.prop("tagName")?.toLowerCase() ?? "";
+  const text = normalizeText(node.text()).toLowerCase();
+  const className = (node.attr("class") || "").toLowerCase();
+  const role = (node.attr("role") || "").toLowerCase();
+  const type = (node.attr("type") || "").toLowerCase();
+
+  if (tag === "input" && (type === "submit" || type === "button")) return true;
+  if (["button"].includes(tag)) return true;
+  if (/btn|cta|button/.test(className)) return true;
+  if (role === "button") return true;
+  if (
+    text.length >= 2 &&
+    text.length <= 50 &&
+    ACTION_WORDS.some((word) => text.includes(word))
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+function scopeHasCta($, scope) {
+  let found = false;
+  scope.find("a, button, input, [role='button']").each((_, el) => {
+    if (elementHasCta($, el)) found = true;
+  });
+  return found;
+}
+
+function findHeadline($) {
+  const heroHeadings = getMeaningfulHeadingText(
+    $,
+    'header h1, header h2, .hero h1, .hero h2, [class*="hero"] h1, [class*="hero"] h2, main h1, main h2'
+  );
+
+  for (const heading of heroHeadings) {
+    if (!isLikelyBrandOnlyHeadline(heading)) return heading;
+  }
+
+  const anyHeadings = getMeaningfulHeadingText($, "h1, h2");
+  for (const heading of anyHeadings) {
+    if (!isLikelyBrandOnlyHeadline(heading)) return heading;
+  }
+
+  return heroHeadings[0] || anyHeadings[0] || "";
+}
+
+function findValueProposition($) {
+  const selectors = [
+    "header p",
+    "header h2 + p",
+    "header h2 + div",
+    "header h1 + p",
+    ".hero p",
+    '.hero [class*="text"]',
+    '[class*="hero"] p',
+    '[class*="hero"] div',
+    '[class*="banner"] p',
+    "main > section:first-of-type p",
+    "main > section:first-of-type div",
+    "main > div:first-of-type p",
+    "h1 + p",
+    "h1 + div",
+    "h2 + p",
+    "h2 + div",
+    "h2",
+  ];
+
+  for (const selector of selectors) {
+    const text = normalizeText($(selector).first().text());
+    if (text.length >= CRAWLER_CONFIG.minValuePropLength) {
+      return text;
+    }
+  }
+
+  const metaDescription = normalizeText(
+    $('meta[name="description"]').attr("content") || ""
+  );
+  if (metaDescription.length >= CRAWLER_CONFIG.minValuePropLength) {
+    return metaDescription;
+  }
+
+  return "";
+}
+
+function isBlogNavLink(href, text) {
+  const combined = `${href} ${text}`.toLowerCase();
+  if (/newsletter|sign up for the latest news|currency|country/i.test(combined)) {
+    return false;
+  }
+  return BLOG_HREF_PATTERN.test(href) || BLOG_HREF_PATTERN.test(`/${text}/`);
+}
+
+function hasVisibleSocialProof(text) {
+  const patterns = [
+    /testimonials?/i,
+    /what (our )?customers say/i,
+    /client logos?/i,
+    /case stud(y|ies)/i,
+    /trusted by/i,
+    /our clients/i,
+    /customer reviews?/i,
+    /\bclient\b[\s\S]{0,220}\b(results?|measurable|improved|delivering|return|difference|paid for itself|enquiry rate)\b/i,
+    /\b(ecommerce client|dtc brand|professional services firm)\b/i,
+    /★{3,}|⭐{3,}|\b[45]\s*\/\s*5\b|\b[45]\s*stars?\b/i,
+  ];
+
+  const reviewSection = /reviews?/i.test(text) && /stars?|★|⭐/i.test(text);
+
+  return patterns.some((pattern) => pattern.test(text)) || reviewSection;
+}
+
+function hasVisibleTrustBadge(text) {
+  const patterns = [
+    /\b(certified|accredited|accreditation)\b/i,
+    /\baward[- ]winning\b/i,
+    /\biso\s*\d{3,5}\b/i,
+    /\btrustpilot\b/i,
+    /\bgoogle reviews?\b/i,
+    /\bbetter business bureau\b/i,
+    /\bbbbb?\s+(accredited|rating)\b/i,
+    /\bmember of (the )?[A-Z][a-z]/,
+    /\b(official|authorised|authorized)\s+(retailer|dealer|partner)\b/i,
+  ];
+
+  return patterns.some((pattern) => pattern.test(text));
+}
+
+function getVisibleDates(text) {
+  const datePatterns = [
+    /\b(20\d{2})[-/](0[1-9]|1[0-2])[-/](0[1-9]|[12]\d|3[01])\b/g,
+    /\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+20\d{2}\b/gi,
+  ];
+
+  const dates = [];
+  for (const pattern of datePatterns) {
+    const matches = text.match(pattern) || [];
+    for (const match of matches) {
+      const parsed = new Date(match);
+      if (!Number.isNaN(parsed.getTime())) dates.push(parsed);
+    }
+  }
+
+  return dates;
+}
+
+function countPrimaryH1($) {
+  let count = 0;
+  $("h1").each((_, el) => {
+    if (normalizeText($(el).text()).length >= 3) count++;
+  });
+  return count;
+}
+
+function pageHasSinglePrimaryHeading($) {
+  return countPrimaryH1($) === 1;
+}
+
+function getKeyPages(crawl) {
+  return crawl.pages.filter((page) => {
+    const $ = cheerio.load(page.html);
+    const title = normalizeText($("title").first().text());
+    return title.length >= 5;
+  });
+}
+
+function getHeadingLevels($) {
+  const headings = [];
+  $("h1, h2, h3, h4, h5, h6").each((_, el) => {
+    const text = normalizeText($(el).text());
+    if (text.length < 2) return;
+    const tag = $(el).prop("tagName")?.toLowerCase();
+    if (tag?.startsWith("h")) {
+      headings.push(Number.parseInt(tag.slice(1), 10));
+    }
+  });
+  return headings;
+}
+
+function hasEnquiryForm($) {
+  let found = false;
+
+  $("iframe").each((_, el) => {
+    const src = ($(el).attr("src") || "").toLowerCase();
+    if (/hubspot|typeform|jotform|forms\.google|calendly|salesforce/.test(src)) {
+      found = true;
+    }
+  });
+
+  $("form").each((_, form) => {
+    const formEl = $(form);
+    const formText = normalizeText(formEl.text()).toLowerCase();
+    const attrsText = [
+      formEl.attr("action"),
+      formEl.attr("id"),
+      formEl.attr("class"),
+      formEl.attr("name"),
+      formText,
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+
+    const looksTransactional =
+      /basket|cart|checkout|order|postcode|voucher|login|register|password|search|booking/.test(
+        attrsText
+      );
+    const looksNewsletter =
+      /newsletter|subscribe|stay connected|marketing|klaviyo|mailchimp/.test(
+        attrsText
+      );
+    const hasContactField = formEl
+      .find("input, textarea, select")
+      .toArray()
+      .some((field) => {
+        const attrs = [
+          $(field).attr("name"),
+          $(field).attr("id"),
+          $(field).attr("placeholder"),
+          $(field).attr("type"),
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        return /email|phone|tel|message|name|subject|company|enquir|inquir/.test(
+          attrs
+        );
+      });
+
+    const isSearchOnly =
+      formEl.find('input[type="search"]').length > 0 &&
+      !formEl.find('input[type="email"], textarea').length;
+
+    const hasMessageField = formEl.find("textarea").length > 0;
+    const hasContactIntent = /contact|enquir|inquir|message|subject/.test(
+      attrsText
+    );
+
+    if (
+      hasContactField &&
+      !isSearchOnly &&
+      !looksNewsletter &&
+      (!looksTransactional || hasMessageField || hasContactIntent)
+    ) {
+      found = true;
+    }
+  });
+
+  return found;
+}
+
+function interactiveFormHasEnquiryIntent(form) {
+  const fieldsText = (form.fields || [])
+    .map((field) =>
+      [
+        field.tag,
+        field.type,
+        field.name,
+        field.id,
+        field.placeholder,
+        field.value,
+        field.ariaLabel,
+        field.text,
+      ]
+        .filter(Boolean)
+        .join(" ")
+    )
+    .join(" ");
+  const text =
+    `${form.triggerText || ""} ${form.text || ""} ${fieldsText} ${form.html || ""}`
+      .replace(/\s+/g, " ")
+      .toLowerCase();
+  const looksNewsletter =
+    /newsletter|growth tips|unsubscribe|subscribe|marketing emails/.test(text);
+  const hasContactField =
+    /email address or phone number|yourname@email|phone number|business website|services interested|monthly budget|message|project|proposal|enquir|inquir|quote/.test(
+      text
+    );
+  const triggerIntent =
+    /proposal|get started|enquir|inquir|quote|request|contact/.test(text);
+
+  return !looksNewsletter && hasContactField && triggerIntent;
+}
+
+function findSocialProofEvidence(text) {
+  const evidencePatterns = [
+    /testimonials?/i,
+    /what (our )?customers say/i,
+    /client logos?/i,
+    /case stud(y|ies)/i,
+    /trusted by/i,
+    /our clients/i,
+    /customer reviews?/i,
+    /\bclient\b[\s\S]{0,220}\b(results?|measurable|improved|delivering|return|difference|paid for itself|enquiry rate)\b/i,
+    /\b(ecommerce client|dtc brand|professional services firm)\b/i,
+    /★{3,}|⭐{3,}|\b[45]\s*\/\s*5\b|\b[45]\s*stars?\b/i,
+  ];
+
+  for (const pattern of evidencePatterns) {
+    const match = text.match(pattern);
+    if (match) return evidenceText(match[0], 220);
+  }
+  return undefined;
+}
+
+function contextSnippet(text, index, length, radius = 90) {
+  const start = Math.max(0, index - radius);
+  const end = Math.min(text.length, index + length + radius);
+  return evidenceText(text.slice(start, end), 220);
+}
+
+function findBusinessDetailsEvidence(text) {
+  const normalized = normalizeText(text);
+  const companyMatch = normalized.match(
+    /(?:company|reg(?:istered)?\.?)\s*(?:no\.?|number)?\s*:?\s*\d{6,}/i
+  );
+  if (companyMatch?.index !== undefined) {
+    return contextSnippet(normalized, companyMatch.index, companyMatch[0].length);
+  }
+
+  const postcodeMatch = normalized.match(/\b[A-Z]{1,2}\d{1,2}[A-Z]?\s?\d[A-Z]{2}\b/i);
+  if (postcodeMatch?.index !== undefined) {
+    return contextSnippet(normalized, postcodeMatch.index, postcodeMatch[0].length);
+  }
+
+  const addressMatch = normalized.match(
+    /\b\d{1,5}[\w\s,'&.-]{0,100}\b(?:street|road|avenue|lane|drive|way|high street)\b[\w\s,'&.-]{0,120}/i
+  );
+  if (addressMatch?.index !== undefined) {
+    return contextSnippet(normalized, addressMatch.index, addressMatch[0].length);
+  }
+
+  return undefined;
+}
+
+function findVisibleContactDetails($, html) {
+  const regions = [
+    getVisibleText($),
+    normalizeText($("footer").text()),
+    normalizeText($('[class*="contact"], [id*="contact"]').text()),
+  ].join(" ");
+
+  const emailMatch = regions.match(
+    /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/
+  );
+  if (emailMatch) return { found: true, evidence: emailMatch[0] };
+
+  const mailtoMatch = html.match(/mailto:([^"'\s>]+)/i);
+  if (mailtoMatch) return { found: true, evidence: `mailto:${mailtoMatch[1]}` };
+
+  const telMatch = html.match(/tel:([^"'\s>]+)/i);
+  if (telMatch) return { found: true, evidence: `tel:${telMatch[1]}` };
+
+  const phoneMatches = regions.match(/\+?\d[\d\s\-().]{8,}\d/g) || [];
+  const phone = phoneMatches.find((match) => {
+    const digits = match.replace(/\D/g, "");
+    if (digits.length < 10 || digits.length > 15) return false;
+    if (/\b\d+\s*(g|kg|ml|l|cm|mm)\b/i.test(match)) return false;
+    if (/£|\$|€/.test(match)) return false;
+    return true;
+  });
+
+  return phone
+    ? { found: true, evidence: phone }
+    : { found: false, evidence: undefined };
+}
+
+function hasCookieBanner($, html) {
+  const bannerNode = $(
+    '[id*="cookie" i], [class*="cookie" i], [id*="consent" i], [class*="consent" i], [aria-label*="cookie" i]'
+  )
+    .clone()
+    .first();
+  bannerNode.find("script, style, noscript, svg").remove();
+  const bannerText = normalizeText(bannerNode.text()).toLowerCase();
+  const bannerHtml = String(bannerNode.html() || "").toLowerCase();
+
+  const visibleText = `${bannerText} ${getVisibleText($).toLowerCase()}`;
+  const hasCookieContainer = bannerText.length > 0;
+  const hasConsentAction =
+    /(accept all|accept cookies|reject all|manage cookies|cookie settings|we use cookies|consent)/i.test(
+      visibleText
+    );
+  const footerOnlySettings =
+    /cookie settings/i.test(visibleText) &&
+    !/(accept all|accept cookies|reject all|we use cookies|consent)/i.test(
+      visibleText
+    );
+  const cssTextOnly =
+    /(\.js-cookie|--color-|display\s*:\s*none|position\s*:\s*fixed)/i.test(
+      bannerText
+    );
+  const hiddenCssOnly =
+    (!bannerText || bannerText.length < 20 || cssTextOnly) &&
+    /display\s*:\s*none|--color|\.js-cookie/.test(bannerHtml);
+
+  return (
+    hasCookieContainer &&
+    hasConsentAction &&
+    !footerOnlySettings &&
+    !cssTextOnly &&
+    !hiddenCssOnly
+  );
+}
+
+function getCookieBannerEvidence($) {
+  const bannerNode = $(
+    '[id*="cookie" i], [class*="cookie" i], [id*="consent" i], [class*="consent" i], [aria-label*="cookie" i]'
+  )
+    .clone()
+    .first();
+  bannerNode.find("script, style, noscript, svg").remove();
+  return evidenceText(bannerNode.text(), 220);
+}
+
+function findPrivacyLink($, baseUrl) {
+  let found = null;
+  $("a[href]").each((_, el) => {
+    if (found) return;
+    const href = $(el).attr("href") || "";
+    const text = normalizeText($(el).text());
+    if (!/privacy/i.test(`${href} ${text}`)) return;
+    try {
+      const url = new URL(href, baseUrl).href;
+      found = { url, evidence: `${text || "Privacy link"} -> ${url}` };
+    } catch {
+      found = { url: href, evidence: text || href };
+    }
+  });
+  return found;
+}
+
+function shouldSkipBrokenLink(url) {
+  try {
+    const parsed = new URL(url);
+    return /^\/(?:cart|checkout|account|accounts|login|register|wishlist|admin|customer_authentication|authentication|oauth)(?:\/|$)/i.test(
+      parsed.pathname
+    );
+  } catch {
+    return false;
+  }
+}
+
+function getImageUrls($, baseUrl) {
+  const urls = new Set();
+  $("img").each((_, el) => {
+    const attrs = [
+      $(el).attr("src"),
+      $(el).attr("data-src"),
+      $(el).attr("data-lazy-src"),
+      $(el).attr("data-original"),
+    ];
+
+    for (const src of attrs) {
+      if (!src || src.startsWith("data:")) continue;
+      try {
+        urls.add(new URL(src, baseUrl).href);
+      } catch {
+        // skip invalid image sources
+      }
+    }
+
+    const srcset = $(el).attr("srcset") || $(el).attr("data-srcset") || "";
+    const firstSrcsetUrl = srcset
+      .split(",")
+      .map((part) => part.trim().split(/\s+/)[0])
+      .find(Boolean);
+    if (firstSrcsetUrl && !firstSrcsetUrl.startsWith("data:")) {
+      try {
+        urls.add(new URL(firstSrcsetUrl, baseUrl).href);
+      } catch {
+        // skip invalid srcset candidates
+      }
+    }
+  });
+  return [...urls];
 }
 
 // ─── Copywriting & Content ───────────────────────────────────────────────────
 
 function checkHomepageHeadline(crawl) {
-  const $ = cheerio.load(getHomepage(crawl).html);
-  const h1 = $("h1").first().text().trim();
-  const heroHeadline = $('header h1, .hero h1, [class*="hero"] h1, main h1')
-    .first()
-    .text()
-    .trim();
-  const headline = heroHeadline || h1;
+  const $ = getHomepage$(crawl);
+  const headline = findHeadline($);
   const passed = headline.length >= CRAWLER_CONFIG.minHeadlineLength;
 
   return makeCheckFromConfig(
@@ -80,38 +675,29 @@ function checkHomepageHeadline(crawl) {
     passed,
     passed
       ? `Headline: "${headline.slice(0, 80)}"`
-      : "No clear headline found on homepage"
+      : "No clear headline found on homepage",
+    {
+      evidence: passed ? evidenceText(headline) : undefined,
+      checkedUrls: [getHomepage(crawl).url],
+    }
   );
 }
 
 function checkValueProposition(crawl) {
-  const $ = cheerio.load(getHomepage(crawl).html);
-  const aboveFoldSelectors = [
-    "header p",
-    ".hero p",
-    '[class*="hero"] p',
-    "main > section:first-of-type p",
-    "h1 + p",
-    "h2 + p",
-  ];
-
-  let valueProp = "";
-  for (const selector of aboveFoldSelectors) {
-    const text = $(selector).first().text().trim();
-    if (text.length >= 30) {
-      valueProp = text;
-      break;
-    }
-  }
-
+  const $ = getHomepage$(crawl);
+  const valueProp = findValueProposition($);
   const passed = valueProp.length >= CRAWLER_CONFIG.minValuePropLength;
 
   return makeCheckFromConfig(
     "value_proposition",
     passed,
     passed
-      ? "Value proposition visible without scrolling"
-      : "No value proposition found above the fold"
+      ? `Value proposition visible without scrolling`
+      : "No value proposition found above the fold",
+    {
+      evidence: passed ? evidenceText(valueProp) : undefined,
+      checkedUrls: [getHomepage(crawl).url],
+    }
   );
 }
 
@@ -130,21 +716,32 @@ function checkCustomerFocusedCopy(crawl) {
   else if (youCount >= weCount * 0.6) rating = "Average";
   else rating = "Weak";
 
-  const passed = rating === "Strong";
+  let points = 0;
+  if (rating === "Strong") points = getCheckDefinition("customer_focused_copy").maxPoints;
+  else if (rating === "Average") {
+    points = CRAWLER_CONFIG.customerCopyAveragePoints;
+  }
 
-  return makeCheckFromConfig(
+  const passed = rating !== "Weak";
+
+  return makeCheckWithPoints(
     "customer_focused_copy",
+    points,
     passed,
-    `AI rating: ${rating} (you/your: ${youCount}, we/our: ${weCount})`
+    `AI rating: ${rating} (you/your: ${youCount}, we/our: ${weCount})`,
+    {
+      evidence: `Deterministic fallback rating from ${checkedUrls(crawl).length} crawled page(s)`,
+      checkedUrls: checkedUrls(crawl),
+    }
   );
 }
 
 function checkCtaLanguage(crawl) {
-  const $ = cheerio.load(getHomepage(crawl).html);
+  const $ = getHomepage$(crawl);
   const ctaTexts = [];
 
   $('a, button, [role="button"], input[type="submit"]').each((_, el) => {
-    const text = $(el).text().trim().toLowerCase();
+    const text = normalizeText($(el).text()).toLowerCase();
     if (text.length > 2 && text.length < 40) ctaTexts.push(text);
   });
 
@@ -159,32 +756,27 @@ function checkCtaLanguage(crawl) {
     passed,
     passed
       ? `${actionCtas.length} CTAs use action words`
-      : "CTAs lack strong action language"
+      : "CTAs lack strong action language",
+    {
+      evidence: actionCtas.slice(0, 5).join(", ") || undefined,
+      checkedUrls: [getHomepage(crawl).url],
+    }
   );
 }
 
 function checkBlogPresence(crawl) {
-  const allHtml = crawl.pages.map((p) => p.html).join(" ");
-  const $ = cheerio.load(getHomepage(crawl).html);
-
-  const blogPatterns = [
-    /blog/i,
-    /news/i,
-    /insights/i,
-    /articles/i,
-    /resources/i,
-  ];
+  const $ = getHomepage$(crawl);
   let found = false;
+  let evidence;
 
   $("a").each((_, el) => {
     const href = $(el).attr("href") || "";
-    const text = $(el).text();
-    if (blogPatterns.some((p) => p.test(href) || p.test(text))) found = true;
+    const text = normalizeText($(el).text());
+    if (isBlogNavLink(href, text)) {
+      found = true;
+      evidence = `${text || "Blog link"} -> ${href}`;
+    }
   });
-
-  if (!found) {
-    found = blogPatterns.some((p) => p.test(allHtml));
-  }
 
   return makeCheck(
     "blog_presence",
@@ -194,7 +786,11 @@ function checkBlogPresence(crawl) {
     found
       ? "Blog or content section detected"
       : "No blog or content section found",
-    "Add a blog or insights section to build authority and improve organic search visibility."
+    "Add a blog or insights section to build authority and improve organic search visibility.",
+    {
+      evidence,
+      checkedUrls: [getHomepage(crawl).url],
+    }
   );
 }
 
@@ -204,25 +800,17 @@ function checkContentFreshness(crawl) {
     freshnessCutoff.getMonth() - CRAWLER_CONFIG.contentFreshnessMonths
   );
 
-  const datePatterns = [
-    /\b(20\d{2})[-/](0[1-9]|1[0-2])[-/](0[1-9]|[12]\d|3[01])\b/g,
-    /\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+20\d{2}\b/gi,
-  ];
-
   let foundRecent = false;
+  let evidence;
   for (const page of crawl.pages) {
-    for (const pattern of datePatterns) {
-      const matches = page.html.match(pattern) || [];
-      for (const match of matches) {
-        const parsed = new Date(match);
-        if (!Number.isNaN(parsed.getTime()) && parsed >= freshnessCutoff) {
-          foundRecent = true;
-          break;
-        }
-      }
-      if (foundRecent) break;
+    const visibleText = getVisibleText(cheerio.load(page.html));
+    const dates = getVisibleDates(visibleText);
+    const recentDate = dates.find((date) => date >= freshnessCutoff);
+    if (recentDate) {
+      foundRecent = true;
+      evidence = `${recentDate.toISOString().slice(0, 10)} on ${pageLabel(page)}`;
+      break;
     }
-    if (foundRecent) break;
   }
 
   return makeCheck(
@@ -233,21 +821,21 @@ function checkContentFreshness(crawl) {
     foundRecent
       ? "Content updated within the last 6 months"
       : "No recent content updates detected",
-    "Publish fresh content regularly — update key pages or add new blog posts every quarter."
+    "Publish fresh content regularly — update key pages or add new blog posts every quarter.",
+    {
+      evidence,
+      checkedUrls: checkedUrls(crawl),
+    }
   );
 }
 
 function checkGrammarSpelling(crawl) {
-  const text = getVisibleText(cheerio.load(getHomepage(crawl).html), 5000);
-
+  const text = getVisibleText(getHomepage$(crawl));
   const issues = [];
-  if (/\b(teh|recieve|occured|seperate|definately|accomodate)\b/i.test(text)) {
+
+  if (SPELLING_ERRORS.test(text)) {
     issues.push("Common spelling errors detected");
   }
-  if (/(^|\. )[a-z]{2,}/.test(text) && /\.\s+[a-z]/.test(text)) {
-    issues.push("Possible sentence casing issues");
-  }
-  if (/\s{2,}/.test(text)) issues.push("Extra spacing found");
 
   const passed = issues.length === 0;
 
@@ -257,39 +845,63 @@ function checkGrammarSpelling(crawl) {
     0,
     passed,
     passed ? "No obvious grammar or spelling issues" : issues.join("; "),
-    "Proofread all visible copy — errors undermine trust and professionalism."
+    "Proofread all visible copy — errors undermine trust and professionalism.",
+    {
+      evidence: passed
+        ? "No configured spelling patterns matched"
+        : evidenceText(text.match(SPELLING_ERRORS)?.[0]),
+      checkedUrls: [getHomepage(crawl).url],
+    }
   );
 }
 
 // ─── Landing Page & Conversion ───────────────────────────────────────────────
 
 function checkAboveFoldCta(crawl) {
-  const html = getHomepage(crawl).html;
-  const foldSection = html.slice(0, Math.min(html.length, 25000));
-  const $ = cheerio.load(foldSection);
-
-  const ctaSelectors = [
-    "a.btn",
-    "button",
-    ".cta",
-    '[class*="cta"]',
-    'a[class*="button"]',
-    'input[type="submit"]',
-  ];
-
-  let hasCta = false;
-  for (const selector of ctaSelectors) {
-    if ($(selector).length > 0) {
-      hasCta = true;
-      break;
-    }
+  const homepage = getHomepage(crawl);
+  if (needsRenderedEvidence() && homepage.source !== "rendered") {
+    return renderedEvidenceUnavailableCheck(
+      "above_fold_cta",
+      "Unable to verify above-fold CTA without rendered browser evidence",
+      homepage.url
+    );
   }
 
-  if (!hasCta) {
-    $("a").each((_, el) => {
-      const text = $(el).text().toLowerCase();
-      if (ACTION_WORDS.some((w) => text.includes(w))) hasCta = true;
-    });
+  const visibleButtons = homepage.renderMetrics?.desktop?.visibleButtons || [];
+  if (visibleButtons.length > 0) {
+    const actionButton = visibleButtons.find((text) =>
+      ACTION_WORDS.some((word) => text.toLowerCase().includes(word))
+    );
+    return makeCheck(
+      "above_fold_cta",
+      "Above-Fold CTA",
+      25,
+      Boolean(actionButton),
+      actionButton
+        ? "Call-to-action visible before scrolling"
+        : "No CTA found above the fold",
+      "Place a prominent CTA button above the fold — every visitor should know the next step.",
+      {
+        evidence: actionButton || visibleButtons.slice(0, 5).join(", "),
+        checkedUrls: [homepage.url],
+        debugReason: "Rendered desktop viewport controls were inspected.",
+      }
+    );
+  }
+
+  const $ = getHomepage$(crawl);
+  let hasCta = false;
+  let evidence;
+
+  for (const scope of getHeroScopes($)) {
+    if (scopeHasCta($, scope)) {
+      hasCta = true;
+      scope.find("a, button, input, [role='button']").each((_, el) => {
+        if (evidence || !elementHasCta($, el)) return;
+        evidence = evidenceText($(el).text() || $(el).attr("value") || "CTA");
+      });
+      break;
+    }
   }
 
   return makeCheck(
@@ -300,16 +912,38 @@ function checkAboveFoldCta(crawl) {
     hasCta
       ? "Call-to-action visible before scrolling"
       : "No CTA found above the fold",
-    "Place a prominent CTA button above the fold — every visitor should know the next step."
+    "Place a prominent CTA button above the fold — every visitor should know the next step.",
+    {
+      evidence,
+      checkedUrls: [getHomepage(crawl).url],
+      debugReason: hasFirstViewportEvidence(crawl)
+        ? "Homepage HTML was rendered before checking CTA scopes"
+        : "Static homepage HTML was used",
+    }
   );
 }
 
 function checkEnquiryForm(crawl) {
-  const allHtml = crawl.pages.map((p) => p.html).join(" ");
-  const hasForm =
-    /<form[\s>]/i.test(allHtml) &&
-    (/<input[^>]+type=["'](?:text|email|tel)["']/i.test(allHtml) ||
-      /<textarea/i.test(allHtml));
+  let hasForm = false;
+  let evidence;
+
+  for (const page of crawl.pages) {
+    const $ = cheerio.load(page.html);
+    if (hasEnquiryForm($)) {
+      hasForm = true;
+      evidence = pageLabel(page);
+      break;
+    }
+
+    const interactiveForm = page.renderMetrics?.interactiveForms?.find(
+      interactiveFormHasEnquiryIntent
+    );
+    if (interactiveForm) {
+      hasForm = true;
+      evidence = `${pageLabel(page)} via "${interactiveForm.triggerText}"`;
+      break;
+    }
+  }
 
   return makeCheck(
     "enquiry_form",
@@ -317,21 +951,19 @@ function checkEnquiryForm(crawl) {
     20,
     hasForm,
     hasForm ? "Contact or enquiry form found" : "No enquiry form detected",
-    "Add a simple contact form — reduce friction for visitors ready to enquire."
+    "Add a simple contact form — reduce friction for visitors ready to enquire.",
+    {
+      evidence,
+      checkedUrls: checkedUrls(crawl),
+    }
   );
 }
 
 function checkContactDetailsVisibility(crawl) {
-  const $ = cheerio.load(getHomepage(crawl).html);
-  const text = getVisibleText($);
-  const html = getHomepage(crawl).html;
-
-  const hasPhone = /(\+?\d[\d\s\-().]{8,}\d)/.test(text) || /tel:/i.test(html);
-  const hasEmail =
-    /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(text) ||
-    /mailto:/i.test(html);
-
-  const passed = hasPhone || hasEmail;
+  const homepage = getHomepage(crawl);
+  const $ = cheerio.load(homepage.html);
+  const contactDetails = findVisibleContactDetails($, homepage.html);
+  const passed = contactDetails.found;
 
   return makeCheck(
     "contact_details_visibility",
@@ -341,32 +973,20 @@ function checkContactDetailsVisibility(crawl) {
     passed
       ? "Phone or email visible on homepage"
       : "No phone or email visible on homepage",
-    "Display your phone number and email prominently on the homepage header or footer."
+    "Display your phone number and email prominently on the homepage header or footer.",
+    {
+      evidence: contactDetails.evidence,
+      checkedUrls: [homepage.url],
+    }
   );
 }
 
 function checkSocialProof(crawl) {
   const allText = crawl.pages
     .map((p) => getVisibleText(cheerio.load(p.html)))
-    .join(" ")
-    .toLowerCase();
-  const allHtml = crawl.pages
-    .map((p) => p.html)
-    .join(" ")
-    .toLowerCase();
+    .join(" ");
 
-  const proofPatterns = [
-    /testimonial/,
-    /review/,
-    /client logo/,
-    /case stud/,
-    /trusted by/,
-    /our clients/,
-    /what (our )?customers say/,
-    /★|⭐|rating/,
-  ];
-
-  const passed = proofPatterns.some((p) => p.test(allText) || p.test(allHtml));
+  const passed = hasVisibleSocialProof(allText);
 
   return makeCheck(
     "social_proof",
@@ -376,19 +996,39 @@ function checkSocialProof(crawl) {
     passed
       ? "Testimonials, reviews, or client logos found"
       : "No social proof elements detected",
-    "Add testimonials, client logos, or case studies to build immediate credibility."
+    "Add testimonials, reviews, client logos, or case studies to build immediate credibility.",
+    {
+      evidence: passed ? findSocialProofEvidence(allText) : undefined,
+      checkedUrls: checkedUrls(crawl),
+    }
   );
 }
 
 function checkPageClarity(crawl) {
-  const $ = cheerio.load(getHomepage(crawl).html);
+  const homepage = getHomepage(crawl);
+  if (needsRenderedEvidence() && homepage.source !== "rendered") {
+    return renderedEvidenceUnavailableCheck(
+      "page_clarity",
+      "Unable to verify page clarity without rendered browser evidence",
+      homepage.url
+    );
+  }
 
-  const navLinks = $("nav a, header a").length;
-  const popups = $('[class*="popup"], [class*="modal"], [id*="popup"]').length;
-  const animations = $(
-    '[class*="animate"], [class*="slider"], [class*="carousel"]'
+  const $ = getHomepage$(crawl);
+
+  const uniqueNavLinks = new Set(
+    $("nav a, header a")
+      .map((_, el) => normalizeText($(el).text()).toLowerCase())
+      .get()
+      .filter((text) => text.length > 1)
+  ).size;
+  const popups = $(
+    '[class*="popup"]:not([class*="popup-content"]), [class*="modal"], [id*="popup"]'
   ).length;
-  const clutterScore = navLinks + popups * 3 + animations;
+  const heroSections = $(
+    '[class*="hero"], [class*="banner"], main > section, main > div'
+  ).length;
+  const clutterScore = uniqueNavLinks + popups * 3 + Math.max(0, heroSections - 4);
 
   const passed = clutterScore <= CRAWLER_CONFIG.pageClarityMaxScore;
 
@@ -400,7 +1040,11 @@ function checkPageClarity(crawl) {
     passed
       ? "Page layout appears clear and focused"
       : "Page may have clutter or competing distractions",
-    "Simplify the homepage — one primary message, one primary CTA, fewer competing elements."
+    "Simplify the homepage — one primary message, one primary CTA, fewer competing elements.",
+    {
+      evidence: `clutter score ${clutterScore}; nav links ${uniqueNavLinks}; popups ${popups}; content sections ${heroSections}`,
+      checkedUrls: [homepage.url],
+    }
   );
 }
 
@@ -413,16 +1057,41 @@ function checkSsl(crawl) {
     20,
     crawl.ssl,
     crawl.ssl ? "Site runs on HTTPS" : "Site is not using HTTPS",
-    "Install an SSL certificate and redirect all HTTP traffic to HTTPS."
+    "Install an SSL certificate and redirect all HTTP traffic to HTTPS.",
+    {
+      evidence: crawl.origin,
+      checkedUrls: [crawl.origin],
+    }
   );
 }
 
 function checkMobileResponsiveness(crawl) {
-  const $ = cheerio.load(getHomepage(crawl).html);
+  const homepage = getHomepage(crawl);
+  if (needsRenderedEvidence() && homepage.source !== "rendered") {
+    return renderedEvidenceUnavailableCheck(
+      "mobile_responsiveness",
+      "Unable to verify mobile responsiveness without rendered browser evidence",
+      homepage.url
+    );
+  }
+
+  const html = homepage.html;
+  const $ = cheerio.load(html);
   const viewport = $('meta[name="viewport"]').attr("content") || "";
   const hasViewport = /width\s*=\s*device-width/i.test(viewport);
-  const hasMediaQueries = /@media\s*\(/i.test(getHomepage(crawl).html);
-  const passed = hasViewport && hasMediaQueries;
+  const mobileMetrics = homepage.renderMetrics?.mobile;
+  const hasResponsiveSignals =
+    /@media\s*\(/i.test(html) ||
+    /responsive|container-fluid|col-(?:sm|md|lg|xl)-/i.test(html) ||
+    $('link[rel="stylesheet"]').toArray().some((link) => {
+      const href = ($(link).attr("href") || "").toLowerCase();
+      return /bootstrap|tailwind|responsive|mobile/.test(href);
+    });
+
+  const passed =
+    hasViewport &&
+    hasResponsiveSignals &&
+    (mobileMetrics ? !mobileMetrics.hasHorizontalOverflow : true);
 
   return makeCheck(
     "mobile_responsiveness",
@@ -432,7 +1101,11 @@ function checkMobileResponsiveness(crawl) {
     passed
       ? "Viewport meta tag and responsive CSS detected"
       : "Mobile responsiveness indicators missing",
-    "Add a viewport meta tag and responsive CSS so the site works on all devices."
+    "Add a viewport meta tag and responsive CSS so the site works on all devices.",
+    {
+      evidence: `viewport=${viewport || "missing"}; responsive signals=${hasResponsiveSignals}; horizontal overflow=${mobileMetrics?.hasHorizontalOverflow ?? "not checked"}`,
+      checkedUrls: [homepage.url],
+    }
   );
 }
 
@@ -440,6 +1113,25 @@ async function checkPageSpeed(origin) {
   const apiKey = process.env.GOOGLE_PAGESPEED_API_KEY;
   let score = 0;
   let detail = "";
+
+  if (!apiKey) {
+    return {
+      ...makeCheck(
+        "page_speed",
+        "Page Speed",
+        25,
+        false,
+        "Google PageSpeed API key missing; PageSpeed cannot be scored accurately",
+        "Optimise images, enable caching, and reduce JavaScript to improve load times.",
+        {
+          evidence: "Set GOOGLE_PAGESPEED_API_KEY to run the PDF-required PageSpeed check",
+          checkedUrls: [origin],
+          debugReason: "PDF requires Google PageSpeed Insights API with 70+ pass threshold",
+        }
+      ),
+      pageSpeedScore: null,
+    };
+  }
 
   if (apiKey) {
     try {
@@ -455,22 +1147,26 @@ async function checkPageSpeed(origin) {
         detail = `Google PageSpeed score: ${score}/100`;
       }
     } catch {
-      // fall through to timing fallback
+      detail = "";
     }
   }
 
   if (!detail) {
-    const start = Date.now();
-    try {
-      await fetch(origin, { method: "HEAD" });
-      const loadTime = Date.now() - start;
-      score =
-        loadTime < 1500 ? 85 : loadTime < 3000 ? 65 : loadTime < 5000 ? 45 : 25;
-      detail = `Estimated performance score: ${score}/100 (load time: ${loadTime}ms)`;
-    } catch {
-      score = 0;
-      detail = "Unable to measure page speed";
-    }
+    return {
+      ...makeCheck(
+        "page_speed",
+        "Page Speed",
+        25,
+        false,
+        "Google PageSpeed API did not return a usable score",
+        "Optimise images, enable caching, and reduce JavaScript to improve load times.",
+        {
+          evidence: "No fallback score awarded; PDF requires actual PageSpeed score",
+          checkedUrls: [origin],
+        }
+      ),
+      pageSpeedScore: null,
+    };
   }
 
   const passed = score >= CRAWLER_CONFIG.pageSpeedPassThreshold;
@@ -482,45 +1178,56 @@ async function checkPageSpeed(origin) {
       25,
       passed,
       detail,
-      "Optimise images, enable caching, and reduce JavaScript to improve load times."
+      "Optimise images, enable caching, and reduce JavaScript to improve load times.",
+      {
+        evidence: `Google PageSpeed mobile performance score ${score}/100`,
+        checkedUrls: [origin],
+      }
     ),
     pageSpeedScore: score,
   };
 }
 
 async function checkBrokenLinks(crawl) {
-  const $ = cheerio.load(getHomepage(crawl).html);
   const origin = crawl.origin;
   const links = new Set();
 
-  $("a[href]").each((_, el) => {
-    const href = $(el).attr("href");
-    if (
-      !href ||
-      href.startsWith("#") ||
-      href.startsWith("mailto:") ||
-      href.startsWith("tel:")
-    )
-      return;
-    try {
-      const resolved = new URL(href, origin);
-      if (resolved.origin === origin) links.add(resolved.href);
-    } catch {
-      // skip invalid
-    }
-  });
+  for (const page of crawl.pages) {
+    const $ = cheerio.load(page.html);
+    $("a[href]").each((_, el) => {
+      const href = $(el).attr("href");
+      if (
+        !href ||
+        href.startsWith("#") ||
+        href.startsWith("mailto:") ||
+        href.startsWith("tel:") ||
+        href.startsWith("javascript:")
+      ) {
+        return;
+      }
+      try {
+        const resolved = new URL(href, page.url);
+        if (resolved.origin !== origin) return;
+        if (shouldSkipBrokenLink(resolved.href)) return;
+        links.add(resolved.href);
+      } catch {
+        // skip invalid
+      }
+    });
+  }
 
-  const toCheck = [...links].slice(0, CRAWLER_CONFIG.maxLinksToCheck);
-  let brokenCount = 0;
+  const allLinks = [...links];
+  const toCheck = applyOptionalLimit(allLinks, CRAWLER_CONFIG.maxLinksToCheck);
+  const broken = [];
 
   await Promise.all(
     toCheck.map(async (link) => {
       const ok = await checkLinkStatus(link);
-      if (!ok) brokenCount++;
+      if (!ok) broken.push(link);
     })
   );
 
-  const passed = brokenCount === 0;
+  const passed = broken.length === 0;
 
   return makeCheck(
     "broken_links",
@@ -528,22 +1235,23 @@ async function checkBrokenLinks(crawl) {
     20,
     passed,
     passed
-      ? `Checked ${toCheck.length} links — all working`
-      : `${brokenCount} broken link(s) found`,
-    "Fix broken internal links — they harm SEO and frustrate visitors."
+      ? `Checked ${toCheck.length} internal links — all working`
+      : `${broken.length} broken link(s) found`,
+    "Fix broken internal links — they harm SEO and frustrate visitors.",
+    {
+      evidence:
+        broken.slice(0, 5).join(", ") ||
+        `Checked ${toCheck.length}/${allLinks.length} discovered internal links`,
+      checkedUrls: checkedUrls(crawl),
+    }
   );
 }
 
 function checkGoogleIndexability(crawl) {
-  const homepage$ = cheerio.load(getHomepage(crawl).html);
+  const homepage$ = getHomepage$(crawl);
   const robotsMeta = homepage$('meta[name="robots"]').attr("content") || "";
   const hasNoindex = /noindex/i.test(robotsMeta);
-
-  let robotsBlocks = false;
-  if (crawl.robotsTxt) {
-    robotsBlocks = /disallow:\s*\//i.test(crawl.robotsTxt);
-  }
-
+  const robotsBlocks = isRootBlockedByRobots(crawl.robotsTxt);
   const passed = !hasNoindex && !robotsBlocks;
 
   return makeCheck(
@@ -554,9 +1262,17 @@ function checkGoogleIndexability(crawl) {
     passed
       ? "Site appears crawlable by Google"
       : hasNoindex
-      ? "noindex tag detected"
-      : "robots.txt may block crawlers",
-    "Remove noindex tags and ensure robots.txt allows Google to crawl your site."
+        ? "noindex tag detected"
+        : "robots.txt blocks the entire site",
+    "Remove noindex tags and ensure robots.txt allows Google to crawl your site.",
+    {
+      evidence: hasNoindex
+        ? `robots meta: ${robotsMeta}`
+        : robotsBlocks
+          ? "robots.txt disallows / for all or Googlebot"
+          : "No noindex meta or root robots block detected",
+      checkedUrls: [getHomepage(crawl).url, `${crawl.origin}/robots.txt`],
+    }
   );
 }
 
@@ -565,24 +1281,21 @@ async function checkBrokenImages(crawl) {
 
   for (const page of crawl.pages) {
     const $ = cheerio.load(page.html);
-    $("img[src]").each((_, el) => {
-      const src = $(el).attr("src");
-      if (!src) return;
-      try {
-        images.add(new URL(src, page.url).href);
-      } catch {
-        // skip
-      }
-    });
+    for (const imgUrl of getImageUrls($, page.url)) images.add(imgUrl);
   }
 
-  const toCheck = [...images].slice(0, CRAWLER_CONFIG.maxImagesToCheck);
+  const allImages = [...images];
+  const toCheck = applyOptionalLimit(allImages, CRAWLER_CONFIG.maxImagesToCheck);
   let brokenCount = 0;
+  const brokenImages = [];
 
   await Promise.all(
     toCheck.map(async (imgUrl) => {
       const ok = await checkLinkStatus(imgUrl);
-      if (!ok) brokenCount++;
+      if (!ok) {
+        brokenCount++;
+        brokenImages.push(imgUrl);
+      }
     })
   );
 
@@ -596,7 +1309,13 @@ async function checkBrokenImages(crawl) {
     passed
       ? `Checked ${toCheck.length} images — all loading`
       : `${brokenCount} broken image(s) found`,
-    "Fix broken images — they create a poor first impression and hurt credibility."
+    "Fix broken images — they create a poor first impression and hurt credibility.",
+    {
+      evidence:
+        brokenImages.slice(0, 5).join(", ") ||
+        `Checked ${toCheck.length}/${allImages.length} image URLs from ${crawl.pages.length} page(s)`,
+      checkedUrls: checkedUrls(crawl),
+    }
   );
 }
 
@@ -610,7 +1329,18 @@ function checkKeyPagesMeta(
   extractor,
   opportunity
 ) {
-  const keyPages = crawl.pages;
+  const keyPages = getKeyPages(crawl);
+  if (keyPages.length === 0) {
+    return makeCheck(
+      checkId,
+      name,
+      points,
+      false,
+      "No valid key pages found to evaluate",
+      opportunity
+    );
+  }
+
   const missing = keyPages.filter((page) => {
     const $ = cheerio.load(page.html);
     const value = extractor($);
@@ -629,7 +1359,13 @@ function checkKeyPagesMeta(
       : `${missing.length} page(s) missing: ${missing
           .map((p) => p.pageType)
           .join(", ")}`,
-    opportunity
+    opportunity,
+    {
+      evidence: passed
+        ? keyPages.map((page) => pageLabel(page)).join("; ")
+        : missing.map((page) => pageLabel(page)).join("; "),
+      checkedUrls: keyPages.map((page) => page.url),
+    }
   );
 }
 
@@ -650,17 +1386,19 @@ function checkMetaDescriptions(crawl) {
     "meta_descriptions",
     "Meta Descriptions",
     20,
-    ($) => $('meta[name="description"]').attr("content"),
+    ($) =>
+      $('meta[name="description"]').attr("content") ||
+      $('meta[property="og:description"]').attr("content"),
     "Write compelling meta descriptions (150–160 characters) for each key page."
   );
 }
 
 function checkH1Heading(crawl) {
-  const keyPages = crawl.pages;
-  const issues = keyPages.filter((page) => {
-    const $ = cheerio.load(page.html);
-    return $("h1").length !== 1;
-  });
+  const issues = getKeyPages(crawl)
+    .filter((page) => {
+      const $ = cheerio.load(page.html);
+      return !pageHasSinglePrimaryHeading($);
+    });
 
   const passed = issues.length === 0;
 
@@ -672,26 +1410,30 @@ function checkH1Heading(crawl) {
     passed
       ? "Each key page has exactly one H1"
       : `${issues.length} page(s) missing a single H1`,
-    "Ensure each key page has exactly one H1 that describes the page topic."
+    "Ensure each key page has exactly one H1 that describes the page topic.",
+    {
+      evidence: passed
+        ? getKeyPages(crawl).map((page) => pageLabel(page)).join("; ")
+        : issues.map((page) => pageLabel(page)).join("; "),
+      checkedUrls: getKeyPages(crawl).map((page) => page.url),
+    }
   );
 }
 
 function checkHeadingStructure(crawl) {
   let allValid = true;
+  let failingPage = null;
+  let evidence;
 
-  for (const page of crawl.pages) {
+  for (const page of getKeyPages(crawl)) {
     const $ = cheerio.load(page.html);
-    const headings = [];
-
-    $("h1, h2, h3, h4, h5, h6").each((_, el) => {
-      const tag = $(el).prop("tagName")?.toLowerCase();
-      if (tag?.startsWith("h"))
-        headings.push(Number.parseInt(tag.slice(1), 10));
-    });
+    const headings = getHeadingLevels($);
 
     for (let i = 1; i < headings.length; i++) {
       if (headings[i] - headings[i - 1] > 1) {
         allValid = false;
+        failingPage = page;
+        evidence = `Skipped from H${headings[i - 1]} to H${headings[i]} on ${pageLabel(page)}`;
         break;
       }
     }
@@ -706,7 +1448,11 @@ function checkHeadingStructure(crawl) {
     allValid
       ? "Headings follow correct H1 → H2 → H3 order"
       : "Heading levels are skipped on one or more pages",
-    "Use headings in order — don't jump from H1 to H3 without an H2."
+    "Use headings in order — don't jump from H1 to H3 without an H2.",
+    {
+      evidence: allValid ? "No skipped heading levels found" : evidence,
+      checkedUrls: failingPage ? [failingPage.url] : getKeyPages(crawl).map((page) => page.url),
+    }
   );
 }
 
@@ -734,16 +1480,20 @@ function checkImageAltText(crawl) {
     total > 0
       ? `${Math.round(ratio * 100)}% of images have descriptive alt text`
       : "No images found",
-    "Add descriptive alt text to all images for accessibility and SEO."
+    "Add descriptive alt text to all images for accessibility and SEO.",
+    {
+      evidence: total > 0 ? `${withAlt}/${total} images have alt text` : "No images found",
+      checkedUrls: checkedUrls(crawl),
+    }
   );
 }
 
 function checkUrlStructure(crawl) {
   const clean = crawl.pages.every((page) => {
     try {
-      const pathname = new URL(page.url).pathname;
+      const { pathname, search } = new URL(page.url);
       return (
-        !pathname.includes("?") &&
+        !search &&
         !/\d{5,}/.test(pathname) &&
         pathname.length < 80 &&
         !/[^a-zA-Z0-9\-_/]/.test(pathname)
@@ -761,63 +1511,85 @@ function checkUrlStructure(crawl) {
     clean
       ? "URLs are clean and readable"
       : "Some URLs may be overly complex or unreadable",
-    "Use short, descriptive URLs like /services/web-design instead of IDs or parameters."
+    "Use short, descriptive URLs like /services/web-design instead of IDs or parameters.",
+    {
+      evidence: crawl.pages.map((page) => page.url).join("; "),
+      checkedUrls: checkedUrls(crawl),
+    }
   );
 }
 
 // ─── Trust & Credibility ───────────────────────────────────────────────────────
 
 function checkAboutTeamPage(crawl) {
-  const hasAbout = !!getPage(crawl, "about");
+  const hasAboutPage = !!getPage(crawl, "about");
+  const hasAboutAnchor = !!crawl.anchors?.about;
+  const hasAbout = hasAboutPage || hasAboutAnchor;
+
   return makeCheck(
     "about_team_page",
     "About / Team Page",
     15,
     hasAbout,
     hasAbout
-      ? "About or team page found in navigation"
+      ? hasAboutPage
+        ? "About or team page found in navigation"
+        : "About section linked from navigation"
       : "No about or team page linked from navigation",
-    "Add an About or Team page — people buy from people they trust."
+    "Add an About or Team page — people buy from people they trust.",
+    {
+      evidence: hasAboutPage
+        ? pageLabel(getPage(crawl, "about"))
+        : hasAboutAnchor
+          ? "About/team anchor linked in main navigation"
+          : undefined,
+      checkedUrls: checkedUrls(crawl),
+    }
   );
 }
 
-function checkPrivacyPolicy(crawl) {
-  const allHtml = crawl.pages
-    .map((p) => p.html)
-    .join(" ")
-    .toLowerCase();
-  const $ = cheerio.load(getHomepage(crawl).html);
-
-  let found = false;
-  $("a").each((_, el) => {
-    const href = ($(el).attr("href") || "").toLowerCase();
-    const text = $(el).text().toLowerCase();
-    if (/privacy/.test(href) || /privacy/.test(text)) found = true;
-  });
-
-  if (!found) found = /privacy policy/i.test(allHtml);
+async function checkPrivacyPolicy(crawl) {
+  const $ = getHomepage$(crawl);
+  const privacyLink = findPrivacyLink($, getHomepage(crawl).url);
+  const found = Boolean(privacyLink);
+  const reachable =
+    found && privacyLink.url.startsWith("http")
+      ? await checkLinkStatus(privacyLink.url)
+      : false;
+  const passed = found && reachable;
 
   return makeCheck(
     "privacy_policy",
     "Privacy Policy",
     15,
-    found,
-    found ? "Privacy policy page linked" : "No privacy policy found",
-    "Publish a privacy policy and link it in the footer — required for GDPR compliance."
+    passed,
+    passed
+      ? "Privacy policy page linked and reachable"
+      : found
+        ? "Privacy policy link is present but not reachable"
+        : "No privacy policy found",
+    "Publish a privacy policy and link it in the footer — required for GDPR compliance.",
+    {
+      evidence: privacyLink?.evidence,
+      checkedUrls: privacyLink
+        ? [getHomepage(crawl).url, privacyLink.url]
+        : [getHomepage(crawl).url],
+    }
   );
 }
 
 function checkCookieNotice(crawl) {
-  const html = getHomepage(crawl).html.toLowerCase();
-  const patterns = [
-    /cookie/i,
-    /gdpr/i,
-    /consent/i,
-    /accept all/i,
-    /we use cookies/i,
-  ];
+  const homepage = getHomepage(crawl);
+  if (needsRenderedEvidence() && homepage.source !== "rendered") {
+    return renderedEvidenceUnavailableCheck(
+      "cookie_notice",
+      "Unable to verify first-visit cookie banner without rendered browser evidence",
+      homepage.url
+    );
+  }
 
-  const passed = patterns.filter((p) => p.test(html)).length >= 2;
+  const $ = cheerio.load(homepage.html);
+  const passed = hasCookieBanner($, homepage.html);
 
   return makeCheck(
     "cookie_notice",
@@ -827,29 +1599,25 @@ function checkCookieNotice(crawl) {
     passed
       ? "GDPR cookie consent banner detected"
       : "No cookie consent banner found",
-    "Add a GDPR-compliant cookie consent banner for UK visitors."
+    "Add a GDPR-compliant cookie consent banner for UK visitors.",
+    {
+      evidence: passed
+        ? getCookieBannerEvidence($)
+        : undefined,
+      checkedUrls: [homepage.url],
+      debugReason: homepage.source === "rendered"
+        ? "Rendered first-visit homepage HTML was checked"
+        : "Static homepage HTML was checked",
+    }
   );
 }
 
 function checkTrustBadges(crawl) {
-  const allContent = crawl.pages
-    .map((p) => p.html + getVisibleText(cheerio.load(p.html)))
-    .join(" ")
-    .toLowerCase();
+  const allText = crawl.pages
+    .map((p) => getVisibleText(cheerio.load(p.html)))
+    .join(" ");
 
-  const badgePatterns = [
-    /certified/,
-    /accredit/,
-    /award/,
-    /iso\s*\d+/,
-    /trustpilot/,
-    /google review/,
-    /bbb/,
-    /member of/,
-    /registered/,
-  ];
-
-  const passed = badgePatterns.some((p) => p.test(allContent));
+  const passed = hasVisibleTrustBadge(allText);
 
   return makeCheck(
     "trust_badges",
@@ -859,7 +1627,13 @@ function checkTrustBadges(crawl) {
     passed
       ? "Certifications or accreditations displayed"
       : "No trust badges or certifications found",
-    "Display certifications, awards, or accreditations to reinforce credibility."
+    "Display certifications, awards, or accreditations to reinforce credibility.",
+    {
+      evidence: passed
+        ? evidenceText(allText.match(/certified|accredited|award[- ]winning|iso\s*\d+|trustpilot|google reviews?|member of/i)?.[0])
+        : undefined,
+      checkedUrls: checkedUrls(crawl),
+    }
   );
 }
 
@@ -868,16 +1642,8 @@ function checkBusinessDetails(crawl) {
     .map((p) => getVisibleText(cheerio.load(p.html)))
     .join(" ");
 
-  const hasAddress =
-    /\b(street|road|avenue|lane|drive|way|ec\d|w\d|n\d|sw\d|se\d|nw\d|ne\d)\b/i.test(
-      allText
-    ) || /\b[A-Z]{1,2}\d{1,2}\s?\d[A-Z]{2}\b/.test(allText);
-
-  const hasRegNumber =
-    /reg\.?\s*(no\.?|number)?\s*:?\s*\d{6,}/i.test(allText) ||
-    /company\s*(no\.?|number)\s*:?\s*\d{6,}/i.test(allText);
-
-  const passed = hasAddress || hasRegNumber;
+  const evidence = findBusinessDetailsEvidence(allText);
+  const passed = Boolean(evidence);
 
   return makeCheck(
     "business_details",
@@ -887,15 +1653,21 @@ function checkBusinessDetails(crawl) {
     passed
       ? "Business address or registration number visible"
       : "No business address or registration number found",
-    "Display your registered business address and company number in the footer."
+    "Display your registered business address and company number in the footer.",
+    {
+      evidence,
+      checkedUrls: checkedUrls(crawl),
+    }
   );
 }
 
 function checkSocialMediaLinks(crawl) {
-  const allHtml = crawl.pages
-    .map((p) => p.html)
-    .join(" ")
-    .toLowerCase();
+  const homepage = getHomepage(crawl);
+  const $ = cheerio.load(homepage.html);
+  const linkHtml = $("a[href]")
+    .map((_, el) => ($(el).attr("href") || "").toLowerCase())
+    .get()
+    .join(" ");
 
   const platforms = [
     "linkedin.com",
@@ -904,8 +1676,9 @@ function checkSocialMediaLinks(crawl) {
     "twitter.com",
     "x.com",
     "youtube.com",
+    "tiktok.com",
   ];
-  const found = platforms.filter((p) => allHtml.includes(p));
+  const found = platforms.filter((p) => linkHtml.includes(p));
 
   const passed = found.length >= 1;
 
@@ -917,7 +1690,11 @@ function checkSocialMediaLinks(crawl) {
     passed
       ? `Social profiles linked: ${found.join(", ")}`
       : "No social media profiles linked",
-    "Link your active social media profiles from the website footer or header."
+    "Link your active social media profiles from the website footer or header.",
+    {
+      evidence: found.join(", ") || undefined,
+      checkedUrls: [homepage.url],
+    }
   );
 }
 
@@ -954,18 +1731,46 @@ function getRecommendedService(dimensions) {
   return def.recommendedService;
 }
 
+function buildProductionReadiness(crawl, pageSpeedCheck) {
+  const renderFailures = crawl.pages.filter(
+    (page) => page.renderAttempted && page.source !== "rendered"
+  );
+  const warnings = [];
+
+  if (!process.env.GOOGLE_PAGESPEED_API_KEY) {
+    warnings.push("GOOGLE_PAGESPEED_API_KEY is missing.");
+  }
+  if (renderFailures.length > 0) {
+    warnings.push(
+      `Rendered browser evidence unavailable for ${renderFailures.length} page(s).`
+    );
+  }
+  if (pageSpeedCheck.pageSpeedScore === null) {
+    warnings.push("PageSpeed did not produce an actual Google score.");
+  }
+
+  return {
+    ready: warnings.length === 0,
+    warnings,
+    requiredServices: {
+      googlePageSpeed:
+        process.env.GOOGLE_PAGESPEED_API_KEY && pageSpeedCheck.pageSpeedScore !== null
+          ? "ok"
+          : "missing_or_failed",
+      renderedBrowser: renderFailures.length === 0 ? "ok" : "missing_or_failed",
+    },
+  };
+}
+
 export async function analyzeWebsite(inputUrl) {
   const crawl = await crawlWebsite(inputUrl);
-  console.log(
-    `Crawled ${crawl.pages.length} pages from ${crawl.origin}`,
-    "data:",
-    crawl
-  );
+  console.log(`Crawled ${crawl.pages.length} pages from ${crawl.origin}`);
   const origin = crawl.origin;
 
   const pageSpeedCheck = await checkPageSpeed(origin);
   const brokenLinksCheck = await checkBrokenLinks(crawl);
   const brokenImagesCheck = await checkBrokenImages(crawl);
+  const privacyPolicyCheck = await checkPrivacyPolicy(crawl);
 
   const dimensions = [
     buildDimension("copywriting_content", [
@@ -1002,7 +1807,7 @@ export async function analyzeWebsite(inputUrl) {
     ]),
     buildDimension("trust_credibility", [
       checkAboutTeamPage(crawl),
-      checkPrivacyPolicy(crawl),
+      privacyPolicyCheck,
       checkCookieNotice(crawl),
       checkTrustBadges(crawl),
       checkBusinessDetails(crawl),
@@ -1012,6 +1817,7 @@ export async function analyzeWebsite(inputUrl) {
 
   const totalScore = dimensions.reduce((sum, d) => sum + d.score, 0);
   const { grade, label } = getGrade(totalScore);
+  const productionReadiness = buildProductionReadiness(crawl, pageSpeedCheck);
 
   return {
     url: origin,
@@ -1023,5 +1829,38 @@ export async function analyzeWebsite(inputUrl) {
     recommendedService: getRecommendedService(dimensions),
     dimensions,
     pageSpeedScore: pageSpeedCheck.pageSpeedScore,
+    productionReadiness,
+    crawlMetadata: {
+      pages: crawl.pages.map(
+        ({ url, pageType, source, renderAttempted, renderError, renderMetrics }) => ({
+          url,
+          pageType,
+          source: source ?? "static",
+          renderAttempted: Boolean(renderAttempted),
+          renderError,
+          renderMetrics,
+        })
+      ),
+      robotsTxtChecked: Boolean(crawl.robotsTxt),
+      pageSpeedSource: process.env.GOOGLE_PAGESPEED_API_KEY
+        ? "google_pagespeed_api"
+        : "unavailable_missing_api_key",
+    },
   };
 }
+
+export const __websiteAnalysisInternals = {
+  checkAboveFoldCta,
+  checkCookieNotice,
+  checkMobileResponsiveness,
+  checkPageSpeed,
+  checkPrivacyPolicy,
+  findVisibleContactDetails,
+  findHeadline,
+  hasCookieBanner,
+  hasEnquiryForm,
+  hasVisibleSocialProof,
+  interactiveFormHasEnquiryIntent,
+  pageHasSinglePrimaryHeading,
+  shouldSkipBrokenLink,
+};

@@ -73,16 +73,16 @@ export async function sendInternalNotification(result) {
   );
 
   if (!sent) {
-    console.info(
-      "[website-analysis] Internal notification (no email provider configured):",
-      {
-        id: result.id,
-        url: result.url,
-        score: result.totalScore,
-        grade: result.gradeLabel,
-        recommended: result.recommendedService,
-        analyzedAt: result.analyzedAt,
-      }
-    );
+    // console.info(
+    //   "[website-analysis] Internal notification (no email provider configured):",
+    //   {
+    //     id: result.id,
+    //     url: result.url,
+    //     score: result.totalScore,
+    //     grade: result.gradeLabel,
+    //     recommended: result.recommendedService,
+    //     analyzedAt: result.analyzedAt,
+    //   }
+    // );
   }
 }

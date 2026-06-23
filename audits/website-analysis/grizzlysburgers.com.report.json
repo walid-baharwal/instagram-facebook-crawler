@@ -1,0 +1,493 @@
+{
+  "url": "https://grizzlysburgers.com",
+  "analyzedAt": "2026-06-17T10:38:09.184Z",
+  "totalScore": 315,
+  "maxScore": 500,
+  "grade": "improvement",
+  "gradeLabel": "Room for Improvement",
+  "recommendedService": "Copywriting & Content Strategy",
+  "dimensions": [
+    {
+      "id": "copywriting_content",
+      "name": "Copywriting & Content",
+      "maxScore": 90,
+      "score": 30,
+      "chartType": "vertical_bar",
+      "checks": [
+        {
+          "id": "homepage_headline",
+          "name": "Homepage Headline",
+          "points": 0,
+          "maxPoints": 15,
+          "passed": false,
+          "detail": "No clear headline found on homepage",
+          "opportunity": "Add a clear, benefit-led headline above the fold that tells visitors what you do.",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "value_proposition",
+          "name": "Value Proposition",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "Value proposition visible without scrolling",
+          "evidence": "Grizzlys burgers and grill. Delicious burgers, grill chicken and shakes. Order direct from us in Plumstead, Canning Town and Kentish Town.",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "customer_focused_copy",
+          "name": "Customer-Focused Copy",
+          "points": 0,
+          "maxPoints": 20,
+          "passed": false,
+          "detail": "AI rating: Weak (you/your: 2, we/our: 12)",
+          "opportunity": "Rewrite copy to focus on customer outcomes — use \"you\" and \"your\" more than \"we\" and \"our\".",
+          "evidence": "Deterministic fallback rating from 1 crawled page(s)",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "cta_language",
+          "name": "CTA Language",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "8 CTAs use action words",
+          "evidence": "order online, bookings, contact, order online, order online",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "blog_presence",
+          "name": "Blog Presence",
+          "points": 0,
+          "maxPoints": 15,
+          "passed": false,
+          "detail": "No blog or content section found",
+          "opportunity": "Add a blog or insights section to build authority and improve organic search visibility.",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "content_freshness",
+          "name": "Content Freshness",
+          "points": 0,
+          "maxPoints": 10,
+          "passed": false,
+          "detail": "No recent content updates detected",
+          "opportunity": "Publish fresh content regularly — update key pages or add new blog posts every quarter.",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "grammar_spelling",
+          "name": "Grammar & Spelling",
+          "points": 0,
+          "maxPoints": 0,
+          "passed": true,
+          "detail": "No obvious grammar or spelling issues",
+          "evidence": "No configured spelling patterns matched",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Add a clear, benefit-led headline above the fold that tells visitors what you do.",
+        "Rewrite copy to focus on customer outcomes — use \"you\" and \"your\" more than \"we\" and \"our\".",
+        "Add a blog or insights section to build authority and improve organic search visibility.",
+        "Publish fresh content regularly — update key pages or add new blog posts every quarter."
+      ]
+    },
+    {
+      "id": "landing_page_conversion",
+      "name": "Landing Page & Conversion",
+      "maxScore": 100,
+      "score": 60,
+      "chartType": "progress_ring",
+      "checks": [
+        {
+          "id": "above_fold_cta",
+          "name": "Above-Fold CTA",
+          "points": 25,
+          "maxPoints": 25,
+          "passed": true,
+          "detail": "Call-to-action visible before scrolling",
+          "evidence": "Order Online",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ],
+          "debugReason": "Rendered desktop viewport controls were inspected."
+        },
+        {
+          "id": "enquiry_form",
+          "name": "Enquiry Form",
+          "points": 0,
+          "maxPoints": 20,
+          "passed": false,
+          "detail": "No enquiry form detected",
+          "opportunity": "Add a simple contact form — reduce friction for visitors ready to enquire.",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "contact_details_visibility",
+          "name": "Contact Details Visibility",
+          "points": 0,
+          "maxPoints": 20,
+          "passed": false,
+          "detail": "No phone or email visible on homepage",
+          "opportunity": "Display your phone number and email prominently on the homepage header or footer.",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "social_proof",
+          "name": "Social Proof",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Testimonials, reviews, or client logos found",
+          "evidence": "5 Stars",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "page_clarity",
+          "name": "Page Clarity",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "Page layout appears clear and focused",
+          "evidence": "clutter score 5; nav links 5; popups 0; content sections 0",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Add a simple contact form — reduce friction for visitors ready to enquire.",
+        "Display your phone number and email prominently on the homepage header or footer."
+      ]
+    },
+    {
+      "id": "technical_health",
+      "name": "Technical Health",
+      "maxScore": 120,
+      "score": 95,
+      "chartType": "progress_ring",
+      "checks": [
+        {
+          "id": "ssl_certificate",
+          "name": "SSL Certificate",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Site runs on HTTPS",
+          "evidence": "https://grizzlysburgers.com",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "mobile_responsiveness",
+          "name": "Mobile Responsiveness",
+          "points": 25,
+          "maxPoints": 25,
+          "passed": true,
+          "detail": "Viewport meta tag and responsive CSS detected",
+          "evidence": "viewport=width=device-width, initial-scale=1; responsive signals=true; horizontal overflow=false",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "page_speed",
+          "name": "Page Speed",
+          "points": 0,
+          "maxPoints": 25,
+          "passed": false,
+          "detail": "Google PageSpeed score: 58/100",
+          "opportunity": "Optimise images, enable caching, and reduce JavaScript to improve load times.",
+          "evidence": "Google PageSpeed mobile performance score 58/100",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ],
+          "pageSpeedScore": 58
+        },
+        {
+          "id": "broken_links",
+          "name": "Broken Links",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Checked 10 internal links — all working",
+          "evidence": "Checked 10/10 discovered internal links",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "google_indexability",
+          "name": "Google Indexability",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Site appears crawlable by Google",
+          "evidence": "No noindex meta or root robots block detected",
+          "checkedUrls": [
+            "https://grizzlysburgers.com",
+            "https://grizzlysburgers.com/robots.txt"
+          ]
+        },
+        {
+          "id": "broken_images",
+          "name": "Broken Images",
+          "points": 10,
+          "maxPoints": 10,
+          "passed": true,
+          "detail": "Checked 8 images — all loading",
+          "evidence": "Checked 8/8 image URLs from 1 page(s)",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Optimise images, enable caching, and reduce JavaScript to improve load times."
+      ]
+    },
+    {
+      "id": "seo_foundations",
+      "name": "SEO Foundations",
+      "maxScore": 110,
+      "score": 75,
+      "chartType": "donut",
+      "checks": [
+        {
+          "id": "meta_titles",
+          "name": "Meta Titles",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "All 1 key pages pass",
+          "evidence": "homepage: https://grizzlysburgers.com",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "meta_descriptions",
+          "name": "Meta Descriptions",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "All 1 key pages pass",
+          "evidence": "homepage: https://grizzlysburgers.com",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "h1_heading",
+          "name": "H1 Heading",
+          "points": 0,
+          "maxPoints": 20,
+          "passed": false,
+          "detail": "1 page(s) missing a single H1",
+          "opportunity": "Ensure each key page has exactly one H1 that describes the page topic.",
+          "evidence": "homepage: https://grizzlysburgers.com",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "heading_structure",
+          "name": "Heading Structure",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Headings follow correct H1 → H2 → H3 order",
+          "evidence": "No skipped heading levels found",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "image_alt_text",
+          "name": "Image Alt Text",
+          "points": 0,
+          "maxPoints": 15,
+          "passed": false,
+          "detail": "67% of images have descriptive alt text",
+          "opportunity": "Add descriptive alt text to all images for accessibility and SEO.",
+          "evidence": "6/9 images have alt text",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "url_structure",
+          "name": "URL Structure",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "URLs are clean and readable",
+          "evidence": "https://grizzlysburgers.com",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Ensure each key page has exactly one H1 that describes the page topic.",
+        "Add descriptive alt text to all images for accessibility and SEO."
+      ]
+    },
+    {
+      "id": "trust_credibility",
+      "name": "Trust & Credibility",
+      "maxScore": 80,
+      "score": 55,
+      "chartType": "donut",
+      "checks": [
+        {
+          "id": "about_team_page",
+          "name": "About / Team Page",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "About section linked from navigation",
+          "evidence": "About/team anchor linked in main navigation",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "privacy_policy",
+          "name": "Privacy Policy",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "Privacy policy page linked and reachable",
+          "evidence": "Privacy Policy -> https://grizzlysburgers.com/privacy-policy",
+          "checkedUrls": [
+            "https://grizzlysburgers.com",
+            "https://grizzlysburgers.com/privacy-policy"
+          ]
+        },
+        {
+          "id": "cookie_notice",
+          "name": "Cookie Notice",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "GDPR cookie consent banner detected",
+          "evidence": "Home About Us Order Online Bookings Contact Grizzlys Order Online Order Online Locations Canning Town Order now Plumstead Order now Whitechapel Order now Previous Next Grizzlys Since 2016, we've been delighting Plumstead",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ],
+          "debugReason": "Rendered first-visit homepage HTML was checked"
+        },
+        {
+          "id": "trust_badges",
+          "name": "Trust Badges",
+          "points": 0,
+          "maxPoints": 15,
+          "passed": false,
+          "detail": "No trust badges or certifications found",
+          "opportunity": "Display certifications, awards, or accreditations to reinforce credibility.",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "business_details",
+          "name": "Business Details",
+          "points": 10,
+          "maxPoints": 10,
+          "passed": true,
+          "detail": "Business address or registration number visible",
+          "evidence": "olicy Grizzlys Burgers Terms / Privacy Policy / About 289 Plumstead High Street Plumstead SE18 1HF Locations · grizzlysburgers.com",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        },
+        {
+          "id": "social_media_links",
+          "name": "Social Media Links",
+          "points": 0,
+          "maxPoints": 10,
+          "passed": false,
+          "detail": "No social media profiles linked",
+          "opportunity": "Link your active social media profiles from the website footer or header.",
+          "checkedUrls": [
+            "https://grizzlysburgers.com"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Display certifications, awards, or accreditations to reinforce credibility.",
+        "Link your active social media profiles from the website footer or header."
+      ]
+    }
+  ],
+  "pageSpeedScore": 58,
+  "productionReadiness": {
+    "ready": true,
+    "warnings": [],
+    "requiredServices": {
+      "googlePageSpeed": "ok",
+      "renderedBrowser": "ok"
+    }
+  },
+  "crawlMetadata": {
+    "pages": [
+      {
+        "url": "https://grizzlysburgers.com",
+        "pageType": "homepage",
+        "source": "rendered",
+        "renderAttempted": true,
+        "renderMetrics": {
+          "desktop": {
+            "width": 1366,
+            "height": 900,
+            "scrollWidth": 1366,
+            "bodyTextLength": 854,
+            "h1Count": 2,
+            "visibleButtons": [
+              "Home",
+              "About Us",
+              "Order Online",
+              "Bookings",
+              "Contact",
+              "Order Online",
+              "Accept & Close",
+              "Privacy Policy"
+            ]
+          },
+          "mobile": {
+            "width": 390,
+            "height": 844,
+            "scrollWidth": 390,
+            "hasHorizontalOverflow": false
+          },
+          "interactiveForms": []
+        }
+      }
+    ],
+    "robotsTxtChecked": false,
+    "pageSpeedSource": "google_pagespeed_api"
+  }
+}

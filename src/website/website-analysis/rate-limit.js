@@ -28,11 +28,7 @@ export function checkRateLimit(clientId) {
 }
 
 export function getClientId(req) {
-  console.log("[website-analysis] Extracting client IP for rate limiting", req);
-
   const forwarded = req.headers["x-forwarded-for"];
-
-  console.log(`[website-analysis] Forwarded IP: ${forwarded}`);
 
   if (forwarded) {
     return String(forwarded).split(",")[0].trim();

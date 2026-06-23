@@ -1,0 +1,31 @@
+url,dimension,checkId,checkName,crawlerPassFail,points,maxPoints,expectedPassFail,evidence,correctIncorrect,requiredFix
+https://crimson-digital.com,Copywriting & Content,homepage_headline,Homepage Headline,pass,15,15,,The digital partner yourbusiness deserves.,,
+https://crimson-digital.com,Copywriting & Content,value_proposition,Value Proposition,pass,15,15,,Smart marketing brings people in. A great website turns them into customers. Crimson Digital handles both — and everything in between.,,
+https://crimson-digital.com,Copywriting & Content,customer_focused_copy,Customer-Focused Copy,pass,10,20,,Deterministic fallback rating from 3 crawled page(s),,
+https://crimson-digital.com,Copywriting & Content,cta_language,CTA Language,pass,15,15,,"book a free call, book a free call, book a free call, get a proposal, get started",,
+https://crimson-digital.com,Copywriting & Content,blog_presence,Blog Presence,pass,15,15,,Blog -> /blog,,
+https://crimson-digital.com,Copywriting & Content,content_freshness,Content Freshness,fail,0,10,,No recent content updates detected,,Publish fresh content regularly — update key pages or add new blog posts every quarter.
+https://crimson-digital.com,Copywriting & Content,grammar_spelling,Grammar & Spelling,pass,0,0,,No configured spelling patterns matched,,
+https://crimson-digital.com,Landing Page & Conversion,above_fold_cta,Above-Fold CTA,pass,25,25,,Book a free call,,
+https://crimson-digital.com,Landing Page & Conversion,enquiry_form,Enquiry Form,pass,20,20,,"homepage: https://crimson-digital.com via ""Get a proposal""",,
+https://crimson-digital.com,Landing Page & Conversion,contact_details_visibility,Contact Details Visibility,pass,20,20,,anytime.info@crimson-digital.com,,
+https://crimson-digital.com,Landing Page & Conversion,social_proof,Social Proof,pass,20,20,,"Testimonials, reviews, or client logos found",,
+https://crimson-digital.com,Landing Page & Conversion,page_clarity,Page Clarity,pass,15,15,,clutter score 17; nav links 14; popups 0; content sections 7,,
+https://crimson-digital.com,Technical Health,ssl_certificate,SSL Certificate,pass,20,20,,https://crimson-digital.com,,
+https://crimson-digital.com,Technical Health,mobile_responsiveness,Mobile Responsiveness,pass,25,25,,"viewport=width=device-width, initial-scale=1; responsive signals=true; horizontal overflow=false",,
+https://crimson-digital.com,Technical Health,page_speed,Page Speed,pass,25,25,,Google PageSpeed mobile performance score 97/100,,
+https://crimson-digital.com,Technical Health,broken_links,Broken Links,pass,20,20,,Checked 18/18 discovered internal links,,
+https://crimson-digital.com,Technical Health,google_indexability,Google Indexability,pass,20,20,,No noindex meta or root robots block detected,,
+https://crimson-digital.com,Technical Health,broken_images,Broken Images,pass,10,10,,Checked 6/6 image URLs from 3 page(s),,
+https://crimson-digital.com,SEO Foundations,meta_titles,Meta Titles,pass,20,20,,homepage: https://crimson-digital.com; services: https://crimson-digital.com/services/software; about: https://crimson-digital.com/about,,
+https://crimson-digital.com,SEO Foundations,meta_descriptions,Meta Descriptions,pass,20,20,,homepage: https://crimson-digital.com; services: https://crimson-digital.com/services/software; about: https://crimson-digital.com/about,,
+https://crimson-digital.com,SEO Foundations,h1_heading,H1 Heading,pass,20,20,,homepage: https://crimson-digital.com; services: https://crimson-digital.com/services/software; about: https://crimson-digital.com/about,,
+https://crimson-digital.com,SEO Foundations,heading_structure,Heading Structure,fail,0,20,,Skipped from H3 to H5 on homepage: https://crimson-digital.com,,Use headings in order — don't jump from H1 to H3 without an H2.
+https://crimson-digital.com,SEO Foundations,image_alt_text,Image Alt Text,pass,15,15,,7/7 images have alt text,,
+https://crimson-digital.com,SEO Foundations,url_structure,URL Structure,pass,15,15,,https://crimson-digital.com; https://crimson-digital.com/services/software; https://crimson-digital.com/about,,
+https://crimson-digital.com,Trust & Credibility,about_team_page,About / Team Page,pass,15,15,,about: https://crimson-digital.com/about,,
+https://crimson-digital.com,Trust & Credibility,privacy_policy,Privacy Policy,pass,15,15,,Privacy policy -> https://crimson-digital.com/legal/privacy-policy,,
+https://crimson-digital.com,Trust & Credibility,cookie_notice,Cookie Notice,fail,0,15,,No cookie consent banner found,,Add a GDPR-compliant cookie consent banner for UK visitors.
+https://crimson-digital.com,Trust & Credibility,trust_badges,Trust Badges,fail,0,15,,No trust badges or certifications found,,"Display certifications, awards, or accreditations to reinforce credibility."
+https://crimson-digital.com,Trust & Credibility,business_details,Business Details,pass,10,10,,"spam. Unsubscribe anytime.info@crimson-digital.com+44 7845 83401166 Paul Street, London, EC2A 4NA© 2026 Crimson Digital Ltd. All rights reserved.UKMade in London · Registered in England &",,
+https://crimson-digital.com,Trust & Credibility,social_media_links,Social Media Links,pass,10,10,,"linkedin.com, facebook.com, instagram.com",,

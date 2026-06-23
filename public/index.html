@@ -413,13 +413,63 @@
             margin-top: 5px;
             border-left: 3px solid #ffc107;
         }
+        .score-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .score-card {
+            background: #fff;
+            border: 1px solid #eceef7;
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .score-card h3 {
+            color: #333;
+            margin-bottom: 8px;
+            text-transform: capitalize;
+        }
+        .score-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #667eea;
+        }
+        .check-score {
+            min-width: 58px;
+            text-align: right;
+            font-weight: 800;
+            color: #333;
+        }
+        .evidence-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .evidence-pill {
+            background: #eef1ff;
+            color: #3b457a;
+            border-radius: 999px;
+            padding: 4px 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+        .evidence-list {
+            margin-top: 8px;
+            color: #555;
+            font-size: 0.84rem;
+            line-height: 1.45;
+        }
     </style>
     </head>
     <body>
         <div class="container">
             <div class="header">
                 <h1>🌐 Multi-Scraper Pro</h1>
-                <p>Instagram, Facebook & Website SEO Audit</p>
+                <p>Social profile scoring for Instagram, Facebook, LinkedIn
+                    and TikTok</p>
             </div>
 
             <div class="search-box">
@@ -428,6 +478,10 @@
                         onclick="switchTab('instagram')">📸 Instagram</button>
                     <button class="tab" data-tab="facebook"
                         onclick="switchTab('facebook')">📘 Facebook</button>
+                    <button class="tab" data-tab="linkedin"
+                        onclick="switchTab('linkedin')">💼 LinkedIn</button>
+                    <button class="tab" data-tab="tiktok"
+                        onclick="switchTab('tiktok')">🎵 TikTok</button>
                     <button class="tab" data-tab="website"
                         onclick="switchTab('website')">🌍 Website</button>
                 </div>
@@ -436,13 +490,12 @@
                 <div class="tab-panel active" id="panel-instagram">
                     <div class="input-group">
                         <input type="text" id="usernameInput"
-                            placeholder="Enter Instagram username (e.g., nasa)"
-                            value="nasa" />
-                        <button id="scrapeBtn" onclick="startScrape()">🚀 Scrape
-                            Profile</button>
+                            placeholder="Enter Instagram profile URL or username" />
+                        <button id="scrapeBtn" onclick="startScrape()">Analyze
+                            Instagram</button>
                     </div>
-                    <p class="info-text">💡 Scrapes metadata and recent posts
-                        from Instagram.</p>
+                    <p class="info-text">Scores Instagram independently out of
+                        100 across all 10 checks.</p>
                 </div>
 
                 <!-- Facebook Panel -->
@@ -451,11 +504,37 @@
                         <input type="text" id="fbUrlInput"
                             placeholder="Paste Facebook URL or Page Name" />
                         <button id="scrapeFbBtn"
-                            onclick="startFacebookScrape()">🚀 Scrape
-                            Page</button>
+                            onclick="startFacebookScrape()">Analyze
+                            Facebook</button>
                     </div>
-                    <p class="info-text">💡 Accepts Page URLs, Share IDs, or
-                        Profile Names.</p>
+                    <p class="info-text">Scores Facebook independently out of
+                        100 across all 10 checks.</p>
+                </div>
+
+                <!-- LinkedIn Panel -->
+                <div class="tab-panel" id="panel-linkedin">
+                    <div class="input-group">
+                        <input type="text" id="linkedinUrlInput"
+                            placeholder="Paste LinkedIn company page URL" />
+                        <button id="scrapeLinkedinBtn"
+                            onclick="startLinkedinScrape()">Analyze
+                            LinkedIn</button>
+                    </div>
+                    <p class="info-text">Use a LinkedIn company page URL, for
+                        example linkedin.com/company/example.</p>
+                </div>
+
+                <!-- TikTok Panel -->
+                <div class="tab-panel" id="panel-tiktok">
+                    <div class="input-group">
+                        <input type="text" id="tiktokUrlInput"
+                            placeholder="Paste TikTok profile URL" />
+                        <button id="scrapeTiktokBtn"
+                            onclick="startTiktokScrape()">Analyze
+                            TikTok</button>
+                    </div>
+                    <p class="info-text">Use a TikTok profile URL, for example
+                        tiktok.com/@example.</p>
                 </div>
 
                 <!-- Website Panel -->
@@ -495,6 +574,10 @@
                             </div>
                             <div class="profile-stats">
                                 <div class="stat-item">
+                                    <div class="label">Platform Score</div>
+                                    <div class="value" id="platformScore">-</div>
+                                </div>
+                                <div class="stat-item">
                                     <div class="label">👥 Followers</div>
                                     <div class="value" id="followers">-</div>
                                 </div>
@@ -513,6 +596,7 @@
                                 </div>
                             </div>
                         </div>
+                        <div id="platformScoreDetails"></div>
                         <div id="postsGrid" class="posts-grid"></div>
                     </div>
 
@@ -589,7 +673,7 @@
                 });
                 const result = await res.json();
                 if (!res.ok) throw new Error(result.error || 'Scraping failed');
-                displaySocialResults(result.data, 'instagram');
+                displaySocialResults(result.data, 'instagram', result.score);
             } catch (e) { showError(e.message); } finally { endScrape('scrapeBtn'); }
         }
 
@@ -607,8 +691,44 @@
                 });
                 const result = await res.json();
                 if (!res.ok) throw new Error(result.error || 'Scraping failed');
-                displaySocialResults(result.data, 'facebook');
+                displaySocialResults(result.data, 'facebook', result.score);
             } catch (e) { showError(e.message); } finally { endScrape('scrapeFbBtn'); }
+        }
+
+        // --- LinkedIn Logic ---
+        async function startLinkedinScrape() {
+            const url = document.getElementById('linkedinUrlInput').value.trim();
+            if (!url) return showError('Please enter a LinkedIn company page URL');
+
+            beginScrape('scrapeLinkedinBtn', 'Analyzing LinkedIn company page...');
+            try {
+                const res = await fetch('http://localhost:3000/api/scrape-linkedin', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url })
+                });
+                const result = await res.json();
+                if (!res.ok) throw new Error(result.error || 'LinkedIn analysis failed');
+                displaySocialResults(result.data, 'linkedin', result.score);
+            } catch (e) { showError(e.message); } finally { endScrape('scrapeLinkedinBtn'); }
+        }
+
+        // --- TikTok Logic ---
+        async function startTiktokScrape() {
+            const url = document.getElementById('tiktokUrlInput').value.trim();
+            if (!url) return showError('Please enter a TikTok profile URL');
+
+            beginScrape('scrapeTiktokBtn', 'Analyzing TikTok profile...');
+            try {
+                const res = await fetch('http://localhost:3000/api/scrape-tiktok', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url })
+                });
+                const result = await res.json();
+                if (!res.ok) throw new Error(result.error || 'TikTok analysis failed');
+                displaySocialResults(result.data, 'tiktok', result.score);
+            } catch (e) { showError(e.message); } finally { endScrape('scrapeTiktokBtn'); }
         }
 
         // --- Website Logic ---
@@ -630,23 +750,25 @@
         }
 
         // --- Display Logic Social ---
-        function displaySocialResults(data, platform) {
+        function displaySocialResults(data, platform, score) {
             document.getElementById('websiteResultUI').classList.remove('active');
             document.getElementById('socialResultUI').style.display = 'block';
 
             const isFacebook = platform === 'facebook';
             const profileIcon = document.getElementById('profileIcon');
+            const displayName = data.profileName || data.username || 'Unknown';
             
             if (data.profilePicture) {
                 const proxiedPic = `http://localhost:3000/api/image-proxy?url=${encodeURIComponent(data.profilePicture)}`;
-                profileIcon.innerHTML = `<img src="${proxiedPic}" onerror="this.outerHTML='${data.profileName[0]}'">`;
+                profileIcon.innerHTML = `<img src="${proxiedPic}" onerror="this.outerHTML='${displayName[0]}'">`;
             } else {
-                profileIcon.textContent = data.profileName ? data.profileName[0].toUpperCase() : '?';
+                profileIcon.textContent = displayName ? displayName[0].toUpperCase() : '?';
             }
 
-            document.getElementById('profileName').textContent = (isFacebook ? '' : '@') + (data.profileName || 'Unknown');
+            document.getElementById('profileName').textContent = (platform === 'instagram' || platform === 'tiktok' ? '@' : '') + displayName;
             document.getElementById('profileUrl').textContent = data.url;
             document.getElementById('followers').textContent = data.followers || 'N/A';
+            document.getElementById('platformScore').textContent = score ? `${score.totalScore} / ${score.maxScore}` : 'N/A';
             
             const followingStat = document.getElementById('followingStat');
             if (isFacebook && data.following) {
@@ -656,6 +778,8 @@
 
             document.getElementById('totalPosts').textContent = data.totalPostsOnProfile || 'N/A';
             document.getElementById('scrapedPosts').textContent = data.postsScraped || 0;
+
+            renderPlatformScoreDetails(score);
 
             const grid = document.getElementById('postsGrid');
             grid.innerHTML = '';
@@ -729,13 +853,56 @@
             document.getElementById('results').classList.add('active');
         }
 
+        function renderPlatformScoreDetails(score) {
+            const container = document.getElementById('platformScoreDetails');
+            container.innerHTML = '';
+            if (!score) return;
+            const card = document.createElement('div');
+            card.className = 'dimension-card';
+            const checksHtml = score.checks.map(check => `
+                <div class="check-item">
+                    <div class="check-text">
+                        <div>${check.id}. ${check.name}</div>
+                        <div class="evidence-meta">
+                            <span class="evidence-pill">${check.status}</span>
+                            <span class="evidence-pill">${check.confidence || 'low'} confidence</span>
+                            <span class="evidence-pill">${(check.source || 'unavailable').replace('_', ' ')}</span>
+                        </div>
+                        <div class="evidence-list">${renderEvidence(check.evidence)}</div>
+                        <div class="opportunity">${check.accuracyNote || check.reason}</div>
+                    </div>
+                    <div class="check-score">${check.score}/10</div>
+                </div>
+            `).join('');
+            card.innerHTML = `
+                <div class="dim-header">
+                    <span class="dim-name">${score.platform} 10-check score</span>
+                    <span>${score.totalScore}/${score.maxScore}</span>
+                </div>
+                <div class="progress-bg"><div class="progress-fill" style="width: ${score.totalScore}%"></div></div>
+                <div>${checksHtml}</div>
+            `;
+            container.appendChild(card);
+        }
+
+        function renderEvidence(evidence) {
+            if (!evidence || Object.keys(evidence).length === 0) return 'Evidence: none captured';
+            return 'Evidence: ' + Object.entries(evidence)
+                .map(([key, value]) => {
+                    const display = Array.isArray(value) ? value.join(', ') : value;
+                    return `${key}: ${display}`;
+                })
+                .join(' | ');
+        }
+
         function renderPostStats(post, platform) {
             const isFb = platform === 'facebook';
+            const isTikTok = platform === 'tiktok';
             const stats = [
                 { icon: '❤️', val: post.likes },
                 { icon: '💬', val: post.comments },
                 { icon: '👁️', val: post.views, hide: isFb && !post.views },
-                { icon: '↗️', val: post.shares, hide: !isFb }
+                { icon: '↗️', val: post.shares, hide: !(isFb || isTikTok) }
             ];
             return stats.map(s => s.hide ? '' : `<span class="post-stat"><span class="stat-icon">${s.icon}</span>${s.val || 0}</span>`).join('');
         }
@@ -743,6 +910,8 @@
         // Enter Keys
         document.getElementById('usernameInput').addEventListener('keypress', e => e.key === 'Enter' && startScrape());
         document.getElementById('fbUrlInput').addEventListener('keypress', e => e.key === 'Enter' && startFacebookScrape());
+        document.getElementById('linkedinUrlInput').addEventListener('keypress', e => e.key === 'Enter' && startLinkedinScrape());
+        document.getElementById('tiktokUrlInput').addEventListener('keypress', e => e.key === 'Enter' && startTiktokScrape());
         document.getElementById('websiteUrlInput').addEventListener('keypress', e => e.key === 'Enter' && startWebsiteScrape());
     </script>
     </body>

@@ -351,6 +351,9 @@ async function extractProfileMetadata(page) {
         let followers = null;
         let actualPostCount = null;
         let profilePicture = null;
+        let bio = null;
+        let website = null;
+        let storyHighlights = [];
 
         const nameSpan = document.querySelector(
             'header h2 span.x1lliihq.x193iq5w.x6ikm8r.x10wlt62.xlyipyv.xuxw1ft',
@@ -399,7 +402,36 @@ async function extractProfileMetadata(page) {
             if (og) profilePicture = og.getAttribute('content') || null;
         }
 
-        return { profileName, followers, actualPostCount, profilePicture };
+        const header = document.querySelector('header');
+        if (header) {
+            const headerLines = (header.innerText || '')
+                .split('\n')
+                .map(line => line.trim())
+                .filter(Boolean);
+            const filtered = headerLines.filter(line =>
+                !/^\d/.test(line) &&
+                !/\b(posts?|followers?|following)\b/i.test(line) &&
+                !/\bfollow\b/i.test(line) &&
+                !/\band \d+ more\b/i.test(line) &&
+                line !== profileName
+            );
+            bio = filtered.slice(0, 4).join(' ') || null;
+            const websiteLinks = Array.from(header.querySelectorAll('a[href^="http"]'))
+                .map(a => a.href)
+                .filter(href => !/instagram\.com|threads\.com/i.test(href));
+            website = websiteLinks[0] || null;
+        }
+
+        storyHighlights = Array.from(document.querySelectorAll('a[href*="/stories/highlights/"], [role="button"] img[alt]'))
+            .map(el => {
+                const container = el.closest('a, [role="button"]') || el;
+                return (container.innerText || el.getAttribute('alt') || '').trim();
+            })
+            .filter(label => label && !/profile picture|highlight story picture/i.test(label))
+            .filter((label, index, arr) => arr.indexOf(label) === index)
+            .slice(0, 12);
+
+        return { profileName, followers, actualPostCount, profilePicture, bio, website, storyHighlights };
     });
 }
 
@@ -467,6 +499,7 @@ export const createRouter = (_baseUrl, userConfig = {}) => {
                         posts.push({
                             postNumber: i + 1,
                             postUrl: currentUrl,
+                            contentType: currentUrl.includes('/reel/') ? 'reel' : 'image',
                             ...data,
                         });
                         const summary = [
@@ -498,9 +531,13 @@ export const createRouter = (_baseUrl, userConfig = {}) => {
             pageTitle: title,
             profileName: profileMetadata.profileName,
             profilePicture: profileMetadata.profilePicture,
+            bio: profileMetadata.bio,
+            website: profileMetadata.website,
+            storyHighlights: profileMetadata.storyHighlights,
             followers: profileMetadata.followers,
             totalPostsOnProfile: profileMetadata.actualPostCount,
             postsScraped: posts.length,
+            visualConsistency: posts.filter(post => post.image).length >= 3,
             posts,
         });
     });

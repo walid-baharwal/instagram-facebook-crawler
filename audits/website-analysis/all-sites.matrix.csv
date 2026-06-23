@@ -1,0 +1,121 @@
+url,dimension,checkId,checkName,crawlerPassFail,points,maxPoints,expectedPassFail,evidence,correctIncorrect,requiredFix
+https://saharldn.com,Copywriting & Content,homepage_headline,Homepage Headline,fail,0,15,,No clear headline found on homepage,,"Add a clear, benefit-led headline above the fold that tells visitors what you do."
+https://saharldn.com,Copywriting & Content,value_proposition,Value Proposition,pass,15,15,,"Premium Textiles, Considered Cuts",,
+https://saharldn.com,Copywriting & Content,customer_focused_copy,Customer-Focused Copy,pass,20,20,,Deterministic fallback rating from 1 crawled page(s),,
+https://saharldn.com,Copywriting & Content,cta_language,CTA Language,pass,15,15,,"the pantry, search, shop our products, view cart, register",,
+https://saharldn.com,Copywriting & Content,blog_presence,Blog Presence,fail,0,15,,No blog or content section found,,Add a blog or insights section to build authority and improve organic search visibility.
+https://saharldn.com,Copywriting & Content,content_freshness,Content Freshness,fail,0,10,,No recent content updates detected,,Publish fresh content regularly — update key pages or add new blog posts every quarter.
+https://saharldn.com,Copywriting & Content,grammar_spelling,Grammar & Spelling,pass,0,0,,No configured spelling patterns matched,,
+https://saharldn.com,Landing Page & Conversion,above_fold_cta,Above-Fold CTA,pass,25,25,,The Pantry,,
+https://saharldn.com,Landing Page & Conversion,enquiry_form,Enquiry Form,pass,20,20,,"homepage: https://saharldn.com via ""Contact""",,
+https://saharldn.com,Landing Page & Conversion,contact_details_visibility,Contact Details Visibility,pass,20,20,,info@saharldn.com,,
+https://saharldn.com,Landing Page & Conversion,social_proof,Social Proof,fail,0,20,,No social proof elements detected,,"Add testimonials, client logos, or case studies to build immediate credibility."
+https://saharldn.com,Landing Page & Conversion,page_clarity,Page Clarity,fail,0,15,,clutter score 129; nav links 25; popups 33; content sections 9,,"Simplify the homepage — one primary message, one primary CTA, fewer competing elements."
+https://saharldn.com,Technical Health,ssl_certificate,SSL Certificate,pass,20,20,,https://saharldn.com,,
+https://saharldn.com,Technical Health,mobile_responsiveness,Mobile Responsiveness,pass,25,25,,"viewport=width=device-width,initial-scale=1, maximum-scale=1; responsive signals=true; horizontal overflow=false",,
+https://saharldn.com,Technical Health,page_speed,Page Speed,fail,0,25,,Google PageSpeed mobile performance score 60/100,,"Optimise images, enable caching, and reduce JavaScript to improve load times."
+https://saharldn.com,Technical Health,broken_links,Broken Links,fail,0,20,,"https://saharldn.com/collections/lighting, https://saharldn.com/pages/privacy-policy",,Fix broken internal links — they harm SEO and frustrate visitors.
+https://saharldn.com,Technical Health,google_indexability,Google Indexability,pass,20,20,,No noindex meta or root robots block detected,,
+https://saharldn.com,Technical Health,broken_images,Broken Images,pass,10,10,,Checked 186/186 image URLs from 1 page(s),,
+https://saharldn.com,SEO Foundations,meta_titles,Meta Titles,pass,20,20,,homepage: https://saharldn.com,,
+https://saharldn.com,SEO Foundations,meta_descriptions,Meta Descriptions,pass,20,20,,homepage: https://saharldn.com,,
+https://saharldn.com,SEO Foundations,h1_heading,H1 Heading,fail,0,20,,homepage: https://saharldn.com,,Ensure each key page has exactly one H1 that describes the page topic.
+https://saharldn.com,SEO Foundations,heading_structure,Heading Structure,pass,20,20,,No skipped heading levels found,,
+https://saharldn.com,SEO Foundations,image_alt_text,Image Alt Text,pass,15,15,,324/328 images have alt text,,
+https://saharldn.com,SEO Foundations,url_structure,URL Structure,pass,15,15,,https://saharldn.com,,
+https://saharldn.com,Trust & Credibility,about_team_page,About / Team Page,fail,0,15,,No about or team page linked from navigation,,Add an About or Team page — people buy from people they trust.
+https://saharldn.com,Trust & Credibility,privacy_policy,Privacy Policy,fail,0,15,,Read Privacy -> https://saharldn.com/pages/privacy-policy,,Publish a privacy policy and link it in the footer — required for GDPR compliance.
+https://saharldn.com,Trust & Credibility,cookie_notice,Cookie Notice,pass,15,15,,Cookie Policy This website uses cookies to ensure you get the best experience on our website. Read Privacy accept allDecline,,
+https://saharldn.com,Trust & Credibility,trust_badges,Trust Badges,fail,0,15,,No trust badges or certifications found,,"Display certifications, awards, or accreditations to reinforce credibility."
+https://saharldn.com,Trust & Credibility,business_details,Business Details,pass,10,10,,"elp MenuReturn PolicySize GuideContact Find us at77A Greenfield Road Whitechapel, London, E1 1EJ (Behind East London Mosque) GBP £ AFN ؋ EUR € ALL L DZD د.ج EUR € GBP £ XCD $ XCD $ GBP £",,
+https://saharldn.com,Trust & Credibility,social_media_links,Social Media Links,pass,10,10,,"instagram.com, tiktok.com",,
+https://crimson-digital.com,Copywriting & Content,homepage_headline,Homepage Headline,pass,15,15,,The digital partner yourbusiness deserves.,,
+https://crimson-digital.com,Copywriting & Content,value_proposition,Value Proposition,pass,15,15,,Smart marketing brings people in. A great website turns them into customers. Crimson Digital handles both — and everything in between.,,
+https://crimson-digital.com,Copywriting & Content,customer_focused_copy,Customer-Focused Copy,pass,10,20,,Deterministic fallback rating from 3 crawled page(s),,
+https://crimson-digital.com,Copywriting & Content,cta_language,CTA Language,pass,15,15,,"book a free call, book a free call, book a free call, get a proposal, get started",,
+https://crimson-digital.com,Copywriting & Content,blog_presence,Blog Presence,pass,15,15,,Blog -> /blog,,
+https://crimson-digital.com,Copywriting & Content,content_freshness,Content Freshness,fail,0,10,,No recent content updates detected,,Publish fresh content regularly — update key pages or add new blog posts every quarter.
+https://crimson-digital.com,Copywriting & Content,grammar_spelling,Grammar & Spelling,pass,0,0,,No configured spelling patterns matched,,
+https://crimson-digital.com,Landing Page & Conversion,above_fold_cta,Above-Fold CTA,pass,25,25,,Book a free call,,
+https://crimson-digital.com,Landing Page & Conversion,enquiry_form,Enquiry Form,pass,20,20,,"homepage: https://crimson-digital.com via ""Get a proposal""",,
+https://crimson-digital.com,Landing Page & Conversion,contact_details_visibility,Contact Details Visibility,pass,20,20,,anytime.info@crimson-digital.com,,
+https://crimson-digital.com,Landing Page & Conversion,social_proof,Social Proof,pass,20,20,,"Testimonials, reviews, or client logos found",,
+https://crimson-digital.com,Landing Page & Conversion,page_clarity,Page Clarity,pass,15,15,,clutter score 17; nav links 14; popups 0; content sections 7,,
+https://crimson-digital.com,Technical Health,ssl_certificate,SSL Certificate,pass,20,20,,https://crimson-digital.com,,
+https://crimson-digital.com,Technical Health,mobile_responsiveness,Mobile Responsiveness,pass,25,25,,"viewport=width=device-width, initial-scale=1; responsive signals=true; horizontal overflow=false",,
+https://crimson-digital.com,Technical Health,page_speed,Page Speed,pass,25,25,,Google PageSpeed mobile performance score 97/100,,
+https://crimson-digital.com,Technical Health,broken_links,Broken Links,pass,20,20,,Checked 18/18 discovered internal links,,
+https://crimson-digital.com,Technical Health,google_indexability,Google Indexability,pass,20,20,,No noindex meta or root robots block detected,,
+https://crimson-digital.com,Technical Health,broken_images,Broken Images,pass,10,10,,Checked 6/6 image URLs from 3 page(s),,
+https://crimson-digital.com,SEO Foundations,meta_titles,Meta Titles,pass,20,20,,homepage: https://crimson-digital.com; services: https://crimson-digital.com/services/software; about: https://crimson-digital.com/about,,
+https://crimson-digital.com,SEO Foundations,meta_descriptions,Meta Descriptions,pass,20,20,,homepage: https://crimson-digital.com; services: https://crimson-digital.com/services/software; about: https://crimson-digital.com/about,,
+https://crimson-digital.com,SEO Foundations,h1_heading,H1 Heading,pass,20,20,,homepage: https://crimson-digital.com; services: https://crimson-digital.com/services/software; about: https://crimson-digital.com/about,,
+https://crimson-digital.com,SEO Foundations,heading_structure,Heading Structure,fail,0,20,,Skipped from H3 to H5 on homepage: https://crimson-digital.com,,Use headings in order — don't jump from H1 to H3 without an H2.
+https://crimson-digital.com,SEO Foundations,image_alt_text,Image Alt Text,pass,15,15,,7/7 images have alt text,,
+https://crimson-digital.com,SEO Foundations,url_structure,URL Structure,pass,15,15,,https://crimson-digital.com; https://crimson-digital.com/services/software; https://crimson-digital.com/about,,
+https://crimson-digital.com,Trust & Credibility,about_team_page,About / Team Page,pass,15,15,,about: https://crimson-digital.com/about,,
+https://crimson-digital.com,Trust & Credibility,privacy_policy,Privacy Policy,pass,15,15,,Privacy policy -> https://crimson-digital.com/legal/privacy-policy,,
+https://crimson-digital.com,Trust & Credibility,cookie_notice,Cookie Notice,fail,0,15,,No cookie consent banner found,,Add a GDPR-compliant cookie consent banner for UK visitors.
+https://crimson-digital.com,Trust & Credibility,trust_badges,Trust Badges,fail,0,15,,No trust badges or certifications found,,"Display certifications, awards, or accreditations to reinforce credibility."
+https://crimson-digital.com,Trust & Credibility,business_details,Business Details,pass,10,10,,"spam. Unsubscribe anytime.info@crimson-digital.com+44 7845 83401166 Paul Street, London, EC2A 4NA© 2026 Crimson Digital Ltd. All rights reserved.UKMade in London · Registered in England &",,
+https://crimson-digital.com,Trust & Credibility,social_media_links,Social Media Links,pass,10,10,,"linkedin.com, facebook.com, instagram.com",,
+https://www.fiveakhis.com,Copywriting & Content,homepage_headline,Homepage Headline,pass,15,15,,BRINGING EXTRAVAGANT FRESH GOURMET BURGERS TO YOU,,
+https://www.fiveakhis.com,Copywriting & Content,value_proposition,Value Proposition,pass,15,15,,"Keeping track has never been so simple. Our brand new app enables you to easily book online, update and manage your account . On top of that you can manage your",,
+https://www.fiveakhis.com,Copywriting & Content,customer_focused_copy,Customer-Focused Copy,pass,10,20,,Deterministic fallback rating from 3 crawled page(s),,
+https://www.fiveakhis.com,Copywriting & Content,cta_language,CTA Language,pass,15,15,,"my order, view basketorder now £, order online, book, contact",,
+https://www.fiveakhis.com,Copywriting & Content,blog_presence,Blog Presence,fail,0,15,,No blog or content section found,,Add a blog or insights section to build authority and improve organic search visibility.
+https://www.fiveakhis.com,Copywriting & Content,content_freshness,Content Freshness,fail,0,10,,No recent content updates detected,,Publish fresh content regularly — update key pages or add new blog posts every quarter.
+https://www.fiveakhis.com,Copywriting & Content,grammar_spelling,Grammar & Spelling,fail,0,0,,ELAVATED,,Proofread all visible copy — errors undermine trust and professionalism.
+https://www.fiveakhis.com,Landing Page & Conversion,above_fold_cta,Above-Fold CTA,pass,25,25,,ORDER ONLINE,,
+https://www.fiveakhis.com,Landing Page & Conversion,enquiry_form,Enquiry Form,pass,20,20,,contact: https://www.fiveakhis.com/contact,,
+https://www.fiveakhis.com,Landing Page & Conversion,contact_details_visibility,Contact Details Visibility,pass,20,20,,12345678910,,
+https://www.fiveakhis.com,Landing Page & Conversion,social_proof,Social Proof,fail,0,20,,No social proof elements detected,,"Add testimonials, client logos, or case studies to build immediate credibility."
+https://www.fiveakhis.com,Landing Page & Conversion,page_clarity,Page Clarity,fail,0,15,,clutter score 346; nav links 10; popups 112; content sections 0,,"Simplify the homepage — one primary message, one primary CTA, fewer competing elements."
+https://www.fiveakhis.com,Technical Health,ssl_certificate,SSL Certificate,pass,20,20,,https://www.fiveakhis.com,,
+https://www.fiveakhis.com,Technical Health,mobile_responsiveness,Mobile Responsiveness,pass,25,25,,"viewport=width=device-width, initial-scale=1.0; responsive signals=true; horizontal overflow=false",,
+https://www.fiveakhis.com,Technical Health,page_speed,Page Speed,fail,0,25,,Google PageSpeed mobile performance score 62/100,,"Optimise images, enable caching, and reduce JavaScript to improve load times."
+https://www.fiveakhis.com,Technical Health,broken_links,Broken Links,pass,20,20,,Checked 13/13 discovered internal links,,
+https://www.fiveakhis.com,Technical Health,google_indexability,Google Indexability,pass,20,20,,No noindex meta or root robots block detected,,
+https://www.fiveakhis.com,Technical Health,broken_images,Broken Images,pass,10,10,,Checked 25/25 image URLs from 3 page(s),,
+https://www.fiveakhis.com,SEO Foundations,meta_titles,Meta Titles,pass,20,20,,homepage: https://www.fiveakhis.com; about: https://www.fiveakhis.com/about; contact: https://www.fiveakhis.com/contact,,
+https://www.fiveakhis.com,SEO Foundations,meta_descriptions,Meta Descriptions,pass,20,20,,homepage: https://www.fiveakhis.com; about: https://www.fiveakhis.com/about; contact: https://www.fiveakhis.com/contact,,
+https://www.fiveakhis.com,SEO Foundations,h1_heading,H1 Heading,fail,0,20,,homepage: https://www.fiveakhis.com; about: https://www.fiveakhis.com/about,,Ensure each key page has exactly one H1 that describes the page topic.
+https://www.fiveakhis.com,SEO Foundations,heading_structure,Heading Structure,fail,0,20,,Skipped from H4 to H6 on homepage: https://www.fiveakhis.com,,Use headings in order — don't jump from H1 to H3 without an H2.
+https://www.fiveakhis.com,SEO Foundations,image_alt_text,Image Alt Text,fail,0,15,,31/87 images have alt text,,Add descriptive alt text to all images for accessibility and SEO.
+https://www.fiveakhis.com,SEO Foundations,url_structure,URL Structure,pass,15,15,,https://www.fiveakhis.com; https://www.fiveakhis.com/about; https://www.fiveakhis.com/contact,,
+https://www.fiveakhis.com,Trust & Credibility,about_team_page,About / Team Page,pass,15,15,,about: https://www.fiveakhis.com/about,,
+https://www.fiveakhis.com,Trust & Credibility,privacy_policy,Privacy Policy,pass,15,15,,Privacy Policy -> https://www.fiveakhis.com/privacypolicy,,
+https://www.fiveakhis.com,Trust & Credibility,cookie_notice,Cookie Notice,pass,15,15,,Cookies Disabled Did you know you have cookies disabled? In order to register on this site and use all of our other great features you will need to have cookies enabled.,,
+https://www.fiveakhis.com,Trust & Credibility,trust_badges,Trust Badges,fail,0,15,,No trust badges or certifications found,,"Display certifications, awards, or accreditations to reinforce credibility."
+https://www.fiveakhis.com,Trust & Credibility,business_details,Business Details,pass,10,10,,"Please feel free to contact us! Five Akhis 186 Waterside, Peartree Bridge, Milton Keynes, MK6 3BX Phone: 01908 235553 Email: info@fiveakhis.com Monday - Sunday 11:00-21:45 Delivery Hours",,
+https://www.fiveakhis.com,Trust & Credibility,social_media_links,Social Media Links,pass,10,10,,"facebook.com, instagram.com",,
+https://grizzlysburgers.com,Copywriting & Content,homepage_headline,Homepage Headline,fail,0,15,,No clear headline found on homepage,,"Add a clear, benefit-led headline above the fold that tells visitors what you do."
+https://grizzlysburgers.com,Copywriting & Content,value_proposition,Value Proposition,pass,15,15,,"Grizzlys burgers and grill. Delicious burgers, grill chicken and shakes. Order direct from us in Plumstead, Canning Town and Kentish Town.",,
+https://grizzlysburgers.com,Copywriting & Content,customer_focused_copy,Customer-Focused Copy,fail,0,20,,Deterministic fallback rating from 1 crawled page(s),,"Rewrite copy to focus on customer outcomes — use ""you"" and ""your"" more than ""we"" and ""our""."
+https://grizzlysburgers.com,Copywriting & Content,cta_language,CTA Language,pass,15,15,,"order online, bookings, contact, order online, order online",,
+https://grizzlysburgers.com,Copywriting & Content,blog_presence,Blog Presence,fail,0,15,,No blog or content section found,,Add a blog or insights section to build authority and improve organic search visibility.
+https://grizzlysburgers.com,Copywriting & Content,content_freshness,Content Freshness,fail,0,10,,No recent content updates detected,,Publish fresh content regularly — update key pages or add new blog posts every quarter.
+https://grizzlysburgers.com,Copywriting & Content,grammar_spelling,Grammar & Spelling,pass,0,0,,No configured spelling patterns matched,,
+https://grizzlysburgers.com,Landing Page & Conversion,above_fold_cta,Above-Fold CTA,pass,25,25,,Order Online,,
+https://grizzlysburgers.com,Landing Page & Conversion,enquiry_form,Enquiry Form,fail,0,20,,No enquiry form detected,,Add a simple contact form — reduce friction for visitors ready to enquire.
+https://grizzlysburgers.com,Landing Page & Conversion,contact_details_visibility,Contact Details Visibility,fail,0,20,,No phone or email visible on homepage,,Display your phone number and email prominently on the homepage header or footer.
+https://grizzlysburgers.com,Landing Page & Conversion,social_proof,Social Proof,pass,20,20,,5 Stars,,
+https://grizzlysburgers.com,Landing Page & Conversion,page_clarity,Page Clarity,pass,15,15,,clutter score 5; nav links 5; popups 0; content sections 0,,
+https://grizzlysburgers.com,Technical Health,ssl_certificate,SSL Certificate,pass,20,20,,https://grizzlysburgers.com,,
+https://grizzlysburgers.com,Technical Health,mobile_responsiveness,Mobile Responsiveness,pass,25,25,,"viewport=width=device-width, initial-scale=1; responsive signals=true; horizontal overflow=false",,
+https://grizzlysburgers.com,Technical Health,page_speed,Page Speed,fail,0,25,,Google PageSpeed mobile performance score 58/100,,"Optimise images, enable caching, and reduce JavaScript to improve load times."
+https://grizzlysburgers.com,Technical Health,broken_links,Broken Links,pass,20,20,,Checked 10/10 discovered internal links,,
+https://grizzlysburgers.com,Technical Health,google_indexability,Google Indexability,pass,20,20,,No noindex meta or root robots block detected,,
+https://grizzlysburgers.com,Technical Health,broken_images,Broken Images,pass,10,10,,Checked 8/8 image URLs from 1 page(s),,
+https://grizzlysburgers.com,SEO Foundations,meta_titles,Meta Titles,pass,20,20,,homepage: https://grizzlysburgers.com,,
+https://grizzlysburgers.com,SEO Foundations,meta_descriptions,Meta Descriptions,pass,20,20,,homepage: https://grizzlysburgers.com,,
+https://grizzlysburgers.com,SEO Foundations,h1_heading,H1 Heading,fail,0,20,,homepage: https://grizzlysburgers.com,,Ensure each key page has exactly one H1 that describes the page topic.
+https://grizzlysburgers.com,SEO Foundations,heading_structure,Heading Structure,pass,20,20,,No skipped heading levels found,,
+https://grizzlysburgers.com,SEO Foundations,image_alt_text,Image Alt Text,fail,0,15,,6/9 images have alt text,,Add descriptive alt text to all images for accessibility and SEO.
+https://grizzlysburgers.com,SEO Foundations,url_structure,URL Structure,pass,15,15,,https://grizzlysburgers.com,,
+https://grizzlysburgers.com,Trust & Credibility,about_team_page,About / Team Page,pass,15,15,,About/team anchor linked in main navigation,,
+https://grizzlysburgers.com,Trust & Credibility,privacy_policy,Privacy Policy,pass,15,15,,Privacy Policy -> https://grizzlysburgers.com/privacy-policy,,
+https://grizzlysburgers.com,Trust & Credibility,cookie_notice,Cookie Notice,pass,15,15,,"Home About Us Order Online Bookings Contact Grizzlys Order Online Order Online Locations Canning Town Order now Plumstead Order now Whitechapel Order now Previous Next Grizzlys Since 2016, we've been delighting Plumstead",,
+https://grizzlysburgers.com,Trust & Credibility,trust_badges,Trust Badges,fail,0,15,,No trust badges or certifications found,,"Display certifications, awards, or accreditations to reinforce credibility."
+https://grizzlysburgers.com,Trust & Credibility,business_details,Business Details,pass,10,10,,olicy Grizzlys Burgers Terms / Privacy Policy / About 289 Plumstead High Street Plumstead SE18 1HF Locations · grizzlysburgers.com,,
+https://grizzlysburgers.com,Trust & Credibility,social_media_links,Social Media Links,fail,0,10,,No social media profiles linked,,Link your active social media profiles from the website footer or header.

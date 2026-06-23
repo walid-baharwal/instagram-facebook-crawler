@@ -1,0 +1,602 @@
+{
+  "url": "https://www.fiveakhis.com",
+  "analyzedAt": "2026-06-17T10:37:39.518Z",
+  "totalScore": 335,
+  "maxScore": 500,
+  "grade": "improvement",
+  "gradeLabel": "Room for Improvement",
+  "recommendedService": "SEO Foundations Programme",
+  "dimensions": [
+    {
+      "id": "copywriting_content",
+      "name": "Copywriting & Content",
+      "maxScore": 90,
+      "score": 55,
+      "chartType": "vertical_bar",
+      "checks": [
+        {
+          "id": "homepage_headline",
+          "name": "Homepage Headline",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "Headline: \"BRINGING EXTRAVAGANT FRESH GOURMET BURGERS TO YOU\"",
+          "evidence": "BRINGING EXTRAVAGANT FRESH GOURMET BURGERS TO YOU",
+          "checkedUrls": [
+            "https://www.fiveakhis.com"
+          ]
+        },
+        {
+          "id": "value_proposition",
+          "name": "Value Proposition",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "Value proposition visible without scrolling",
+          "evidence": "Keeping track has never been so simple. Our brand new app enables you to easily book online, update and manage your account . On top of that you can manage your",
+          "checkedUrls": [
+            "https://www.fiveakhis.com"
+          ]
+        },
+        {
+          "id": "customer_focused_copy",
+          "name": "Customer-Focused Copy",
+          "points": 10,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "AI rating: Average (you/your: 87, we/our: 110)",
+          "evidence": "Deterministic fallback rating from 3 crawled page(s)",
+          "checkedUrls": [
+            "https://www.fiveakhis.com",
+            "https://www.fiveakhis.com/about",
+            "https://www.fiveakhis.com/contact"
+          ]
+        },
+        {
+          "id": "cta_language",
+          "name": "CTA Language",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "25 CTAs use action words",
+          "evidence": "my order, view basketorder now £, order online, book, contact",
+          "checkedUrls": [
+            "https://www.fiveakhis.com"
+          ]
+        },
+        {
+          "id": "blog_presence",
+          "name": "Blog Presence",
+          "points": 0,
+          "maxPoints": 15,
+          "passed": false,
+          "detail": "No blog or content section found",
+          "opportunity": "Add a blog or insights section to build authority and improve organic search visibility.",
+          "checkedUrls": [
+            "https://www.fiveakhis.com"
+          ]
+        },
+        {
+          "id": "content_freshness",
+          "name": "Content Freshness",
+          "points": 0,
+          "maxPoints": 10,
+          "passed": false,
+          "detail": "No recent content updates detected",
+          "opportunity": "Publish fresh content regularly — update key pages or add new blog posts every quarter.",
+          "checkedUrls": [
+            "https://www.fiveakhis.com",
+            "https://www.fiveakhis.com/about",
+            "https://www.fiveakhis.com/contact"
+          ]
+        },
+        {
+          "id": "grammar_spelling",
+          "name": "Grammar & Spelling",
+          "points": 0,
+          "maxPoints": 0,
+          "passed": false,
+          "detail": "Common spelling errors detected",
+          "opportunity": "Proofread all visible copy — errors undermine trust and professionalism.",
+          "evidence": "ELAVATED",
+          "checkedUrls": [
+            "https://www.fiveakhis.com"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Add a blog or insights section to build authority and improve organic search visibility.",
+        "Publish fresh content regularly — update key pages or add new blog posts every quarter.",
+        "Proofread all visible copy — errors undermine trust and professionalism."
+      ]
+    },
+    {
+      "id": "landing_page_conversion",
+      "name": "Landing Page & Conversion",
+      "maxScore": 100,
+      "score": 65,
+      "chartType": "progress_ring",
+      "checks": [
+        {
+          "id": "above_fold_cta",
+          "name": "Above-Fold CTA",
+          "points": 25,
+          "maxPoints": 25,
+          "passed": true,
+          "detail": "Call-to-action visible before scrolling",
+          "evidence": "ORDER ONLINE",
+          "checkedUrls": [
+            "https://www.fiveakhis.com"
+          ],
+          "debugReason": "Rendered desktop viewport controls were inspected."
+        },
+        {
+          "id": "enquiry_form",
+          "name": "Enquiry Form",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Contact or enquiry form found",
+          "evidence": "contact: https://www.fiveakhis.com/contact",
+          "checkedUrls": [
+            "https://www.fiveakhis.com",
+            "https://www.fiveakhis.com/about",
+            "https://www.fiveakhis.com/contact"
+          ]
+        },
+        {
+          "id": "contact_details_visibility",
+          "name": "Contact Details Visibility",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Phone or email visible on homepage",
+          "evidence": "12345678910",
+          "checkedUrls": [
+            "https://www.fiveakhis.com"
+          ]
+        },
+        {
+          "id": "social_proof",
+          "name": "Social Proof",
+          "points": 0,
+          "maxPoints": 20,
+          "passed": false,
+          "detail": "No social proof elements detected",
+          "opportunity": "Add testimonials, client logos, or case studies to build immediate credibility.",
+          "checkedUrls": [
+            "https://www.fiveakhis.com",
+            "https://www.fiveakhis.com/about",
+            "https://www.fiveakhis.com/contact"
+          ]
+        },
+        {
+          "id": "page_clarity",
+          "name": "Page Clarity",
+          "points": 0,
+          "maxPoints": 15,
+          "passed": false,
+          "detail": "Page may have clutter or competing distractions",
+          "opportunity": "Simplify the homepage — one primary message, one primary CTA, fewer competing elements.",
+          "evidence": "clutter score 346; nav links 10; popups 112; content sections 0",
+          "checkedUrls": [
+            "https://www.fiveakhis.com"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Add testimonials, client logos, or case studies to build immediate credibility.",
+        "Simplify the homepage — one primary message, one primary CTA, fewer competing elements."
+      ]
+    },
+    {
+      "id": "technical_health",
+      "name": "Technical Health",
+      "maxScore": 120,
+      "score": 95,
+      "chartType": "progress_ring",
+      "checks": [
+        {
+          "id": "ssl_certificate",
+          "name": "SSL Certificate",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Site runs on HTTPS",
+          "evidence": "https://www.fiveakhis.com",
+          "checkedUrls": [
+            "https://www.fiveakhis.com"
+          ]
+        },
+        {
+          "id": "mobile_responsiveness",
+          "name": "Mobile Responsiveness",
+          "points": 25,
+          "maxPoints": 25,
+          "passed": true,
+          "detail": "Viewport meta tag and responsive CSS detected",
+          "evidence": "viewport=width=device-width, initial-scale=1.0; responsive signals=true; horizontal overflow=false",
+          "checkedUrls": [
+            "https://www.fiveakhis.com"
+          ]
+        },
+        {
+          "id": "page_speed",
+          "name": "Page Speed",
+          "points": 0,
+          "maxPoints": 25,
+          "passed": false,
+          "detail": "Google PageSpeed score: 62/100",
+          "opportunity": "Optimise images, enable caching, and reduce JavaScript to improve load times.",
+          "evidence": "Google PageSpeed mobile performance score 62/100",
+          "checkedUrls": [
+            "https://www.fiveakhis.com"
+          ],
+          "pageSpeedScore": 62
+        },
+        {
+          "id": "broken_links",
+          "name": "Broken Links",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Checked 13 internal links — all working",
+          "evidence": "Checked 13/13 discovered internal links",
+          "checkedUrls": [
+            "https://www.fiveakhis.com",
+            "https://www.fiveakhis.com/about",
+            "https://www.fiveakhis.com/contact"
+          ]
+        },
+        {
+          "id": "google_indexability",
+          "name": "Google Indexability",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Site appears crawlable by Google",
+          "evidence": "No noindex meta or root robots block detected",
+          "checkedUrls": [
+            "https://www.fiveakhis.com",
+            "https://www.fiveakhis.com/robots.txt"
+          ]
+        },
+        {
+          "id": "broken_images",
+          "name": "Broken Images",
+          "points": 10,
+          "maxPoints": 10,
+          "passed": true,
+          "detail": "Checked 25 images — all loading",
+          "evidence": "Checked 25/25 image URLs from 3 page(s)",
+          "checkedUrls": [
+            "https://www.fiveakhis.com",
+            "https://www.fiveakhis.com/about",
+            "https://www.fiveakhis.com/contact"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Optimise images, enable caching, and reduce JavaScript to improve load times."
+      ]
+    },
+    {
+      "id": "seo_foundations",
+      "name": "SEO Foundations",
+      "maxScore": 110,
+      "score": 55,
+      "chartType": "donut",
+      "checks": [
+        {
+          "id": "meta_titles",
+          "name": "Meta Titles",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "All 3 key pages pass",
+          "evidence": "homepage: https://www.fiveakhis.com; about: https://www.fiveakhis.com/about; contact: https://www.fiveakhis.com/contact",
+          "checkedUrls": [
+            "https://www.fiveakhis.com",
+            "https://www.fiveakhis.com/about",
+            "https://www.fiveakhis.com/contact"
+          ]
+        },
+        {
+          "id": "meta_descriptions",
+          "name": "Meta Descriptions",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "All 3 key pages pass",
+          "evidence": "homepage: https://www.fiveakhis.com; about: https://www.fiveakhis.com/about; contact: https://www.fiveakhis.com/contact",
+          "checkedUrls": [
+            "https://www.fiveakhis.com",
+            "https://www.fiveakhis.com/about",
+            "https://www.fiveakhis.com/contact"
+          ]
+        },
+        {
+          "id": "h1_heading",
+          "name": "H1 Heading",
+          "points": 0,
+          "maxPoints": 20,
+          "passed": false,
+          "detail": "2 page(s) missing a single H1",
+          "opportunity": "Ensure each key page has exactly one H1 that describes the page topic.",
+          "evidence": "homepage: https://www.fiveakhis.com; about: https://www.fiveakhis.com/about",
+          "checkedUrls": [
+            "https://www.fiveakhis.com",
+            "https://www.fiveakhis.com/about",
+            "https://www.fiveakhis.com/contact"
+          ]
+        },
+        {
+          "id": "heading_structure",
+          "name": "Heading Structure",
+          "points": 0,
+          "maxPoints": 20,
+          "passed": false,
+          "detail": "Heading levels are skipped on one or more pages",
+          "opportunity": "Use headings in order — don't jump from H1 to H3 without an H2.",
+          "evidence": "Skipped from H4 to H6 on homepage: https://www.fiveakhis.com",
+          "checkedUrls": [
+            "https://www.fiveakhis.com"
+          ]
+        },
+        {
+          "id": "image_alt_text",
+          "name": "Image Alt Text",
+          "points": 0,
+          "maxPoints": 15,
+          "passed": false,
+          "detail": "36% of images have descriptive alt text",
+          "opportunity": "Add descriptive alt text to all images for accessibility and SEO.",
+          "evidence": "31/87 images have alt text",
+          "checkedUrls": [
+            "https://www.fiveakhis.com",
+            "https://www.fiveakhis.com/about",
+            "https://www.fiveakhis.com/contact"
+          ]
+        },
+        {
+          "id": "url_structure",
+          "name": "URL Structure",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "URLs are clean and readable",
+          "evidence": "https://www.fiveakhis.com; https://www.fiveakhis.com/about; https://www.fiveakhis.com/contact",
+          "checkedUrls": [
+            "https://www.fiveakhis.com",
+            "https://www.fiveakhis.com/about",
+            "https://www.fiveakhis.com/contact"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Ensure each key page has exactly one H1 that describes the page topic.",
+        "Use headings in order — don't jump from H1 to H3 without an H2.",
+        "Add descriptive alt text to all images for accessibility and SEO."
+      ]
+    },
+    {
+      "id": "trust_credibility",
+      "name": "Trust & Credibility",
+      "maxScore": 80,
+      "score": 65,
+      "chartType": "donut",
+      "checks": [
+        {
+          "id": "about_team_page",
+          "name": "About / Team Page",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "About or team page found in navigation",
+          "evidence": "about: https://www.fiveakhis.com/about",
+          "checkedUrls": [
+            "https://www.fiveakhis.com",
+            "https://www.fiveakhis.com/about",
+            "https://www.fiveakhis.com/contact"
+          ]
+        },
+        {
+          "id": "privacy_policy",
+          "name": "Privacy Policy",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "Privacy policy page linked and reachable",
+          "evidence": "Privacy Policy -> https://www.fiveakhis.com/privacypolicy",
+          "checkedUrls": [
+            "https://www.fiveakhis.com",
+            "https://www.fiveakhis.com/privacypolicy"
+          ]
+        },
+        {
+          "id": "cookie_notice",
+          "name": "Cookie Notice",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "GDPR cookie consent banner detected",
+          "evidence": "Cookies Disabled Did you know you have cookies disabled? In order to register on this site and use all of our other great features you will need to have cookies enabled.",
+          "checkedUrls": [
+            "https://www.fiveakhis.com"
+          ],
+          "debugReason": "Rendered first-visit homepage HTML was checked"
+        },
+        {
+          "id": "trust_badges",
+          "name": "Trust Badges",
+          "points": 0,
+          "maxPoints": 15,
+          "passed": false,
+          "detail": "No trust badges or certifications found",
+          "opportunity": "Display certifications, awards, or accreditations to reinforce credibility.",
+          "checkedUrls": [
+            "https://www.fiveakhis.com",
+            "https://www.fiveakhis.com/about",
+            "https://www.fiveakhis.com/contact"
+          ]
+        },
+        {
+          "id": "business_details",
+          "name": "Business Details",
+          "points": 10,
+          "maxPoints": 10,
+          "passed": true,
+          "detail": "Business address or registration number visible",
+          "evidence": "Please feel free to contact us! Five Akhis 186 Waterside, Peartree Bridge, Milton Keynes, MK6 3BX Phone: 01908 235553 Email: info@fiveakhis.com Monday - Sunday 11:00-21:45 Delivery Hours",
+          "checkedUrls": [
+            "https://www.fiveakhis.com",
+            "https://www.fiveakhis.com/about",
+            "https://www.fiveakhis.com/contact"
+          ]
+        },
+        {
+          "id": "social_media_links",
+          "name": "Social Media Links",
+          "points": 10,
+          "maxPoints": 10,
+          "passed": true,
+          "detail": "Social profiles linked: facebook.com, instagram.com",
+          "evidence": "facebook.com, instagram.com",
+          "checkedUrls": [
+            "https://www.fiveakhis.com"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Display certifications, awards, or accreditations to reinforce credibility."
+      ]
+    }
+  ],
+  "pageSpeedScore": 62,
+  "productionReadiness": {
+    "ready": true,
+    "warnings": [],
+    "requiredServices": {
+      "googlePageSpeed": "ok",
+      "renderedBrowser": "ok"
+    }
+  },
+  "crawlMetadata": {
+    "pages": [
+      {
+        "url": "https://www.fiveakhis.com",
+        "pageType": "homepage",
+        "source": "rendered",
+        "renderAttempted": true,
+        "renderMetrics": {
+          "desktop": {
+            "width": 1366,
+            "height": 900,
+            "scrollWidth": 1366,
+            "bodyTextLength": 4949,
+            "h1Count": 2,
+            "visibleButtons": [
+              "Check Postcode",
+              "About",
+              "ORDER ONLINE",
+              "Giftcard",
+              "Book",
+              "Stores",
+              "Our App",
+              "GALLERY",
+              "CONTACT",
+              "Log In",
+              "Order Now",
+              "Order Now",
+              "Order Now",
+              "Order Now",
+              "Order Now",
+              "ok"
+            ]
+          },
+          "mobile": {
+            "width": 390,
+            "height": 844,
+            "scrollWidth": 390,
+            "hasHorizontalOverflow": false
+          },
+          "interactiveForms": []
+        }
+      },
+      {
+        "url": "https://www.fiveakhis.com/about",
+        "pageType": "about",
+        "source": "rendered",
+        "renderAttempted": true,
+        "renderMetrics": {
+          "desktop": {
+            "width": 1366,
+            "height": 900,
+            "scrollWidth": 1366,
+            "bodyTextLength": 1762,
+            "h1Count": 2,
+            "visibleButtons": [
+              "Check Postcode",
+              "About",
+              "ORDER ONLINE",
+              "Giftcard",
+              "Book",
+              "Stores",
+              "Our App",
+              "GALLERY",
+              "CONTACT",
+              "Log In",
+              "0",
+              "ok"
+            ]
+          },
+          "mobile": {
+            "width": 390,
+            "height": 844,
+            "scrollWidth": 390,
+            "hasHorizontalOverflow": false
+          },
+          "interactiveForms": []
+        }
+      },
+      {
+        "url": "https://www.fiveakhis.com/contact",
+        "pageType": "contact",
+        "source": "rendered",
+        "renderAttempted": true,
+        "renderMetrics": {
+          "desktop": {
+            "width": 1366,
+            "height": 900,
+            "scrollWidth": 1366,
+            "bodyTextLength": 5034,
+            "h1Count": 1,
+            "visibleButtons": [
+              "Check Postcode",
+              "About",
+              "ORDER ONLINE",
+              "Giftcard",
+              "Book",
+              "Stores",
+              "Our App",
+              "GALLERY",
+              "CONTACT",
+              "Log In",
+              "0",
+              "ok"
+            ]
+          },
+          "mobile": {
+            "width": 390,
+            "height": 844,
+            "scrollWidth": 390,
+            "hasHorizontalOverflow": false
+          },
+          "interactiveForms": []
+        }
+      }
+    ],
+    "robotsTxtChecked": true,
+    "pageSpeedSource": "google_pagespeed_api"
+  }
+}

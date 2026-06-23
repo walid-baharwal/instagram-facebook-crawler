@@ -1,0 +1,589 @@
+{
+  "url": "https://www.leonardo-hotels.com",
+  "analyzedAt": "2026-06-16T20:14:30.652Z",
+  "totalScore": 330,
+  "maxScore": 500,
+  "grade": "improvement",
+  "gradeLabel": "Room for Improvement",
+  "recommendedService": "Landing Page & Conversion Optimisation",
+  "dimensions": [
+    {
+      "id": "copywriting_content",
+      "name": "Copywriting & Content",
+      "maxScore": 90,
+      "score": 60,
+      "chartType": "vertical_bar",
+      "checks": [
+        {
+          "id": "homepage_headline",
+          "name": "Homepage Headline",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "Headline: \"Come join us\"",
+          "evidence": "Come join us",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com"
+          ]
+        },
+        {
+          "id": "value_proposition",
+          "name": "Value Proposition",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "Value proposition visible without scrolling",
+          "evidence": "More than 315 hotels in over 137 destinations",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com"
+          ]
+        },
+        {
+          "id": "customer_focused_copy",
+          "name": "Customer-Focused Copy",
+          "points": 0,
+          "maxPoints": 20,
+          "passed": false,
+          "detail": "AI rating: Weak (you/your: 9, we/our: 22)",
+          "opportunity": "Rewrite copy to focus on customer outcomes — use \"you\" and \"your\" more than \"we\" and \"our\".",
+          "evidence": "Deterministic fallback rating from 3 crawled page(s)",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com",
+            "https://www.leonardo-hotels.com/about",
+            "https://www.leonardo-hotels.com/contact"
+          ]
+        },
+        {
+          "id": "cta_language",
+          "name": "CTA Language",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "16 CTAs use action words",
+          "evidence": "my bookings, search, explore, explore, explore",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com"
+          ]
+        },
+        {
+          "id": "blog_presence",
+          "name": "Blog Presence",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "Blog or content section detected",
+          "evidence": "Blog by Leonardo Hotels -> https://www.leonardo-hotels.com/blog",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com"
+          ]
+        },
+        {
+          "id": "content_freshness",
+          "name": "Content Freshness",
+          "points": 0,
+          "maxPoints": 10,
+          "passed": false,
+          "detail": "No recent content updates detected",
+          "opportunity": "Publish fresh content regularly — update key pages or add new blog posts every quarter.",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com",
+            "https://www.leonardo-hotels.com/about",
+            "https://www.leonardo-hotels.com/contact"
+          ]
+        },
+        {
+          "id": "grammar_spelling",
+          "name": "Grammar & Spelling",
+          "points": 0,
+          "maxPoints": 0,
+          "passed": true,
+          "detail": "No obvious grammar or spelling issues",
+          "evidence": "No configured spelling patterns matched",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Rewrite copy to focus on customer outcomes — use \"you\" and \"your\" more than \"we\" and \"our\".",
+        "Publish fresh content regularly — update key pages or add new blog posts every quarter."
+      ]
+    },
+    {
+      "id": "landing_page_conversion",
+      "name": "Landing Page & Conversion",
+      "maxScore": 100,
+      "score": 45,
+      "chartType": "progress_ring",
+      "checks": [
+        {
+          "id": "above_fold_cta",
+          "name": "Above-Fold CTA",
+          "points": 25,
+          "maxPoints": 25,
+          "passed": true,
+          "detail": "Call-to-action visible before scrolling",
+          "evidence": "My Bookings",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com"
+          ],
+          "debugReason": "Rendered desktop viewport controls were inspected."
+        },
+        {
+          "id": "enquiry_form",
+          "name": "Enquiry Form",
+          "points": 0,
+          "maxPoints": 20,
+          "passed": false,
+          "detail": "No enquiry form detected",
+          "opportunity": "Add a simple contact form — reduce friction for visitors ready to enquire.",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com",
+            "https://www.leonardo-hotels.com/about",
+            "https://www.leonardo-hotels.com/contact"
+          ]
+        },
+        {
+          "id": "contact_details_visibility",
+          "name": "Contact Details Visibility",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Phone or email visible on homepage",
+          "evidence": "mailto:advantageclub@leonardo-hotels.com\\",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com"
+          ]
+        },
+        {
+          "id": "social_proof",
+          "name": "Social Proof",
+          "points": 0,
+          "maxPoints": 20,
+          "passed": false,
+          "detail": "No social proof elements detected",
+          "opportunity": "Add testimonials, client logos, or case studies to build immediate credibility.",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com",
+            "https://www.leonardo-hotels.com/about",
+            "https://www.leonardo-hotels.com/contact"
+          ]
+        },
+        {
+          "id": "page_clarity",
+          "name": "Page Clarity",
+          "points": 0,
+          "maxPoints": 15,
+          "passed": false,
+          "detail": "Page may have clutter or competing distractions",
+          "opportunity": "Simplify the homepage — one primary message, one primary CTA, fewer competing elements.",
+          "evidence": "clutter score 56; nav links 56; popups 0; content sections 0",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Add a simple contact form — reduce friction for visitors ready to enquire.",
+        "Add testimonials, client logos, or case studies to build immediate credibility.",
+        "Simplify the homepage — one primary message, one primary CTA, fewer competing elements."
+      ]
+    },
+    {
+      "id": "technical_health",
+      "name": "Technical Health",
+      "maxScore": 120,
+      "score": 95,
+      "chartType": "progress_ring",
+      "checks": [
+        {
+          "id": "ssl_certificate",
+          "name": "SSL Certificate",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Site runs on HTTPS",
+          "evidence": "https://www.leonardo-hotels.com",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com"
+          ]
+        },
+        {
+          "id": "mobile_responsiveness",
+          "name": "Mobile Responsiveness",
+          "points": 25,
+          "maxPoints": 25,
+          "passed": true,
+          "detail": "Viewport meta tag and responsive CSS detected",
+          "evidence": "viewport=width=device-width, initial-scale=1, minimum-scale=1; responsive signals=true; horizontal overflow=false",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com"
+          ]
+        },
+        {
+          "id": "page_speed",
+          "name": "Page Speed",
+          "points": 0,
+          "maxPoints": 25,
+          "passed": false,
+          "detail": "Google PageSpeed API key missing; PageSpeed cannot be scored accurately",
+          "opportunity": "Optimise images, enable caching, and reduce JavaScript to improve load times.",
+          "evidence": "Set GOOGLE_PAGESPEED_API_KEY to run the PDF-required PageSpeed check",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com"
+          ],
+          "debugReason": "PDF requires Google PageSpeed Insights API with 70+ pass threshold",
+          "pageSpeedScore": null
+        },
+        {
+          "id": "broken_links",
+          "name": "Broken Links",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Checked 15 links — all working",
+          "evidence": "Checked 15 internal links",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com",
+            "https://www.leonardo-hotels.com/about",
+            "https://www.leonardo-hotels.com/contact"
+          ]
+        },
+        {
+          "id": "google_indexability",
+          "name": "Google Indexability",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Site appears crawlable by Google",
+          "evidence": "No noindex meta or root robots block detected",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com",
+            "https://www.leonardo-hotels.com/robots.txt"
+          ]
+        },
+        {
+          "id": "broken_images",
+          "name": "Broken Images",
+          "points": 10,
+          "maxPoints": 10,
+          "passed": true,
+          "detail": "Checked 12 images — all loading",
+          "evidence": "Checked 12 image URLs from 3 page(s)",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com",
+            "https://www.leonardo-hotels.com/about",
+            "https://www.leonardo-hotels.com/contact"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Optimise images, enable caching, and reduce JavaScript to improve load times."
+      ]
+    },
+    {
+      "id": "seo_foundations",
+      "name": "SEO Foundations",
+      "maxScore": 110,
+      "score": 90,
+      "chartType": "donut",
+      "checks": [
+        {
+          "id": "meta_titles",
+          "name": "Meta Titles",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "All 3 key pages pass",
+          "evidence": "homepage: https://www.leonardo-hotels.com; about: https://www.leonardo-hotels.com/about; contact: https://www.leonardo-hotels.com/contact",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com",
+            "https://www.leonardo-hotels.com/about",
+            "https://www.leonardo-hotels.com/contact"
+          ]
+        },
+        {
+          "id": "meta_descriptions",
+          "name": "Meta Descriptions",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "All 3 key pages pass",
+          "evidence": "homepage: https://www.leonardo-hotels.com; about: https://www.leonardo-hotels.com/about; contact: https://www.leonardo-hotels.com/contact",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com",
+            "https://www.leonardo-hotels.com/about",
+            "https://www.leonardo-hotels.com/contact"
+          ]
+        },
+        {
+          "id": "h1_heading",
+          "name": "H1 Heading",
+          "points": 20,
+          "maxPoints": 20,
+          "passed": true,
+          "detail": "Each key page has exactly one H1",
+          "evidence": "homepage: https://www.leonardo-hotels.com; about: https://www.leonardo-hotels.com/about; contact: https://www.leonardo-hotels.com/contact",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com",
+            "https://www.leonardo-hotels.com/about",
+            "https://www.leonardo-hotels.com/contact"
+          ]
+        },
+        {
+          "id": "heading_structure",
+          "name": "Heading Structure",
+          "points": 0,
+          "maxPoints": 20,
+          "passed": false,
+          "detail": "Heading levels are skipped on one or more pages",
+          "opportunity": "Use headings in order — don't jump from H1 to H3 without an H2.",
+          "evidence": "Skipped from H1 to H3 on about: https://www.leonardo-hotels.com/about",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com/about"
+          ]
+        },
+        {
+          "id": "image_alt_text",
+          "name": "Image Alt Text",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "71% of images have descriptive alt text",
+          "evidence": "29/41 images have alt text",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com",
+            "https://www.leonardo-hotels.com/about",
+            "https://www.leonardo-hotels.com/contact"
+          ]
+        },
+        {
+          "id": "url_structure",
+          "name": "URL Structure",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "URLs are clean and readable",
+          "evidence": "https://www.leonardo-hotels.com; https://www.leonardo-hotels.com/about; https://www.leonardo-hotels.com/contact",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com",
+            "https://www.leonardo-hotels.com/about",
+            "https://www.leonardo-hotels.com/contact"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Use headings in order — don't jump from H1 to H3 without an H2."
+      ]
+    },
+    {
+      "id": "trust_credibility",
+      "name": "Trust & Credibility",
+      "maxScore": 80,
+      "score": 40,
+      "chartType": "donut",
+      "checks": [
+        {
+          "id": "about_team_page",
+          "name": "About / Team Page",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "About or team page found in navigation",
+          "evidence": "about: https://www.leonardo-hotels.com/about",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com",
+            "https://www.leonardo-hotels.com/about",
+            "https://www.leonardo-hotels.com/contact"
+          ]
+        },
+        {
+          "id": "privacy_policy",
+          "name": "Privacy Policy",
+          "points": 15,
+          "maxPoints": 15,
+          "passed": true,
+          "detail": "Privacy policy page linked",
+          "evidence": "Privacy Notice -> https://www.leonardo-hotels.com/privacy-notice-and-cookie-policy",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com"
+          ]
+        },
+        {
+          "id": "cookie_notice",
+          "name": "Cookie Notice",
+          "points": 0,
+          "maxPoints": 15,
+          "passed": false,
+          "detail": "No cookie consent banner found",
+          "opportunity": "Add a GDPR-compliant cookie consent banner for UK visitors.",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com"
+          ],
+          "debugReason": "Rendered first-visit homepage HTML was checked"
+        },
+        {
+          "id": "trust_badges",
+          "name": "Trust Badges",
+          "points": 0,
+          "maxPoints": 15,
+          "passed": false,
+          "detail": "No trust badges or certifications found",
+          "opportunity": "Display certifications, awards, or accreditations to reinforce credibility.",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com",
+            "https://www.leonardo-hotels.com/about",
+            "https://www.leonardo-hotels.com/contact"
+          ]
+        },
+        {
+          "id": "business_details",
+          "name": "Business Details",
+          "points": 0,
+          "maxPoints": 10,
+          "passed": false,
+          "detail": "No business address or registration number found",
+          "opportunity": "Display your registered business address and company number in the footer.",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com",
+            "https://www.leonardo-hotels.com/about",
+            "https://www.leonardo-hotels.com/contact"
+          ]
+        },
+        {
+          "id": "social_media_links",
+          "name": "Social Media Links",
+          "points": 10,
+          "maxPoints": 10,
+          "passed": true,
+          "detail": "Social profiles linked: linkedin.com, facebook.com, instagram.com, youtube.com, tiktok.com",
+          "evidence": "linkedin.com, facebook.com, instagram.com, youtube.com, tiktok.com",
+          "checkedUrls": [
+            "https://www.leonardo-hotels.com"
+          ]
+        }
+      ],
+      "opportunities": [
+        "Add a GDPR-compliant cookie consent banner for UK visitors.",
+        "Display certifications, awards, or accreditations to reinforce credibility.",
+        "Display your registered business address and company number in the footer."
+      ]
+    }
+  ],
+  "pageSpeedScore": null,
+  "productionReadiness": {
+    "ready": false,
+    "warnings": [
+      "GOOGLE_PAGESPEED_API_KEY is missing.",
+      "PageSpeed did not produce an actual Google score."
+    ],
+    "requiredServices": {
+      "googlePageSpeed": "missing_or_failed",
+      "renderedBrowser": "ok"
+    }
+  },
+  "crawlMetadata": {
+    "pages": [
+      {
+        "url": "https://www.leonardo-hotels.com",
+        "pageType": "homepage",
+        "source": "rendered",
+        "renderAttempted": true,
+        "renderMetrics": {
+          "desktop": {
+            "width": 1366,
+            "height": 900,
+            "scrollWidth": 1366,
+            "bodyTextLength": 2664,
+            "h1Count": 1,
+            "visibleButtons": [
+              "",
+              "Hotels",
+              "Meetings & Events",
+              "My Bookings",
+              "",
+              "Corporate Account",
+              "en",
+              "",
+              "SEARCH"
+            ]
+          },
+          "mobile": {
+            "width": 390,
+            "height": 844,
+            "scrollWidth": 390,
+            "hasHorizontalOverflow": false
+          }
+        }
+      },
+      {
+        "url": "https://www.leonardo-hotels.com/about",
+        "pageType": "about",
+        "source": "rendered",
+        "renderAttempted": true,
+        "renderMetrics": {
+          "desktop": {
+            "width": 1366,
+            "height": 900,
+            "scrollWidth": 1366,
+            "bodyTextLength": 6182,
+            "h1Count": 1,
+            "visibleButtons": [
+              "",
+              "Hotels",
+              "Meetings & Events",
+              "My Bookings",
+              "",
+              "Corporate Account",
+              "en",
+              "Leonardo Hotels"
+            ]
+          },
+          "mobile": {
+            "width": 390,
+            "height": 844,
+            "scrollWidth": 390,
+            "hasHorizontalOverflow": false
+          }
+        }
+      },
+      {
+        "url": "https://www.leonardo-hotels.com/contact",
+        "pageType": "contact",
+        "source": "rendered",
+        "renderAttempted": true,
+        "renderMetrics": {
+          "desktop": {
+            "width": 1366,
+            "height": 900,
+            "scrollWidth": 1366,
+            "bodyTextLength": 1536,
+            "h1Count": 1,
+            "visibleButtons": [
+              "",
+              "Hotels",
+              "Meetings & Events",
+              "My Bookings",
+              "",
+              "Corporate Account",
+              "en",
+              "",
+              "SEARCH",
+              "Leonardo Hotels",
+              "General Requests",
+              "AdvantageCLUB"
+            ]
+          },
+          "mobile": {
+            "width": 390,
+            "height": 844,
+            "scrollWidth": 390,
+            "hasHorizontalOverflow": false
+          }
+        }
+      }
+    ],
+    "robotsTxtChecked": true,
+    "pageSpeedSource": "unavailable_missing_api_key"
+  }
+}

@@ -37,6 +37,8 @@
  * @property {string} recommendedService
  * @property {AnalysisDimension[]} dimensions
  * @property {number} [pageSpeedScore]
+ * @property {{ready: boolean, warnings: string[], requiredServices: Record<string, string>}} [productionReadiness]
+ * @property {{pages: Array<{url: string, pageType: string, source: string, renderAttempted?: boolean, renderError?: string, renderMetrics?: unknown}>, robotsTxtChecked: boolean, pageSpeedSource: string}} [crawlMetadata]
  */
 
 /**
@@ -44,6 +46,16 @@
  * @property {string} url
  * @property {string} html
  * @property {'homepage' | 'about' | 'contact' | 'services'} pageType
+ * @property {'static' | 'rendered'} [source]
+ * @property {boolean} [renderAttempted]
+ * @property {string} [renderError]
+ * @property {unknown} [renderMetrics]
+ */
+
+/**
+ * @typedef {Object} CrawlAnchors
+ * @property {boolean} [about]
+ * @property {boolean} [contact]
  */
 
 /**
@@ -52,6 +64,7 @@
  * @property {CrawledPage[]} pages
  * @property {string | null} robotsTxt
  * @property {boolean} ssl
+ * @property {CrawlAnchors} [anchors]
  */
 
 export {};

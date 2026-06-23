@@ -11,12 +11,15 @@
     "crawlee": "^3.0.0",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "playwright": "^1.60.0",
     "puppeteer": "*",
     "puppeteer-extra": "^3.3.6",
     "puppeteer-extra-plugin-stealth": "^2.11.2"
   },
   "scripts": {
-    "start": "node server.js"
+    "start": "node --import ./src/website/website-analysis/runtime-polyfills.js server.js",
+    "test": "node --import ./src/website/website-analysis/runtime-polyfills.js --test",
+    "audit:website": "node --import ./src/website/website-analysis/runtime-polyfills.js scripts/audit-website-analysis.js"
   },
   "license": "ISC"
 }

@@ -20,10 +20,14 @@ import cors from "cors";
 import { Browser, ImpitHttpClient } from "@crawlee/impit-client";
 import { PuppeteerCrawler, Configuration } from "crawlee";
 import { MemoryStorage } from "@crawlee/memory-storage";
-import puppeteerExtra from "puppeteer-extra";
-import StealthPlugin from "puppeteer-extra-plugin-stealth";
+import puppeteer from "puppeteer";
 import { createRouter } from "./src/instagram/routes.js";
 import { createFacebookRouter } from "./src/facebook/routes.js";
+import { createLinkedInRouter } from "./src/linkedin/routes.js";
+import { createTikTokRouter } from "./src/tiktok/routes.js";
+import { detectSocialPlatform } from "./src/social/platforms.js";
+import { scoreSocialProfile } from "./src/social/scoring.js";
+import { applyOfficialSocialData } from "./src/social/providers.js";
 import {
   ensureLoggedIn,
   hasEstablishedSession,
@@ -48,10 +52,6 @@ import { analyzeRequestSchema } from "./src/website/website-analysis/validators.
 
 export const maxDuration = 60;
 
-// Stealth plugin hides automation fingerprints from Instagram, which
-// dramatically reduces (but does NOT eliminate) captcha challenges.
-puppeteerExtra.use(StealthPlugin());
-
 const app = express();
 const PORT = 3000;
 
@@ -60,6 +60,13 @@ const PORT = 3000;
 const SESSION_DIR = path.resolve("./session-data");
 const SCRAPES_DIR = path.resolve("./storage/scrapes"); // per-request scratch dirs
 const RESULTS_DIR = path.resolve("./storage/results"); // cached results history
+const CHROME_EXECUTABLE_PATH =
+  process.env.CHROME_EXECUTABLE_PATH ||
+  (fs.existsSync("/usr/bin/google-chrome")
+    ? "/usr/bin/google-chrome"
+    : fs.existsSync("/usr/bin/google-chrome-stable")
+      ? "/usr/bin/google-chrome-stable"
+      : undefined);
 
 for (const dir of [SESSION_DIR, SCRAPES_DIR, RESULTS_DIR]) {
   if (!fs.existsSync(dir)) {
@@ -105,6 +112,75 @@ function saveResultToHistory(username, data) {
   const filePath = path.join(RESULTS_DIR, fileName);
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
   return filePath;
+}
+
+function normalizeInstagramTarget(raw) {
+  const detected = detectSocialPlatform(raw);
+  if (!detected.ok || detected.platform !== "instagram") {
+    const username = String(raw || "").trim().replace(/^@/, "");
+    if (/^[A-Za-z0-9._]+$/.test(username)) {
+      return {
+        startUrl: `https://www.instagram.com/${username}/`,
+        slug: username,
+      };
+    }
+    return null;
+  }
+  return { startUrl: detected.url, slug: detected.identifier };
+}
+
+function makeStorageConfig(scrapeStorageDir) {
+  const config = new Configuration({ persistStorage: true });
+  config.useStorageClient(
+    new MemoryStorage({
+      localDataDirectory: scrapeStorageDir,
+      writeMetadata: false,
+    })
+  );
+  return config;
+}
+
+async function runPublicSocialCrawler({ startUrl, platform, routerFactory, slug }) {
+  const scrapeId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const scrapeStorageDir = path.join(SCRAPES_DIR, scrapeId);
+  fs.mkdirSync(scrapeStorageDir, { recursive: true });
+
+  try {
+    console.log(`\n▶️  Starting ${platform} scrape for: ${startUrl}`);
+    const crawler = new PuppeteerCrawler(
+      {
+        httpClient: new ImpitHttpClient({ browser: Browser.Chrome }),
+        requestHandler: routerFactory(startUrl, { maxPosts: 12 }),
+        maxRequestsPerCrawl: 5,
+        maxConcurrency: 1,
+        requestHandlerTimeoutSecs: 300,
+        headless: true,
+        launchContext: {
+          launcher: puppeteer,
+          launchOptions: {
+            executablePath: CHROME_EXECUTABLE_PATH,
+            defaultViewport: { width: 1366, height: 900 },
+            args: [
+              "--no-sandbox",
+              "--disable-setuid-sandbox",
+              "--window-size=1366,900",
+            ],
+          },
+        },
+      },
+      makeStorageConfig(scrapeStorageDir)
+    );
+
+    await crawler.run([startUrl]);
+    let data = readLatestDataset(scrapeStorageDir);
+    if (!data) throw new Error(`No ${platform} data found after scraping`);
+    data = await applyOfficialSocialData(platform, slug, data);
+    const savedTo = saveResultToHistory(`${platform}_${slug}`, data);
+    console.log(`💾 Result saved to ${savedTo}`);
+    return data;
+  } finally {
+    rmDirSafe(scrapeStorageDir);
+  }
 }
 
 /**
@@ -211,11 +287,16 @@ function facebookSlugFromUrl(u) {
 // -----------------------------------------------------------------
 
 app.post("/api/scrape", async (req, res) => {
-  const { username } = req.body;
+  const rawInput = req.body?.username || req.body?.url || req.body?.target;
+  const target = normalizeInstagramTarget(rawInput);
 
-  if (!username) {
-    return res.status(400).json({ error: "Username is required" });
+  if (!target) {
+    return res.status(400).json({
+      error: "Invalid Instagram profile",
+      hint: "Paste an Instagram profile URL, or just the username.",
+    });
   }
+  const { startUrl, slug: username } = target;
 
   // Per-scrape isolated storage dir. This is what fixes the
   // "Could not find SDK_SESSION_POOL_STATE.json" crash on the 2nd run:
@@ -228,8 +309,6 @@ app.post("/api/scrape", async (req, res) => {
   try {
     console.log(`\n▶️  Starting scrape for username: ${username}`);
     console.log(`   Scrape storage: ${scrapeStorageDir}`);
-
-    const startUrl = `https://www.instagram.com/${username}`;
 
     // First-time login: show the browser so the user can solve a
     // captcha or "confirm it's you" challenge if Instagram throws one.
@@ -276,9 +355,11 @@ app.post("/api/scrape", async (req, res) => {
         requestHandlerTimeoutSecs: 600,
         headless: !firstTimeLogin,
         launchContext: {
-          // Use stealth-patched puppeteer to dodge most captchas.
-          launcher: puppeteerExtra,
+          // Use the system Chrome executable so Puppeteer does not depend
+          // on a bundled Chromium download being present.
+          launcher: puppeteer,
           launchOptions: {
+            executablePath: CHROME_EXECUTABLE_PATH,
             userDataDir: SESSION_DIR,
             // Force a desktop-sized viewport so Instagram renders
             // its full multi-column grid. Small viewports only
@@ -343,10 +424,12 @@ app.post("/api/scrape", async (req, res) => {
 
     console.log("Scraping complete, reading results...");
 
-    const data = readLatestDataset(scrapeStorageDir);
+    let data = readLatestDataset(scrapeStorageDir);
     if (!data) {
       return res.status(404).json({ error: "No data found after scraping" });
     }
+    data.platform = "instagram";
+    data = await applyOfficialSocialData("instagram", username, data);
 
     // Persist a copy outside the scratch dir for history / /api/data
     const savedTo = saveResultToHistory(username, data);
@@ -355,6 +438,7 @@ app.post("/api/scrape", async (req, res) => {
     res.json({
       success: true,
       data,
+      score: scoreSocialProfile("instagram", data),
     });
   } catch (error) {
     console.error("Scraping error:", error);
@@ -443,8 +527,9 @@ app.post("/api/scrape-facebook", async (req, res) => {
         requestHandlerTimeoutSecs: 600,
         headless: !firstTimeLogin,
         launchContext: {
-          launcher: puppeteerExtra,
+          launcher: puppeteer,
           launchOptions: {
+            executablePath: CHROME_EXECUTABLE_PATH,
             userDataDir: SESSION_DIR,
             defaultViewport: { width: 1366, height: 900 },
             args: [
@@ -496,15 +581,16 @@ app.post("/api/scrape-facebook", async (req, res) => {
 
     console.log("Facebook scrape complete, reading results...");
 
-    const data = readLatestDataset(scrapeStorageDir);
+    let data = readLatestDataset(scrapeStorageDir);
     if (!data) {
       return res.status(404).json({ error: "No data found after scraping" });
     }
+    data = await applyOfficialSocialData("facebook", slug, data);
 
     const savedTo = saveResultToHistory(`fb_${slug}`, data);
     console.log(`💾 Result saved to ${savedTo}`);
 
-    res.json({ success: true, data });
+    res.json({ success: true, data, score: scoreSocialProfile("facebook", data) });
   } catch (error) {
     console.error("Facebook scraping error:", error);
     res.status(500).json({
@@ -513,6 +599,62 @@ app.post("/api/scrape-facebook", async (req, res) => {
     });
   } finally {
     rmDirSafe(scrapeStorageDir);
+  }
+});
+
+app.post("/api/scrape-linkedin", async (req, res) => {
+  const rawInput = req.body?.url || req.body?.target;
+  const detected = detectSocialPlatform(rawInput);
+  if (!detected.ok || detected.platform !== "linkedin") {
+    return res.status(400).json({
+      error:
+        detected.error ||
+        "Please paste a LinkedIn company page URL, for example https://www.linkedin.com/company/microsoft/.",
+    });
+  }
+
+  try {
+    const data = await runPublicSocialCrawler({
+      startUrl: detected.url,
+      platform: "linkedin",
+      routerFactory: createLinkedInRouter,
+      slug: detected.identifier,
+    });
+    res.json({ success: true, data, score: scoreSocialProfile("linkedin", data) });
+  } catch (error) {
+    console.error("LinkedIn scraping error:", error);
+    res.status(500).json({
+      error: "LinkedIn scraping failed",
+      message: error.message,
+    });
+  }
+});
+
+app.post("/api/scrape-tiktok", async (req, res) => {
+  const rawInput = req.body?.url || req.body?.target;
+  const detected = detectSocialPlatform(rawInput);
+  if (!detected.ok || detected.platform !== "tiktok") {
+    return res.status(400).json({
+      error:
+        detected.error ||
+        "Please paste a TikTok profile URL, for example https://www.tiktok.com/@tiktok.",
+    });
+  }
+
+  try {
+    const data = await runPublicSocialCrawler({
+      startUrl: detected.url,
+      platform: "tiktok",
+      routerFactory: createTikTokRouter,
+      slug: detected.identifier,
+    });
+    res.json({ success: true, data, score: scoreSocialProfile("tiktok", data) });
+  } catch (error) {
+    console.error("TikTok scraping error:", error);
+    res.status(500).json({
+      error: "TikTok scraping failed",
+      message: error.message,
+    });
   }
 });
 
@@ -599,12 +741,12 @@ app.post("/api/website", async (req, res) => {
     const clientId = getClientId(req);
     const rateLimit = checkRateLimit(clientId);
 
-    if (!rateLimit.allowed) {
-      const retryMinutes = Math.ceil((rateLimit.retryAfterMs ?? 0) / 60000);
-      return res.status(429).json({
-        error: `Rate limit exceeded. Please try again in ${retryMinutes} minute(s).`,
-      });
-    }
+    // if (!rateLimit.allowed) {
+    //   const retryMinutes = Math.ceil((rateLimit.retryAfterMs ?? 0) / 60000);
+    //   return res.status(429).json({
+    //     error: `Rate limit exceeded. Please try again in ${retryMinutes} minute(s).`,
+    //   });
+    // }
 
     // 2. Validation
     const parsed = analyzeRequestSchema.safeParse(req.body);
@@ -644,7 +786,11 @@ app.post("/api/website", async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`\n🚀 Social Scraper Server running (Instagram + Facebook)!`);
+const server = app.listen(PORT, () => {
+  console.log(`\n🚀 Social Scraper Server running (Instagram, Facebook, LinkedIn + TikTok)!`);
   console.log(`📱 Open in browser: http://localhost:${PORT}\n`);
+});
+
+server.on("error", (error) => {
+  console.error("Server failed to start:", error);
 });

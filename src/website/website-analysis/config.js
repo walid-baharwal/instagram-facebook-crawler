@@ -292,15 +292,25 @@ export const DIMENSION_DEFINITIONS = [
   },
 ];
 
+function envBool(key, fallback) {
+  const value = process.env[key];
+  if (value === undefined || value === "") return fallback;
+  return !["0", "false", "no", "off"].includes(value.toLowerCase());
+}
+
 export const CRAWLER_CONFIG = {
-  fetchTimeoutMs: envInt("WEBSITE_ANALYSIS_FETCH_TIMEOUT_MS", 15000),
+  fetchTimeoutMs: envInt("WEBSITE_ANALYSIS_FETCH_TIMEOUT_MS", 25000),
   linkCheckTimeoutMs: envInt("WEBSITE_ANALYSIS_LINK_TIMEOUT_MS", 8000),
   maxPages: envInt("WEBSITE_ANALYSIS_MAX_PAGES", 5),
-  maxLinksToCheck: envInt("WEBSITE_ANALYSIS_MAX_LINKS", 15),
-  maxImagesToCheck: envInt("WEBSITE_ANALYSIS_MAX_IMAGES", 12),
+  // 0 means check every discovered item. Set env vars only when you need a runtime cap.
+  maxLinksToCheck: envInt("WEBSITE_ANALYSIS_MAX_LINKS", 0),
+  maxImagesToCheck: envInt("WEBSITE_ANALYSIS_MAX_IMAGES", 0),
   userAgent:
     process.env.WEBSITE_ANALYSIS_USER_AGENT ??
     "CrimsonDigital-WebsiteAnalyzer/1.0",
+  browserUserAgent:
+    process.env.WEBSITE_ANALYSIS_BROWSER_USER_AGENT ??
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
   pageSpeedPassThreshold: envInt("WEBSITE_ANALYSIS_PAGESPEED_PASS", 70),
   contentFreshnessMonths: envInt("WEBSITE_ANALYSIS_FRESHNESS_MONTHS", 6),
   minHeadlineLength: envInt("WEBSITE_ANALYSIS_MIN_HEADLINE_LENGTH", 10),
@@ -308,8 +318,20 @@ export const CRAWLER_CONFIG = {
   imageAltPassRatio: Number.parseFloat(
     process.env.WEBSITE_ANALYSIS_ALT_TEXT_RATIO ?? "0.7"
   ),
-  pageClarityMaxScore: envInt("WEBSITE_ANALYSIS_CLARITY_MAX", 25),
+  pageClarityMaxScore: envInt("WEBSITE_ANALYSIS_CLARITY_MAX", 55),
   minCtaActionWords: envInt("WEBSITE_ANALYSIS_MIN_CTA_ACTIONS", 2),
+  usePlaywrightFallback: envBool("WEBSITE_ANALYSIS_USE_PLAYWRIGHT", true),
+  alwaysRenderPages: envBool("WEBSITE_ANALYSIS_ALWAYS_RENDER", true),
+  requireRenderedEvidence: envBool(
+    "WEBSITE_ANALYSIS_REQUIRE_RENDERED_EVIDENCE",
+    true
+  ),
+  renderSettledDelayMs: envInt("WEBSITE_ANALYSIS_RENDER_SETTLED_DELAY_MS", 1500),
+  playwrightMinHtmlLength: envInt("WEBSITE_ANALYSIS_PLAYWRIGHT_MIN_HTML", 50000),
+  customerCopyAveragePoints: envInt(
+    "WEBSITE_ANALYSIS_CUSTOMER_COPY_AVERAGE_POINTS",
+    10
+  ),
 };
 
 export const SCORING_CONFIG = {
