@@ -5,10 +5,6 @@ import {
   validateSocialSessionUrls,
 } from "../src/social/platforms.js";
 import { scoreSocialProfile } from "../src/social/scoring.js";
-import {
-  __socialProviderInternals,
-  applyOfficialSocialData,
-} from "../src/social/providers.js";
 
 test("detects the four supported social platforms", () => {
   assert.equal(detectSocialPlatform("https://www.instagram.com/nasa/").platform, "instagram");
@@ -105,6 +101,18 @@ test("TikTok engagement does not pass without actual engagement metrics", () => 
   assert.equal(engagement.score, 0);
 });
 
+test("TikTok score is incomplete when profile has posts but no posts were captured", () => {
+  const score = scoreSocialProfile("tiktok", {
+    profilePicture: "avatar.jpg",
+    followers: "245 followers",
+    totalPostsOnProfile: "391",
+    posts: [],
+  });
+
+  assert.equal(score.isComplete, false);
+  assert.match(score.accuracyWarning, /incomplete crawl/i);
+});
+
 test("community management requires direct reply evidence", () => {
   const noReplies = scoreSocialProfile("instagram", {
     profilePicture: "avatar.jpg",
@@ -137,35 +145,14 @@ test("LinkedIn services reject unbounded unrelated page text", () => {
   assert.deepEqual(services.evidence, {});
 });
 
-test("official provider data upgrades fields and high-confidence scoring", async () => {
-  const official = __socialProviderInternals.official(
-    "instagram",
-    {
-      profilePicture: "official-avatar.jpg",
-      followers: 5000,
-      posts: [
-        {
-          caption: "Book now",
-          likes: 200,
-          comments: 20,
-          timestamp: new Date().toISOString(),
-        },
-      ],
-    },
-    ["profilePicture", "followers", "posts"]
-  );
+test("scoring explicitly reports browser-scrape provider mode", () => {
+  const score = scoreSocialProfile("instagram", {
+    profilePicture: "avatar.jpg",
+    followers: "500 followers",
+    posts: [{ caption: "Book now", likes: 20, comments: 2, timestamp: new Date().toISOString() }],
+  });
 
-  const merged = __socialProviderInternals.mergeOfficialData(
-    { profilePicture: "scraped-avatar.jpg", followers: "1 followers", posts: [] },
-    official
-  );
-  const score = scoreSocialProfile("instagram", merged);
-
-  assert.equal(merged.profilePicture, "official-avatar.jpg");
-  assert.equal(score.provider.mode, "official_api");
-  assert.equal(score.checks.find((check) => check.id === 1).confidence, "high");
-  assert.equal(score.checks.find((check) => check.id === 4).status, "passed");
-
-  const fallback = await applyOfficialSocialData("tiktok", "example", {}, { env: {} });
-  assert.equal(fallback._provider.officialAvailable, false);
+  assert.equal(score.provider.mode, "browser_scrape");
+  assert.match(score.provider.reason, /browser-crawled/);
+  assert.equal(score.checks.find((check) => check.id === 1).source, "browser_scrape");
 });

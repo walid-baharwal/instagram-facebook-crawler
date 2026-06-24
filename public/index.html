@@ -462,6 +462,20 @@
             font-size: 0.84rem;
             line-height: 1.45;
         }
+        .crawl-notice {
+            display: none;
+            background: #fff8e5;
+            border: 1px solid #f1d48b;
+            border-left: 4px solid #d69e2e;
+            border-radius: 8px;
+            color: #6b4e16;
+            line-height: 1.45;
+            margin-bottom: 20px;
+            padding: 14px 16px;
+        }
+        .crawl-notice.active {
+            display: block;
+        }
     </style>
     </head>
     <body>
@@ -587,7 +601,7 @@
                                     <div class="value" id="following">-</div>
                                 </div>
                                 <div class="stat-item">
-                                    <div class="label">📊 Total Posts</div>
+                                    <div class="label" id="totalPostsLabel">📊 Total Posts</div>
                                     <div class="value" id="totalPosts">-</div>
                                 </div>
                                 <div class="stat-item">
@@ -596,6 +610,7 @@
                                 </div>
                             </div>
                         </div>
+                        <div id="crawlNotice" class="crawl-notice"></div>
                         <div id="platformScoreDetails"></div>
                         <div id="postsGrid" class="posts-grid"></div>
                     </div>
@@ -666,7 +681,7 @@
             
             beginScrape('scrapeBtn', 'Scraping Instagram profile...');
             try {
-                const res = await fetch('http://localhost:3000/api/scrape', {
+                const res = await fetch('/api/scrape', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ username })
@@ -684,7 +699,7 @@
             
             beginScrape('scrapeFbBtn', 'Scraping Facebook page...');
             try {
-                const res = await fetch('http://localhost:3000/api/scrape-facebook', {
+                const res = await fetch('/api/scrape-facebook', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ url })
@@ -702,7 +717,7 @@
 
             beginScrape('scrapeLinkedinBtn', 'Analyzing LinkedIn company page...');
             try {
-                const res = await fetch('http://localhost:3000/api/scrape-linkedin', {
+                const res = await fetch('/api/scrape-linkedin', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ url })
@@ -720,7 +735,7 @@
 
             beginScrape('scrapeTiktokBtn', 'Analyzing TikTok profile...');
             try {
-                const res = await fetch('http://localhost:3000/api/scrape-tiktok', {
+                const res = await fetch('/api/scrape-tiktok', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ url })
@@ -738,7 +753,7 @@
 
             beginScrape('scrapeWebsiteBtn', 'Analyzing website SEO...');
             try {
-                const res = await fetch('http://localhost:3000/api/website', {
+                const res = await fetch('/api/website', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ url })
@@ -759,7 +774,7 @@
             const displayName = data.profileName || data.username || 'Unknown';
             
             if (data.profilePicture) {
-                const proxiedPic = `http://localhost:3000/api/image-proxy?url=${encodeURIComponent(data.profilePicture)}`;
+                const proxiedPic = `/api/image-proxy?url=${encodeURIComponent(data.profilePicture)}`;
                 profileIcon.innerHTML = `<img src="${proxiedPic}" onerror="this.outerHTML='${displayName[0]}'">`;
             } else {
                 profileIcon.textContent = displayName ? displayName[0].toUpperCase() : '?';
@@ -768,7 +783,9 @@
             document.getElementById('profileName').textContent = (platform === 'instagram' || platform === 'tiktok' ? '@' : '') + displayName;
             document.getElementById('profileUrl').textContent = data.url;
             document.getElementById('followers').textContent = data.followers || 'N/A';
-            document.getElementById('platformScore').textContent = score ? `${score.totalScore} / ${score.maxScore}` : 'N/A';
+            document.getElementById('platformScore').textContent = score
+                ? (score.isComplete === false ? `Incomplete (${score.totalScore} pts)` : `${score.totalScore} / ${score.maxScore}`)
+                : 'N/A';
             
             const followingStat = document.getElementById('followingStat');
             if (isFacebook && data.following) {
@@ -776,8 +793,19 @@
                 document.getElementById('following').textContent = data.following;
             } else { followingStat.style.display = 'none'; }
 
-            document.getElementById('totalPosts').textContent = data.totalPostsOnProfile || 'N/A';
+            const usesVisiblePosts = platform === 'linkedin' || platform === 'facebook';
+            document.getElementById('totalPostsLabel').textContent = usesVisiblePosts ? '📊 Visible Posts' : '📊 Total Posts';
+            document.getElementById('totalPosts').textContent = data.totalPostsOnProfile || (usesVisiblePosts && data.postsScraped ? `${data.postsScraped} visible` : 'N/A');
             document.getElementById('scrapedPosts').textContent = data.postsScraped || 0;
+            const notice = document.getElementById('crawlNotice');
+            const sourceText = (data.publicDataSources || []).length
+                ? ` Sources: ${(data.publicDataSources || []).join(', ').replaceAll('_', ' ')}.`
+                : '';
+            const noticeText = data.tiktokLoadFailureReason
+                ? `${data.tiktokLoadFailureReason}${sourceText}`
+                : '';
+            notice.textContent = noticeText;
+            notice.classList.toggle('active', Boolean(noticeText));
 
             renderPlatformScoreDetails(score);
 
@@ -786,7 +814,7 @@
             (data.posts || []).forEach(post => {
                 const card = document.createElement('div');
                 card.className = 'post-card';
-                const proxyImg = post.image ? `http://localhost:3000/api/image-proxy?url=${encodeURIComponent(post.image)}` : '';
+                const proxyImg = post.image ? `/api/image-proxy?url=${encodeURIComponent(post.image)}` : '';
                 card.innerHTML = `
                     <img src="${proxyImg}" class="post-image" onerror="this.src='https://via.placeholder.com/300?text=No+Image'">
                     <div class="post-content">
@@ -859,6 +887,9 @@
             if (!score) return;
             const card = document.createElement('div');
             card.className = 'dimension-card';
+            const warningHtml = score.accuracyWarning
+                ? `<div class="opportunity">${score.accuracyWarning}</div>`
+                : '';
             const checksHtml = score.checks.map(check => `
                 <div class="check-item">
                     <div class="check-text">
@@ -877,9 +908,10 @@
             card.innerHTML = `
                 <div class="dim-header">
                     <span class="dim-name">${score.platform} 10-check score</span>
-                    <span>${score.totalScore}/${score.maxScore}</span>
+                    <span>${score.isComplete === false ? 'Incomplete' : `${score.totalScore}/${score.maxScore}`}</span>
                 </div>
                 <div class="progress-bg"><div class="progress-fill" style="width: ${score.totalScore}%"></div></div>
+                ${warningHtml}
                 <div>${checksHtml}</div>
             `;
             container.appendChild(card);

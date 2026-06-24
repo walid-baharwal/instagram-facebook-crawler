@@ -624,9 +624,9 @@ export const createFacebookRouter = (_baseUrl, userConfig = {}) => {
             rating: meta.rating,
             reviewsCount: meta.reviewsCount,
             ctaButton: meta.ctaButton,
-            // FB doesn't expose a "total posts" counter on a share URL,
-            // so we just report what we actually scraped.
-            totalPostsOnProfile: null,
+            // FB doesn't expose a reliable lifetime post counter on public
+            // page/share URLs, so report the visible feed posts captured.
+            totalPostsOnProfile: posts.length ? `${posts.length} visible` : null,
             postsScraped: posts.length,
             visualConsistency: posts.filter(post => post.image).length >= 3,
             posts,

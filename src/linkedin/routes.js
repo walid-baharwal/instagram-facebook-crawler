@@ -27,6 +27,34 @@ export const createLinkedInRouter = (_baseUrl, userConfig = {}) => {
         value == null
           ? null
           : String(value).replace(/\s+/g, " ").trim() || null;
+      const relativeTimestamp = (value) => {
+        const text = clean(value || "") || "";
+        const head = text.slice(0, 220);
+        const match = head.match(/\b(\d+)\s*(mo|yr|y|w|d|h|m)\b(?:\s+Edited)?/i);
+        if (!match) return null;
+        const amount = Number.parseInt(match[1], 10);
+        if (!Number.isFinite(amount)) return null;
+        const unit = match[2].toLowerCase();
+        const days =
+          unit === "m"
+            ? amount / (24 * 60)
+            : unit === "h"
+              ? amount / 24
+              : unit === "d"
+                ? amount
+                : unit === "w"
+                  ? amount * 7
+                  : unit === "mo"
+                    ? amount * 30
+                    : amount * 365;
+        return new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+      };
+      const metric = (postText, label) => {
+        const match = postText.match(
+          new RegExp(`([\\d.,]+\\s*[KMB]?)\\s+${label}`, "i")
+        );
+        return match ? match[1] : null;
+      };
       const text = clean(document.body?.innerText || "") || "";
       const meta = (name) =>
         document
@@ -81,32 +109,38 @@ export const createLinkedInRouter = (_baseUrl, userConfig = {}) => {
           const link =
             post.querySelector("a[href*='/feed/update/'], a[href*='activity']")
               ?.href || null;
-          const engagement =
-            postText.match(
-              /([\d.,]+\s*[KMB]?)\s+(?:reactions?|comments?|shares?)/gi
-            ) || [];
           return {
             postNumber: index + 1,
             postUrl: link,
             caption: postText ? postText.slice(0, 1200) : null,
             image: img,
-            likes: engagement[0]?.match(/[\d.,]+\s*[KMB]?/i)?.[0] || null,
-            comments: engagement[1]?.match(/[\d.,]+\s*[KMB]?/i)?.[0] || null,
-            shares: engagement[2]?.match(/[\d.,]+\s*[KMB]?/i)?.[0] || null,
-            timestamp: null,
+            likes: metric(postText, "(?:reactions?|likes?)"),
+            comments: metric(postText, "comments?"),
+            shares: metric(postText, "shares?"),
+            timestamp: relativeTimestamp(postText),
             contentType: img ? "image" : "text",
           };
         })
         .filter((post) => post.caption || post.image);
 
-      const services = Array.from(
-        text.matchAll(/\b(?:services?|specialit(?:y|ies))\b[:\s-]+([^.\n]+)/gi)
+      const serviceSection = Array.from(
+        text.matchAll(/\b(?:services?|specialit(?:y|ies))\b\s*[:\-–]\s*([^.\n]+)/gi)
       )
         .map((match) => clean(match[1]))
         .filter((value) => value && value.length <= 120)
         .flatMap((value) => value.split(/[,;|]/).map((part) => clean(part)))
         .filter(Boolean)
         .filter((value, index, arr) => arr.indexOf(value) === index)
+        .slice(0, 6);
+      const descriptionServices = /\b(custom software development|machine learning|ai solutions?|saas platforms?|mobile apps?|mvp(?:s)?|ai integrations?)\b/gi;
+      const services = [
+        ...serviceSection,
+        ...Array.from(ogDescription?.matchAll(descriptionServices) || []).map((match) =>
+          clean(match[1])
+        ),
+      ]
+        .filter(Boolean)
+        .filter((value, index, arr) => arr.findIndex((item) => item.toLowerCase() === value.toLowerCase()) === index)
         .slice(0, 6);
 
       return {
@@ -124,10 +158,10 @@ export const createLinkedInRouter = (_baseUrl, userConfig = {}) => {
         industry: industryMatch ? industryMatch[1] : null,
         employeeCount: employeeMatch ? `${employeeMatch[1]} employees` : null,
         services,
-        specialities: services,
+        specialities: [],
         employeesListed: Boolean(employeeMatch),
         postsScraped: posts.length,
-        totalPostsOnProfile: null,
+        totalPostsOnProfile: posts.length ? `${posts.length} visible` : null,
         posts,
       };
     }, config.maxPosts);

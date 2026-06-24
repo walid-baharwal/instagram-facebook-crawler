@@ -46,18 +46,11 @@ function daysSince(iso) {
   return (Date.now() - time) / (24 * 60 * 60 * 1000);
 }
 
-function officialFieldSet(data) {
-  return new Set(Array.isArray(data?._officialFields) ? data._officialFields : []);
-}
-
-function sourceFor(data, fields = []) {
-  const official = officialFieldSet(data);
-  if (fields.some((field) => official.has(field))) return "official_api";
+function sourceFor() {
   return "browser_scrape";
 }
 
 function confidenceFor(source, passed, partial = false) {
-  if (source === "official_api") return "high";
   if (source === "unavailable") return "low";
   if (passed) return "medium";
   if (partial) return "low";
@@ -94,9 +87,7 @@ function makeCheck({
     reason,
     accuracyNote:
       accuracyNote ||
-      (source === "official_api"
-        ? "Verified by official platform API data."
-        : "Verified from browser-captured page evidence; platform DOM limits can reduce accuracy."),
+      "Verified from browser-captured public page evidence; platform DOM limits can reduce accuracy.",
   };
 }
 
@@ -382,7 +373,16 @@ function platformSpecificChecks(platform, data) {
   }
 
   if (platform === "linkedin") {
-    const services = [...(data.services || []), ...(data.specialities || [])].filter(Boolean);
+    const services = [...(data.services || []), ...(data.specialities || [])]
+      .filter(Boolean)
+      .filter(
+        (item, index, arr) =>
+          arr.findIndex(
+            (candidate) =>
+              String(candidate).trim().toLowerCase() ===
+              String(item).trim().toLowerCase()
+          ) === index
+      );
     const boundedServices = services.filter((item) => String(item).length <= 120);
     return [
       makeCheck({
@@ -440,18 +440,25 @@ export function scoreSocialProfile(platform, data) {
   const profileData = data || {};
   const checks = [...commonChecks(platform, profileData), ...platformSpecificChecks(platform, profileData)];
   const totalScore = checks.reduce((sum, check) => sum + check.score, 0);
-  const provider = profileData._provider || {
-    mode: "browser_scrape",
-    officialAvailable: false,
-    officialReason: "No official provider metadata attached.",
-  };
+  const hasKnownTikTokPosts =
+    platform === "tiktok" && toNumber(profileData.totalPostsOnProfile) > 0;
+  const hasNoCapturedTikTokPosts =
+    platform === "tiktok" && (profileData.posts || []).length === 0;
+  const isComplete = !(hasKnownTikTokPosts && hasNoCapturedTikTokPosts);
   return {
     platform,
     url: profileData.url || null,
     profileName: profileData.profileName || profileData.username || null,
     totalScore,
     maxScore: 100,
-    provider,
+    isComplete,
+    accuracyWarning: isComplete
+      ? null
+      : "TikTok confirmed this profile has public posts, but the browser session did not expose post records. Treat this as an incomplete crawl, not a final SMM score.",
+    provider: {
+      mode: "browser_scrape",
+      reason: "Scoring uses public browser-crawled evidence.",
+    },
     checks,
   };
 }

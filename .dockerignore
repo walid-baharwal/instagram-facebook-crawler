@@ -1,0 +1,11 @@
+node_modules
+npm-debug.log
+.git
+.agents
+.codex
+.env
+session-data
+storage/scrapes
+storage/results
+audits
+*.log

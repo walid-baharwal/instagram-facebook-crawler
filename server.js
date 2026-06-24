@@ -24,10 +24,12 @@ import puppeteer from "puppeteer";
 import { createRouter } from "./src/instagram/routes.js";
 import { createFacebookRouter } from "./src/facebook/routes.js";
 import { createLinkedInRouter } from "./src/linkedin/routes.js";
-import { createTikTokRouter } from "./src/tiktok/routes.js";
+import {
+  attachTikTokItemResponseWatcher,
+  createTikTokRouter,
+} from "./src/tiktok/routes.js";
 import { detectSocialPlatform } from "./src/social/platforms.js";
 import { scoreSocialProfile } from "./src/social/scoring.js";
-import { applyOfficialSocialData } from "./src/social/providers.js";
 import {
   ensureLoggedIn,
   hasEstablishedSession,
@@ -53,7 +55,7 @@ import { analyzeRequestSchema } from "./src/website/website-analysis/validators.
 export const maxDuration = 60;
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Persistent Chrome profile - keeps the Instagram login between scrapes.
 // Delete this folder to force a fresh login.
@@ -140,7 +142,7 @@ function makeStorageConfig(scrapeStorageDir) {
   return config;
 }
 
-async function runPublicSocialCrawler({ startUrl, platform, routerFactory, slug }) {
+async function runPublicSocialCrawler({ startUrl, platform, routerFactory, slug, maxPosts }) {
   const scrapeId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   const scrapeStorageDir = path.join(SCRAPES_DIR, scrapeId);
   fs.mkdirSync(scrapeStorageDir, { recursive: true });
@@ -150,7 +152,7 @@ async function runPublicSocialCrawler({ startUrl, platform, routerFactory, slug 
     const crawler = new PuppeteerCrawler(
       {
         httpClient: new ImpitHttpClient({ browser: Browser.Chrome }),
-        requestHandler: routerFactory(startUrl, { maxPosts: 12 }),
+        requestHandler: routerFactory(startUrl, { maxPosts }),
         maxRequestsPerCrawl: 5,
         maxConcurrency: 1,
         requestHandlerTimeoutSecs: 300,
@@ -163,18 +165,35 @@ async function runPublicSocialCrawler({ startUrl, platform, routerFactory, slug 
             args: [
               "--no-sandbox",
               "--disable-setuid-sandbox",
+              ...(platform === "tiktok"
+                ? ["--disable-blink-features=AutomationControlled", "--lang=en-US,en"]
+                : []),
               "--window-size=1366,900",
             ],
           },
         },
+        preNavigationHooks:
+          platform === "tiktok"
+            ? [
+                async ({ page }, gotoOptions) => {
+                  attachTikTokItemResponseWatcher(page);
+                  await page.setUserAgent(
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+                  );
+                  await page.setExtraHTTPHeaders({
+                    "accept-language": "en-US,en;q=0.9",
+                  });
+                  gotoOptions.waitUntil = "domcontentloaded";
+                },
+              ]
+            : undefined,
       },
       makeStorageConfig(scrapeStorageDir)
     );
 
     await crawler.run([startUrl]);
-    let data = readLatestDataset(scrapeStorageDir);
+    const data = readLatestDataset(scrapeStorageDir);
     if (!data) throw new Error(`No ${platform} data found after scraping`);
-    data = await applyOfficialSocialData(platform, slug, data);
     const savedTo = saveResultToHistory(`${platform}_${slug}`, data);
     console.log(`💾 Result saved to ${savedTo}`);
     return data;
@@ -424,12 +443,11 @@ app.post("/api/scrape", async (req, res) => {
 
     console.log("Scraping complete, reading results...");
 
-    let data = readLatestDataset(scrapeStorageDir);
+    const data = readLatestDataset(scrapeStorageDir);
     if (!data) {
       return res.status(404).json({ error: "No data found after scraping" });
     }
     data.platform = "instagram";
-    data = await applyOfficialSocialData("instagram", username, data);
 
     // Persist a copy outside the scratch dir for history / /api/data
     const savedTo = saveResultToHistory(username, data);
@@ -581,12 +599,10 @@ app.post("/api/scrape-facebook", async (req, res) => {
 
     console.log("Facebook scrape complete, reading results...");
 
-    let data = readLatestDataset(scrapeStorageDir);
+    const data = readLatestDataset(scrapeStorageDir);
     if (!data) {
       return res.status(404).json({ error: "No data found after scraping" });
     }
-    data = await applyOfficialSocialData("facebook", slug, data);
-
     const savedTo = saveResultToHistory(`fb_${slug}`, data);
     console.log(`💾 Result saved to ${savedTo}`);
 
@@ -619,6 +635,7 @@ app.post("/api/scrape-linkedin", async (req, res) => {
       platform: "linkedin",
       routerFactory: createLinkedInRouter,
       slug: detected.identifier,
+      maxPosts: 30,
     });
     res.json({ success: true, data, score: scoreSocialProfile("linkedin", data) });
   } catch (error) {
@@ -647,6 +664,7 @@ app.post("/api/scrape-tiktok", async (req, res) => {
       platform: "tiktok",
       routerFactory: createTikTokRouter,
       slug: detected.identifier,
+      maxPosts: Number(req.body?.maxPosts) || null,
     });
     res.json({ success: true, data, score: scoreSocialProfile("tiktok", data) });
   } catch (error) {
